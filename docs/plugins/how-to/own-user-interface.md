@@ -42,7 +42,7 @@ Volumio checks that `uiPath` exists before it adds the interface. Each registrat
 
 ## Check that it works
 
-1. Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local .`.
+1. Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 .`.
 2. In the device log, find `Registering Third Party UI` followed by your fields.
 3. In the Volumio settings, open the **Appearance** page. Your interface is among the ones users can pick.
 

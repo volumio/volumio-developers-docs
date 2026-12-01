@@ -193,7 +193,7 @@ Your computer cannot reach the device at that address.
 
 Check that the device is on and on the same network. Try its IP address instead of `volumio.local`: you find it in the Volumio web UI, under **Settings** › **Network**.
 
-### No answer from volumio.local within 10s
+### Cannot connect to 192.168.1.20 (no answer within 10s)
 
 The device accepted the connection but its backend did not answer. It may still be booting.
 
@@ -205,7 +205,7 @@ The device downloaded the package but its install failed. The lines after the me
 
 Read those lines and fix `install.sh`. If the device could not download the package, allow Node.js to accept incoming connections in your computer's firewall.
 
-### my_plugin did not start on volumio.local: the log above says why
+### my_plugin did not start on 192.168.1.20: the log above says why
 
 The plugin installed but `onStart` failed or did not resolve within 30 seconds.
 

@@ -125,7 +125,7 @@ Volumio does not block other hosts. The list tells users and moderators what the
 ## 7. Check that it works
 
 1. Run `npm test` and `npx --package=@volumio/plugin-sdk volumio-plugin check .`. Both must pass.
-2. Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local .`.
+2. Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 .`.
 3. In the Volumio web UI, open **Browse**. Your service is there, under the name set in its settings page.
 4. Open it and play a track. Search for a track title and find it among the results.
 

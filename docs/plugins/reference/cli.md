@@ -13,7 +13,7 @@ Run any command through `npx`, from the plugin's folder:
 npx --package=@volumio/plugin-sdk volumio-plugin <command> [arguments] [options]
 ```
 
-The CLI needs Node.js 20 or later. `deploy` and `logs` need Node.js 22 or later, for its built-in WebSocket.
+The CLI needs Node.js 20 or later. `deploy` and `logs` need Node.js 22 or later, for its built-in WebSocket. `--help`, `-h` or `help` prints the usage.
 
 | Command | Does |
 | --- | --- |
@@ -59,10 +59,10 @@ volumio-plugin check [plugin-dir ...] [--built] [--json]
 | `--built` | Checks a built package instead of the source. Adds `G1.main` and `G1.file.i18n` |
 | `--json` | Prints the result as JSON |
 
-Each finding has a severity, a rule id, a place and a fix:
+The first line counts the errors and warnings. Each finding has a severity, a rule id, a place and a fix:
 
 ```txt
-✖ hello_volumio (v2)
+✖ hello_volumio (v2): 1 error, no warnings
   error   G2.js.console-log  index.js:82  console.log bypasses the Volumio logger
         fix: Log through this.logger
 ```
@@ -73,11 +73,11 @@ Each finding has a severity, a rule id, a place and a fix:
 | `warning` | Reported, does not block |
 | `todo` | A field a plugin without `volumio-plugin.json` can add |
 
-A folder without `volumio-plugin.json` is read from its `package.json`. ShellCheck and gitleaks findings appear only when those tools are installed. The CI always has them. [Plugin rules](/plugins/reference/rules) lists every rule.
+A folder without `volumio-plugin.json` is read from its `package.json`. ShellCheck and gitleaks run only when they are installed. When one is missing, the last line says so: `Not checked here: ShellCheck and gitleaks are not installed`. The CI always has them. [Plugin rules](/plugins/reference/rules) lists every rule.
 
 ## `package`
 
-Builds the plugin package for the architecture of the computer it runs on, and runs every gate on the result. The CI runs it for each architecture, inside Volumio's build container.
+Builds the plugin package for the architecture of the computer it runs on, when the manifest declares it, and runs every gate on the result. Otherwise it builds for the first architecture the manifest declares: on an arm64 Mac, a plugin that declares `armhf` and `amd64` is built for `armhf`. G3 still stops a native module built for the wrong architecture. The CI runs it for each architecture, inside Volumio's build container.
 
 ```sh
 volumio-plugin package [plugin-dir] [--out <dir>] [--report-only]
@@ -89,7 +89,7 @@ volumio-plugin package [plugin-dir] [--out <dir>] [--report-only]
 | `--out` | The folder to write to. Default: `dist-plugin` |
 | `--report-only` | Exits with 0 even when a gate finds an error |
 
-`package` copies the plugin without `.git`, `.github`, `node_modules` and test folders, and runs `npm run build` when the plugin has one. Then it installs the production dependencies and runs G1 with `--built`, G2 and G3. It writes three files:
+`package` copies the plugin without `.git`, `.github`, `.gitignore`, `node_modules`, test folders, the `--out` folder, and `AGENTS.md`, `CLAUDE.md` and `VOLUMIO_API.md`, which are for you and your coding agent. It runs `npm run build` when the plugin has one. Then it installs the production dependencies and runs G1 with `--built`, G2 and G3. It writes three files:
 
 | File | Holds |
 | --- | --- |
@@ -97,7 +97,7 @@ volumio-plugin package [plugin-dir] [--out <dir>] [--report-only]
 | `<id>-<version>-<arch>.zip.sha256` | The package's SHA-256 checksum |
 | `<id>-<version>-<arch>.provenance.json` | The source repository and commit, the workflow run, the SDK version and every finding |
 
-The same commit always gives the same zip: files are sorted and share one modification time. That time is the commit time, so `package` runs inside a git checkout, or with `SOURCE_DATE_EPOCH` set.
+The same commit always gives the same zip: files are sorted and share one modification time. That time is the commit time, or `SOURCE_DATE_EPOCH` when it is set. Outside a git checkout, `package` uses the current time and warns that the zip is not reproducible.
 
 ## `arch`
 
@@ -121,11 +121,11 @@ volumio-plugin deploy <device> [plugin-dir] [--zip <zip>]
 
 | Option | Value |
 | --- | --- |
-| `<device>` | The device's address, such as `volumio.local` or `192.168.1.20` |
+| `<device>` | The device's IP address, such as `192.168.1.20`. A `.local` name such as `volumio.local` does not resolve on every computer |
 | `plugin-dir` | The plugin folder. Default: the current folder |
 | `--zip` | Installs this package instead of building one. Use it for a plugin with native modules |
 
-`deploy` builds the package, serves it from your computer, and asks the device to install it. Then it reboots the device and starts the plugin. It prints what the device logged meanwhile. A plugin already on the device is updated and keeps its settings. `deploy` exits with 1 when the plugin did not start.
+`deploy` builds the package, serves it from your computer, and asks the device to install it. Then it reboots the device and starts the plugin. It prints the lines the device logged about the plugin, and every warning and error, then how many other lines it left out. A plugin already on the device is updated and keeps its settings. When the plugin did not start, `deploy` prints the whole log and exits with 1. When it cannot reach the device, the error says what to check.
 
 ## `logs`
 

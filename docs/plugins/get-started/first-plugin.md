@@ -8,7 +8,7 @@ In this guide you create a plugin called Hello Volumio, check it the way the plu
 ## Prerequisites
 
 1. Install [Node.js](https://nodejs.org) 22 or later.
-2. Have a Volumio 4 device on the same network as your computer. You need its address, such as `volumio.local` or `192.168.1.20`.
+2. Have a Volumio 4 device on the same network as your computer. You need its IP address, such as `192.168.1.20`.
 
 ## 1. Create the plugin
 
@@ -88,13 +88,13 @@ npx --package=@volumio/plugin-sdk volumio-plugin check .
 ```
 
 ```txt
-✔ hello_volumio (v2)
+✔ hello_volumio (v2): no errors, no warnings
 ```
 
 When a rule fails, `check` names the rule, the file and the line, and says how to fix it. For example, a `console.log` in `index.js` gives this result:
 
 ```txt
-✖ hello_volumio (v2)
+✖ hello_volumio (v2): 1 error, no warnings
   error   G2.js.console-log  index.js:82  console.log bypasses the Volumio logger
         fix: Log through this.logger
 ```
@@ -115,21 +115,21 @@ Change the value to `Hello from my first plugin` and save the file. When the plu
 
 ## 5. Run it on your Volumio
 
-`deploy` builds the plugin, installs it on your Volumio and starts it. Replace `volumio.local` with the address of your device.
+`deploy` builds the plugin, installs it on your Volumio and starts it. Replace `192.168.1.20` with the IP address of your device.
 
 ```sh
-npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local .
+npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 .
 ```
 
-The device reboots to load the new code, so the music stops for a minute or two. `deploy` prints each stage, then what the device logged while the plugin started:
+The device reboots to load the new code, so the music stops for a minute or two. `deploy` prints each stage, then the lines the device logged about the plugin while it started:
 
 ```txt
-✔ hello_volumio
-Installing hello_volumio on volumio.local
-Rebooting volumio.local to load the new code: this takes a minute or two
+✔ hello_volumio: no errors, no warnings
+Installing hello_volumio on 192.168.1.20
+Rebooting 192.168.1.20 to load the new code: this takes a minute or two
 Starting hello_volumio
 ...
-✔ hello_volumio is running on volumio.local
+✔ hello_volumio is running on 192.168.1.20
 ```
 
 In the device log, find the line with `hello_volumio: Hello from my first plugin`. That line comes from your plugin.

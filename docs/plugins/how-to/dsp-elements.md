@@ -54,7 +54,7 @@ this.commandRouter.addDSPSignalPathElement({ id: 'my_equalizer', sub_type: 'dsp_
 
 ## Check that it works
 
-Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local .`. The device log shows `Adding my_equalizer DSP Signal Path Element` when the plugin starts.
+Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 .`. The device log shows `Adding my_equalizer DSP Signal Path Element` when the plugin starts.
 
 ## Related
 

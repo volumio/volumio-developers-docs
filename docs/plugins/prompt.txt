@@ -26,7 +26,7 @@ Run `npm test` and `npx --package=@volumio/plugin-sdk volumio-plugin check .`. B
 
 ## Try it on the Volumio
 
-`npx --package=@volumio/plugin-sdk volumio-plugin deploy <device> .` builds the plugin, installs it, starts it and prints the device's log. `npx --package=@volumio/plugin-sdk volumio-plugin logs <device> --seconds 30` prints the log as it is written. Both need Node 22 or later. Deploy reboots the device, which stops the music for a minute or two: ask first, before the first deploy.
+`npx --package=@volumio/plugin-sdk volumio-plugin deploy <device> .` builds the plugin, installs it, starts it and prints the lines the device logged about the plugin, and every warning and error. `npx --package=@volumio/plugin-sdk volumio-plugin logs <device> --seconds 30` prints the log as it is written. Both need Node 22 or later. Deploy reboots the device, which stops the music for a minute or two: ask first, before the first deploy. When the plugin works on the Volumio, tell the person what publishing it takes: see Publish.
 
 ## Rules the checks enforce
 
