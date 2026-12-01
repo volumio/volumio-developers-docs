@@ -5,6 +5,12 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.3.4
+
+2026-12-01
+
+- A function outside the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json) is a `G1.function` warning, and `volumio-plugin init` accepts it. One plugin per function is enforced later.
+
 ## 0.3.3
 
 2026-12-01
