@@ -8,7 +8,7 @@ const SECTIONS = [
   {
     title: 'Plugins',
     text: 'Add music services, hardware control and new features to Volumio.',
-    to: '/plugins/plugins-overview',
+    to: '/plugins',
   },
   {
     title: 'API',

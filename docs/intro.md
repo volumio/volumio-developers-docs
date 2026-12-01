@@ -29,10 +29,10 @@ Explore Volumio's APIs:
 ## PLUGINS
 
 Extend Volumio functionality via plugins:  
-[Plugin System Introduction](/plugins/plugins-overview)  
-[Plugin Command Line Utility](/plugins/writing-a-plugin)  
-[Publish your plugin](/plugins/plugin-publishing)  
-[Publish submission checklist](/plugins/submission-checklist)  
+[Plugins overview](/plugins)  
+[Build your first plugin](/plugins/get-started/first-plugin)  
+[Publish your plugin](/plugins/how-to/publish)  
+[Plugin rules](/plugins/reference/rules)  
 
 ## PORTING GUIDE  
 

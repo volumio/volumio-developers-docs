@@ -1,0 +1,39 @@
+---
+title: Changelog
+description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and changes to the checks every plugin pull request runs.
+---
+
+Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. Each release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
+
+## 0.3.2
+
+2026-11-30
+
+- The SDK is published to npm by its release workflow, with a provenance attestation for each version.
+- The manifest is no longer called "v2". Plugin API 1 is the only plugin API.
+- The `sign` and `verify` commands are removed.
+
+## 0.3.1
+
+2026-11-24. The first version on npm.
+
+- `G3.native-arch` checks each npm package. A package that ships one `.node` module per architecture passes when one of them matches the target.
+- `G1.schema`: `gpio-buttons` and `volumio-stream-watchdog` were published with a hyphen in their id. For these two plugins the error on `id` is a warning.
+
+## 0.3.0
+
+2026-11-24. Published on GitHub only.
+
+- `volumio-plugin init`, with the generic template and the `music_service` template.
+- `AGENTS.md` and `VOLUMIO_API.md` in every new plugin, for coding agents.
+- `volumio-plugin deploy` and `logs`: install, start and follow a plugin on a device, without SSH.
+- `G2.shell.package-manager` allows `apt-get install` of the packages listed in `system.apt`.
+- The build workflow builds only the plugins a pull request changes, and writes the findings in the run summary.
+
+## 0.2.0
+
+2026-11-20. Published on GitHub only.
+
+- The build workflow pins its actions by commit and its container by digest.
+- `G2.secret` with gitleaks, `G2.audit` and `G2.licence`.
+- `install.sh` is checked as the dash script Volumio runs.

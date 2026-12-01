@@ -1,0 +1,68 @@
+/* The home page's K11 cards for a Markdown list: card fill, 1px subtle edge, r16, padding 16, no shadow,
+   one target (the link covers the card) and a chevron. */
+.cards ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0 0 var(--space-xl3);
+  padding: 0;
+  list-style: none;
+}
+.cards li {
+  position: relative;
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: var(--pad-card);
+  padding-right: calc(var(--pad-card) + 28px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+  transition: background-image var(--dur-fast) var(--ease-standard);
+}
+.cards li + li {
+  margin-top: 0;
+}
+.cards li:hover {
+  background-image: linear-gradient(var(--fill-hover), var(--fill-hover));
+}
+.cards li:active {
+  background-image: linear-gradient(var(--fill-press), var(--fill-press));
+}
+/* Untitled UI chevron-right, drawn in the tertiary content colour. */
+.cards li::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: var(--pad-card);
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: var(--content-tertiary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.cards li a {
+  display: block;
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-primary);
+  text-decoration: none;
+}
+/* The whole card is the link's target. */
+.cards li a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+.cards li a:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) { /* bp-md */
+  .cards ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

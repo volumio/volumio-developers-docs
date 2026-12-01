@@ -1,0 +1,51 @@
+---
+title: Plugins
+sidebar_label: Overview
+description: Volumio plugins add music services, hardware control and other features to Volumio 4. You write them with the Volumio plugin SDK and publish them in the plugin store.
+---
+
+import LinkCards from '@site/src/components/LinkCards';
+
+A plugin adds one feature to Volumio: a music service, a display, a remote control, a way to drive an amplifier. Users install plugins from the plugin store, inside the Volumio web UI. You write a plugin in JavaScript with the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), try it on your own Volumio, and publish it through a pull request. Volumio builds it, checks it and puts it in the store.
+
+## Get started
+
+<LinkCards>
+
+- [Build your first plugin](/plugins/get-started/first-plugin): Create a plugin, check it and run it on your Volumio in about ten minutes.
+- [Write a plugin with AI](/plugins/how-to/write-with-ai): Ask a coding agent to build a plugin for you, without writing code yourself.
+
+</LinkCards>
+
+## Understand plugins
+
+<LinkCards>
+
+- [How a plugin runs](/plugins/concepts/how-a-plugin-runs): What Volumio calls in your plugin, when, and what it expects back.
+- [From pull request to store](/plugins/concepts/pull-request-to-store): What happens to your plugin between the pull request and the store.
+
+</LinkCards>
+
+## Common tasks
+
+<LinkCards>
+
+- [Test on a Volumio device](/plugins/how-to/test-on-a-device): Install your plugin on a Volumio of your network and read its log.
+- [Add a settings page](/plugins/how-to/settings-page): Let users change your plugin's settings from the Volumio web UI.
+- [Build a music service](/plugins/how-to/music-service): Show your service in Browse, play its tracks and answer searches.
+- [Publish your plugin](/plugins/how-to/publish): Open a pull request that puts your plugin in the store.
+
+</LinkCards>
+
+## Reference
+
+<LinkCards>
+
+- [volumio-plugin CLI](/plugins/reference/cli): Every command of the SDK and its options.
+- [Plugin rules](/plugins/reference/rules): The rules every plugin follows, and the check that enforces each one.
+- [Plugin files](/plugins/reference/plugin-files): What each file of a plugin holds.
+- [index.js methods](/plugins/reference/index-js): The methods Volumio calls and the calls a plugin makes into Volumio.
+
+</LinkCards>
+
+Questions go to the [Plugins forum](https://community.volumio.com/c/plugins/53).
