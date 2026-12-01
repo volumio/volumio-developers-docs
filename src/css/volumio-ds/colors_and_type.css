@@ -1,0 +1,819 @@
+/* ══════════════════════════════════════════════════════════════════
+   VOLUMIO DESIGN SYSTEM — tokens (colors, type, layout, shape, motion)
+   One source for every Volumio surface: App (Flutter), Device UI (Nova:
+   browser, app WebView, kiosk/TV), Public (website) and brand outputs.
+   Binding spec: docs/SPEC.md (convergence, 2 Nov 2026). Row ids cited
+   per section. Checked by `node scripts/check.mjs`.
+
+   HOW THEMING WORKS (S2, S3)
+   - :root = dark theme, Modern (ink) palette. This is the default.
+   - data-theme="light" | "dark" and data-palette="classic" | "modern"
+     can sit on <html> or on any wrapper. A wrapper that sets one axis
+     inherits the other from its nearest themed ancestor (one level; set
+     both attributes on the wrapper when nesting deeper).
+   - Follow-system: the host sets data-theme from prefers-color-scheme
+     before first paint (Nova's pre-paint script pattern).
+   - data-profile="app" | "device" | "public" tunes only the tokens that
+     differ per profile (tap target, Public fluid display type).
+   - Theme blocks below run in a fixed order (base dark, classic dark,
+     base light, classic light) at equal specificity; do not reorder.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Font faces (T1: General Sans 400/500/600; 700 in reserve) ──── */
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Italic.otf") format("opentype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-MediumItalic.otf") format("opentype");
+  font-weight: 500; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Semibold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-SemiboldItalic.otf") format("opentype");
+  font-weight: 600; font-style: italic; font-display: swap;
+}
+/* 700: reserve only (T1, T3). Declared so a stray bold renders the real
+   cut instead of a synthesized one; no token points at it. */
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   THEME-INDEPENDENT TOKENS
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Primitives: color (§2 "keep Nova's scales") ─────────────────
+     Shared by every theme and palette. Components never read these
+     directly; they read the semantic tokens further down. */
+
+  /* Olive: the Classic dark ladder (C3) + the shared text greys (C5). */
+  --olive-950: #1c1d1a;   /* Classic nav */
+  --olive-900: #252623;   /* Classic canvas */
+  --olive-800: #2e2f2b;   /* Classic card */
+  --olive-700: #353632;   /* Classic raised (C3) */
+  --olive-600: #3f4039;   /* Classic slider track */
+  --olive-500: #494952;   /* border-default */
+  --olive-400: #94969c;   /* content-tertiary (dark Modern) */
+  --olive-350: #9c9ea4;   /* content-tertiary (dark Classic), see block 2 */
+  --olive-300: #c4c4cc;   /* content-secondary (dark) */
+  --olive-200: #cecfd2;
+  --olive-100: #f5f5f6;   /* bg-inverse (dark) */
+  --olive-50:  #fafafa;   /* content-primary (dark), light canvas (C6) */
+
+  /* Ink: the Modern dark ladder (C1, C2). */
+  --ink-950: #080807;     /* nav, website header */
+  --ink-900: #151514;     /* canvas (C1 default) */
+  --ink-800: #1d1d1c;     /* card */
+  --ink-700: #252523;     /* raised, toast surface (R7) */
+
+  /* Mist: the Classic light family, green-white in Volumio's hue (C6). */
+  --mist-25:  #fcfdfd;
+  --mist-50:  #fafcfb;    /* Classic light canvas */
+  --mist-100: #f1f6f4;
+  --mist-200: #e6efeb;
+  --mist-300: #e1ece7;
+  --mist-400: #c4d7cf;
+  --mist-500: #9aa9a2;
+  --mist-700: #5a6c65;
+  --mist-800: #43514b;
+  --mist-950: #191f1c;
+
+  /* Paper: optional editorial ground (C6). Light only, opt-in, never
+     inside product UI. Use inside a data-theme="light" section. */
+  --paper-50:  #f6f4f0;
+  --paper-100: #ebe9e3;
+  --paper-200: #e0ddd6;   /* pills and wells on a paper-raised card */
+
+  --white: #ffffff;
+  --black: #07070a;
+
+  /* Volumio green ramp. 500 = logo / indicator green; 800 and 900 are
+     the action greens (C7, C8). */
+  --volumio-green-300: #9ed6bc;
+  --volumio-green-400: #7ac6a4;   /* green text on dark */
+  --volumio-green-500: #51b289;   /* indicator on dark, logo */
+  --volumio-green:     #51b289;   /* = 500 (name kept: cards use it) */
+  --volumio-green-600: #459b76;
+  --volumio-green-700: #3a8a68;   /* indicator on light */
+  --volumio-green-800: #358261;   /* action fill on dark (C7) */
+  --volumio-green-900: #276b4e;   /* action fill + green text on light (C7, C8) */
+  --volumio-green-rgb: 81, 178, 137;
+
+  /* Ultra line gold (design, 16–17 Nov 2026; Rivo Ultra). Read only
+     through [data-accent="ultra"] below, never by a component. */
+  --ultra-gold-100: #fff4dc;   /* shimmer band only */
+  --ultra-gold-400: #d9c8a6;   /* gold text on dark */
+  --ultra-gold-500: #c8b48f;   /* indicator on dark, action fill */
+  --ultra-gold-700: #8a7346;   /* indicator on light */
+  --ultra-gold-900: #6f5c37;   /* gold text on light */
+  --ultra-gold-rgb: 200, 180, 143;
+
+  /* Logo green. Never remapped, not even by an OEM accent (C9). */
+  --brand-green: #51b289;
+
+  /* Status (C10). Dark shades, then light shades. The C10 light
+     shades (700) miss 4.5:1 as text on the light canvas, so light status
+     TEXT uses the 800 shades (controller ruling, Task 1 fix round 1);
+     700 stays for icons, borders and fills (3:1 non-text). */
+  --success-400: #47cd89;
+  --error-500:   #f97066;
+  --warning-500: #fbbf24;
+  --info-500:    #66b3ff;         /* also Hi-Res */
+  --success-700: #2f9e6b;         /* light icon / border / fill */
+  --error-700:   #d9453b;
+  --warning-700: #b4791a;
+  --info-700:    #1559b0;         /* light icon AND text (passes 4.5) */
+  --success-800: #1f7a52;         /* light text */
+  --error-800:   #c23a31;
+  --warning-800: #8a5c10;
+
+  /* Disabled-button neutrals (§7 buttons). Dark fills step one above
+     their surface; see the per-theme --disabled-* role tokens. */
+  --ink-600: #2f2f2d;             /* disabled fill on Modern canvas */
+  --ink-550: #353533;             /* disabled fill on Modern card */
+  --ink-500: #3a3a37;             /* disabled fill on Modern raised */
+  --grey-disabled-on-dark:    #77777d;   /* disabled label + text, Modern dark */
+  --grey-disabled-on-classic: #808086;   /* disabled label + text, Classic dark (derived) */
+  --grey-disabled-light:      #e4e4e2;   /* disabled fill, light */
+  --grey-disabled-on-light:   #8e8e8a;   /* disabled label + text, light */
+
+  /* ── Accent indirection (C9) ─────────────────────────────────────
+     The role tokens in the theme blocks read these, never the green
+     ramp. Volumio green is the default; the Ultra line's gold is the
+     one other accent ([data-accent="ultra"], after the themes). An OEM
+     accent later = one [data-accent="…"] block in the same shape. */
+  --accent:        var(--volumio-green-500);  /* indicator, dark */
+  --accent-rgb:    var(--volumio-green-rgb);  /* tints: tonal, selected */
+  --accent-text:   var(--volumio-green-400);  /* accent text on dark */
+  --accent-strong: var(--volumio-green-700);  /* indicator, light */
+  --accent-action: var(--volumio-green-800);  /* action fill, dark */
+  --accent-deep:   var(--volumio-green-900);  /* action fill + accent text, light */
+
+  --on-green: #ffffff;  /* text on any solid green (= --action-on) */
+  /* Dark glyph on indicator green: switch knob when on (K5), checkbox
+     check (K9). 7.7:1 on #51b289, 4.8:1 on light #3a8a68. */
+  --on-indicator: var(--black);
+
+  /* ── Type (T1–T9) ────────────────────────────────────────────────
+     T1: General Sans; Roboto right behind it covers Cyrillic, Greek and
+     other scripts General Sans lacks (the Flutter app bundles Roboto
+     for the same job). */
+  --font-sans: "General Sans", Roboto, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+  /* Card chrome labels and code samples only; never product UI. */
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* T3: 600 headings + buttons · 500 labels · 400 body · no 700. */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+
+  /* T9: every size is rem, so it follows the root font size, which
+     follows --text-scale (html rule below). Device UI ships four steps;
+     the App maps the same steps onto the OS text size. */
+  --text-scale: 1;
+  --text-scale-sm: 0.9;
+  --text-scale-md: 1;
+  --text-scale-lg: 1.15;
+  --text-scale-xl: 1.3;
+
+  /* T2: product scale, Nova's tight pairs. T4: nothing below 12. */
+  --text-xs:  0.75rem;    /* 12 · badges, fine print */
+  --text-sm:  0.875rem;   /* 14 · secondary lines */
+  --text-md:  1rem;       /* 16 · body, row titles */
+  --text-lg:  1.125rem;   /* 18 */
+  --text-xl:  1.25rem;    /* 20 */
+  --text-2xl: 1.5rem;     /* 24 */
+  --text-3xl: 2rem;       /* 32 · display (product hero) */
+  --text-4xl: 2.5rem;     /* 40 · display (product hero) */
+
+  --lh-xs:  1rem;         /* 12/16 */
+  --lh-sm:  1.25rem;      /* 14/20 */
+  --lh-md:  1.5rem;       /* 16/24 */
+  --lh-lg:  1.75rem;      /* 18/28 */
+  --lh-xl:  1.75rem;      /* 20/28 */
+  --lh-2xl: 2rem;         /* 24/32 */
+  --lh-3xl: 2.5rem;       /* 32/40 */
+  --lh-4xl: 3rem;         /* 40/48 */
+  /* T2 loose exception: long-form prose in Public/docs only. */
+  --lh-prose: 1.75rem;    /* 16/28 */
+
+  /* Type roles. Product values here; [data-profile="public"] swaps the
+     display roles for the website fluid scale (T5). */
+  --type-hero-size: var(--text-4xl);
+  --type-hero-lh: var(--lh-4xl);
+  --type-hero-tracking: -0.02em;
+  --type-display-size: var(--text-3xl);
+  --type-display-lh: var(--lh-3xl);
+  --type-display-tracking: -0.01em;
+  --type-title-size: var(--text-2xl);
+  --type-title-lh: var(--lh-2xl);
+  --type-title-tracking: -0.01em;
+  --type-lead-size: var(--text-lg);
+  --type-lead-lh: var(--lh-lg);
+  --type-lead-sm-size: var(--text-lg);
+  --type-lead-sm-lh: var(--lh-lg);
+  /* T6: uppercase only on badges <= 12px and caps labels (type-eyebrow). */
+  --type-badge-tracking: 0.025em;   /* Nova badges: tracking-wide */
+  --type-eyebrow-tracking: 0.1em;
+
+  /* ── Spacing & layout (L1–L6) ────────────────────────────────────
+     L1 scale 2·4·6·8·12·16·20·24·32·48·64·80, in rem. Names kept from
+     the Flutter / Nova scale (no xl5: 40 is not a step). */
+  --space-xxs: 0.125rem;  /* 2 */
+  --space-xs:  0.25rem;   /* 4 */
+  --space-sm:  0.375rem;  /* 6 */
+  --space-md:  0.5rem;    /* 8 */
+  --space-lg:  0.75rem;   /* 12 */
+  --space-xl:  1rem;      /* 16 */
+  --space-xl2: 1.25rem;   /* 20 */
+  --space-xl3: 1.5rem;    /* 24 */
+  --space-xl4: 2rem;      /* 32 */
+  --space-xl6: 3rem;      /* 48 */
+  --space-xl7: 4rem;      /* 64 */
+  --space-xl8: 5rem;      /* 80 */
+
+  /* L3: edge padding 16 on phones, 24 from 768, 32 from 1280 (media
+     rules below); sheets 20, dialogs 24. */
+  --pad-screen-x: var(--space-xl);
+  --pad-screen-y: var(--space-xl3);
+  --pad-sheet:    var(--space-xl2);
+  --pad-dialog:   var(--space-xl3);
+  --pad-card:     var(--space-xl);     /* K11 */
+
+  /* L2, L6: tap targets. 56 on App and Device UI (default here); Public
+     lowers --tap-min to 44 in its profile block. 44 is also the floor
+     for compact secondary controls everywhere. Inputs are 48 (K4), hit
+     area padded to 56 by their row. */
+  --tap-min: 56px;
+  --tap-compact: 44px;
+  --input-h: 48px;
+  --row-min: 56px;
+
+  /* L4: breakpoints, all surfaces. Custom properties cannot be read
+     inside @media, so copy the px literal into the query and name the
+     token in a comment: @media (min-width: 768px) {  ← --bp-md  */
+  --bp-md: 768px;         /* phone ↔ desktop */
+  --bp-two-pane: 880px;   /* two-pane layouts */
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* L5: widths. */
+  --width-dialog: 448px;
+  --width-phone: 500px;   /* phone column on wide screens */
+  --width-prose: 68ch;
+  --width-page: 1200px;
+
+  /* ── Shape (R1–R5) ───────────────────────────────────────────────
+     R1 scale 4·8·10·12·16·24·pill. Nothing else (no 14/18/20/22). */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   10px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-xxl:  24px;
+  --radius-pill: 9999px;
+
+  /* R2 buttons (+ §7 sizes 56 / 44 / 36). */
+  --button-h-lg: 56px;
+  --button-h-md: 44px;
+  --button-h-sm: 36px;
+  --radius-button-lg: var(--radius-xl);   /* 16 */
+  --radius-button-md: var(--radius-md);   /* 10 */
+  --radius-button-sm: var(--radius-md);   /* 10 */
+  --radius-button: var(--radius-button-lg); /* legacy name, = large */
+
+  /* R3–R5 and §7 component radii. */
+  --radius-card:    var(--radius-xl);   /* R3, K11, K12 */
+  --radius-tile:    var(--radius-lg);   /* R3 */
+  --radius-menu:    var(--radius-lg);   /* R3 */
+  --radius-row:     var(--radius-sm);   /* R3, K13 */
+  --radius-art:     var(--radius-sm);   /* R3 */
+  --radius-input:   var(--radius-sm);   /* R4, K4 */
+  --radius-dialog:  var(--radius-xl);   /* R5, K15 */
+  --radius-sheet:   var(--radius-xxl);  /* R5, K16 top corners */
+  --radius-segment: var(--radius-xl);   /* K6 */
+  --radius-toast:   var(--radius-lg);   /* K17 */
+  --radius-tooltip: var(--radius-md);   /* K18 */
+  --radius-callout: var(--radius-lg);   /* K19 */
+  --radius-checkbox: 6px;               /* K9 (App), outside R1 by spec */
+
+  /* ── Motion (R8) ─────────────────────────────────────────────────
+     Every animation ships a reduced-motion version (the media block
+     below drops movement to 1ms; --dur-fade survives it, for the
+     opacity-only replacement) and a kiosk-lite version: under
+     [data-kiosk] no backdrop blur, no animated sweeps, static shimmer
+     (a component rule, not a token). */
+  --ease-standard:   cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-fade: 120ms;
+
+  /* ── Layering (R9): Nova's ladder, named ──────────────────────── */
+  --z-player:       40;
+  --z-menu:         45;
+  --z-tabs:         50;
+  --z-header:       60;   /* Public site header */
+  --z-dialog:       70;
+  --z-welcome:      80;
+  --z-disconnected: 95;
+  --z-tooltip:      100;
+  --z-cookie:       200;  /* Public cookie banner */
+}
+
+/* L3: edge padding grows with width. */
+@media (min-width: 768px) {   /* --bp-md */
+  :root { --pad-screen-x: var(--space-xl3); }
+}
+@media (min-width: 1280px) {  /* --bp-xl */
+  :root { --pad-screen-x: var(--space-xl4); }
+}
+
+/* R8: reduced motion. Movement collapses; fades keep --dur-fade. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   THEMES (S2, S3, C1–C13, §7 button colors)
+   Four blocks, fixed order, equal specificity. Each element that
+   carries data-theme or data-palette re-resolves every theme token
+   itself, so a light wrapper inside a dark page works.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 1 · Dark, Modern (default). Full set. ──────────────────────── */
+:root,
+[data-theme],
+[data-palette] {
+  color-scheme: dark;
+
+  /* C1, C2: Modern ladder nav · canvas · card · raised. */
+  --bg-nav:       var(--ink-950);
+  --bg-primary:   var(--ink-900);
+  --bg-secondary: var(--ink-800);
+  --bg-tertiary:  var(--ink-700);
+  --bg-player:    var(--ink-900);
+  --bg-input:     #222220;                 /* C4: raised fill, never a well */
+  --bg-inverse:   var(--olive-100);
+  /* C13 scrims. Dark in both themes' strong form; never a white barrier. */
+  --bg-overlay:      rgba(8, 8, 7, 0.8);
+  --bg-scrim-strong: rgba(8, 8, 7, 0.94);
+
+  /* C5: one text set. */
+  --content-primary:   var(--olive-50);
+  --content-secondary: var(--olive-300);
+  --content-tertiary:  var(--olive-400);
+  --content-disabled:  var(--grey-disabled-on-dark);   /* = --disabled-on, >= 2.5 (§10) */
+  --content-inverse:   var(--black);
+  --content-on-scrim:  var(--olive-50);
+  /* Green keyword in headlines (T7) = indicator green on dark. */
+  --content-highlight: var(--accent);
+  /* Accent text on --fill-selected / --tonal-fill. */
+  --content-on-tint:   var(--accent-text);
+  /* C10. */
+  --content-success: var(--success-400);
+  --content-error:   var(--error-500);
+  --content-warning: var(--warning-500);
+  --content-info:    var(--info-500);
+  /* Status icons, borders, fills: non-text, 3:1. Dark = the text shades. */
+  --status-success-icon: var(--success-400);
+  --status-error-icon:   var(--error-500);
+  --status-warning-icon: var(--warning-500);
+  --status-info-icon:    var(--info-500);
+
+  /* C11. */
+  --border-subtle:  rgba(255, 255, 255, 0.14);
+  --border-control: rgba(255, 255, 255, 0.36);   /* inputs, 3:1 */
+  --border-default: var(--olive-500);
+  --border-strong:  #6b6b73;
+  --border-error:   var(--error-500);
+  --border-hires:   rgba(102, 179, 255, 0.32);
+
+  /* C12: hover 6% / pressed 12% (widened from Nova's 10%). */
+  --fill-hover:    rgba(255, 255, 255, 0.06);
+  --fill-press:    rgba(255, 255, 255, 0.12);
+  /* Hover/press on green buttons: the fill darkens so the label gains contrast (owner, 3 Nov 2026). */
+  --action-hover:  rgba(0, 0, 0, 0.14);   /* white label 5.9:1 */
+  --action-press:  rgba(0, 0, 0, 0.26);   /* 7.4:1 */
+  --tonal-hover:   var(--fill-hover);
+  --tonal-press:   var(--fill-press);
+  --fill-selected: rgba(var(--accent-rgb), 0.14);   /* K7 */
+  --fill-hires:    rgba(102, 179, 255, 0.12);
+  --fill-shimmer:  rgba(255, 255, 255, 0.11);       /* K21 */
+  --fill-track:    #343432;                         /* K10 groove */
+  --fill-switch-off:  #222220;                      /* K5, = bg-input */
+  --fill-switch-knob: var(--olive-300);
+  /* K5 off-track edge. Dark: default border (the knob carries the
+     control at ~9:1). */
+  --switch-off-edge:  var(--border-default);
+
+  /* §7 buttons + indicator (C7, C9, "two greens" rule). */
+  --action-fill: var(--accent-action);              /* #358261 */
+  --action-on:   var(--white);
+  --tonal-fill:  rgba(var(--accent-rgb), 0.16);
+  --tonal-on:    var(--accent-text);                /* #7ac6a4 */
+  --text-button: var(--accent-text);                /* #7ac6a4 */
+  --indicator:   var(--accent);                     /* #51b289 */
+  --disabled-fill-canvas: var(--ink-600);
+  --disabled-fill-card:   var(--ink-550);
+  --disabled-fill-raised: var(--ink-500);
+  --disabled-on:          var(--grey-disabled-on-dark);
+
+  /* R6: three shadows, panels flat. */
+  --shadow-md: 0 6px 14px -2px rgba(0, 0, 0, 0.4), 0 2px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+  --shadow-cover: 0 20px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* ── 2 · Dark, Classic (olive). Differences from block 1. ───────── */
+[data-palette="classic"],
+:where([data-palette="classic"]) [data-theme="dark"]:where(:not([data-palette])) {
+  /* C3: Classic ladder. */
+  --bg-nav:       var(--olive-950);
+  --bg-primary:   var(--olive-900);
+  --bg-secondary: var(--olive-800);
+  --bg-tertiary:  var(--olive-700);
+  --bg-player:    var(--olive-900);
+  --bg-input:     #32332f;                 /* C4 */
+  --bg-overlay:      rgba(20, 20, 18, 0.78);
+  --bg-scrim-strong: rgba(16, 17, 15, 0.92);
+  --fill-track:       var(--olive-600);
+  --fill-switch-off:  #32332f;
+  /* Tertiary lifted from #94969c (4.12 on raised, 4.30 on input) to the
+     nearest same-tint grey that clears 4.5 on both (controller ruling,
+     Task 1 fix round 1). Modern and light keep the spec value. */
+  --content-tertiary: var(--olive-350);
+  /* Disabled: one olive-ladder step above each surface. */
+  --disabled-fill-canvas: var(--olive-800);
+  --disabled-fill-card:   var(--olive-700);
+  --disabled-fill-raised: var(--olive-600);
+  --disabled-on:          var(--grey-disabled-on-classic);
+  --content-disabled:     var(--grey-disabled-on-classic);
+}
+
+/* ── 3 · Light, Modern. Full set. ───────────────────────────────── */
+[data-theme="light"],
+:where([data-theme="light"]) [data-palette]:where(:not([data-theme])) {
+  color-scheme: light;
+
+  /* C6: #fafafa is the standard light ground. */
+  --bg-nav:       #efefee;
+  --bg-primary:   var(--olive-50);
+  --bg-secondary: #f4f4f3;
+  --bg-tertiary:  #eeeeed;
+  --bg-player:    var(--olive-50);
+  --bg-input:     #ececeb;
+  --bg-inverse:   var(--olive-900);
+  --bg-overlay:      rgba(28, 29, 26, 0.45);   /* C13 light */
+  --bg-scrim-strong: rgba(16, 17, 15, 0.92);   /* takeover stays dark */
+
+  --content-primary:   var(--olive-950);
+  --content-secondary: #4a4b50;
+  --content-tertiary:  #68696f;
+  --content-disabled:  var(--grey-disabled-on-light);  /* = --disabled-on, >= 2.5 (§10) */
+  --content-inverse:   var(--olive-50);
+  --content-on-scrim:  var(--olive-50);
+  /* C8: green on light grounds is #276b4e only. */
+  --content-highlight: var(--accent-deep);
+  --content-on-tint:   var(--accent-deep);
+  /* Status text: 800 shades, >= 4.5 (controller ruling, Task 1 fix
+     round 1); the C10 shades move to the icon tokens below. */
+  --content-success: var(--success-800);
+  --content-error:   var(--error-800);
+  --content-warning: var(--warning-800);
+  --content-info:    var(--info-700);
+  --status-success-icon: var(--success-700);
+  --status-error-icon:   var(--error-700);
+  --status-warning-icon: var(--warning-700);
+  --status-info-icon:    var(--info-700);
+
+  --border-subtle:  rgba(28, 29, 26, 0.16);
+  --border-control: rgba(28, 29, 26, 0.48);
+  --border-default: rgba(28, 29, 26, 0.18);
+  --border-strong:  rgba(28, 29, 26, 0.32);
+  --border-error:   var(--error-700);
+  --border-hires:   rgba(21, 89, 176, 0.28);
+
+  /* C12 light: hover 5% / pressed 10% (widened from 9%). */
+  --fill-hover:    rgba(28, 29, 26, 0.05);
+  --fill-press:    rgba(28, 29, 26, 0.1);
+  --action-hover:  rgba(0, 0, 0, 0.14);
+  --action-press:  rgba(0, 0, 0, 0.26);
+  --tonal-hover:   rgba(28, 29, 26, 0.03);   /* tonal-on stays 4.7:1 */
+  --tonal-press:   rgba(28, 29, 26, 0.05);   /* 4.56:1 */
+  --fill-selected: rgba(var(--accent-rgb), 0.16);
+  --fill-hires:    rgba(21, 89, 176, 0.1);
+  --fill-shimmer:  rgba(255, 255, 255, 0.85);
+  --fill-track:    #cfd1cc;
+  --fill-switch-off:  #ececeb;
+  --fill-switch-knob: var(--olive-300);
+  /* K5 off-track edge: 3:1 control border on light (§8), where the
+     knob on the pale track does not identify the control. */
+  --switch-off-edge:  var(--border-control);
+
+  --action-fill: var(--accent-deep);                /* #276b4e */
+  --action-on:   var(--white);
+  --tonal-fill:  rgba(var(--accent-rgb), 0.18);
+  --tonal-on:    var(--accent-deep);
+  --text-button: var(--accent-deep);
+  --indicator:   var(--accent-strong);              /* #3a8a68: 3:1 on light */
+  --disabled-fill-canvas: var(--grey-disabled-light);
+  --disabled-fill-card:   var(--grey-disabled-light);
+  --disabled-fill-raised: var(--grey-disabled-light);
+  --disabled-on:          var(--grey-disabled-on-light);
+
+  --shadow-md: 0 6px 14px -2px rgba(28, 29, 26, 0.14), 0 2px 6px -2px rgba(28, 29, 26, 0.1);
+  --shadow-modal: 0 24px 48px -12px rgba(28, 29, 26, 0.28);
+  --shadow-cover: 0 20px 40px -12px rgba(28, 29, 26, 0.24);
+}
+
+/* ── 4 · Light, Classic (mist). Differences from block 3. ───────── */
+[data-theme="light"][data-palette="classic"],
+:where([data-palette="classic"]) [data-theme="light"]:where(:not([data-palette])),
+:where([data-theme="light"]) [data-palette="classic"]:where(:not([data-theme])) {
+  --bg-nav:       #eef5f1;
+  --bg-primary:   var(--mist-50);
+  --bg-secondary: var(--mist-100);
+  --bg-tertiary:  var(--mist-200);
+  --bg-player:    #f5faf8;
+  --bg-input:     var(--mist-300);
+  --fill-track:       var(--mist-400);
+  --fill-switch-off:  var(--mist-400);
+  --fill-switch-knob: var(--mist-25);
+
+  --content-primary:   var(--mist-950);
+  --content-secondary: var(--mist-800);
+  --content-tertiary:  var(--mist-700);
+  --content-disabled:  var(--grey-disabled-on-light);
+
+  --border-subtle:  rgba(24, 64, 46, 0.17);
+  --border-control: rgba(24, 64, 46, 0.56);
+  --border-default: rgba(24, 64, 46, 0.19);
+  --border-strong:  rgba(24, 64, 46, 0.34);
+}
+
+/* ── Derived (same formula in every theme) ──────────────────────── */
+:root,
+[data-theme],
+[data-palette] {
+  --content-hires: var(--content-info);   /* K22 Hi-Res badge */
+  --content-placeholder: var(--content-tertiary);  /* K4 input placeholder */
+  --border-focus:  var(--indicator);      /* K4 focus border */
+  --focus-ring:    var(--indicator);
+}
+
+/* Paper ground (C6), opt-in. Theme-independent: paper is always light;
+   put data-theme="light" on the section that uses it. */
+:root {
+  --bg-paper: var(--paper-50);
+  --bg-paper-raised: var(--paper-100);
+  --bg-paper-tertiary: var(--paper-200);   /* one step on a paper-raised card (owner, 4 Nov 2026) */
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ULTRA LINE ACCENT (C9) — data-accent="ultra"
+   The gold of the Ultra line (Rivo Ultra and what follows it) in place
+   of the green on that line's pages and screens. Same roles as the
+   green; two differences: the action label is dark (ink-900, 9.0:1 on
+   the gold, because white is 2.0:1), so the action fill stays the
+   gold in light themes too. Put it on <html> or on the wrapper of the
+   Ultra content; site header, footer, promo strip, shop buttons and
+   the logo keep the green.
+   ══════════════════════════════════════════════════════════════════ */
+[data-accent="ultra"] {
+  --accent:        var(--ultra-gold-500);
+  --accent-rgb:    var(--ultra-gold-rgb);
+  --accent-text:   var(--ultra-gold-400);
+  --accent-strong: var(--ultra-gold-700);
+  --accent-action: var(--ultra-gold-500);
+  --accent-deep:   var(--ultra-gold-900);
+  /* Roles re-resolve here, so a wrapper without data-theme works (dark). */
+  --content-highlight: var(--accent);
+  --content-on-tint:   var(--accent-text);
+  --fill-selected: rgba(var(--accent-rgb), 0.14);
+  --action-fill: var(--accent-action);
+  --tonal-fill:  rgba(var(--accent-rgb), 0.16);
+  --tonal-on:    var(--accent-text);
+  --text-button: var(--accent-text);
+  --indicator:   var(--accent);
+  --border-focus: var(--indicator);
+  --focus-ring:   var(--indicator);
+}
+/* Light: on the Ultra wrapper itself, or inside a light ancestor. */
+[data-accent="ultra"][data-theme="light"],
+:where([data-theme="light"]) [data-accent="ultra"]:where(:not([data-theme])) {
+  --content-highlight: var(--accent-deep);
+  --content-on-tint:   var(--accent-deep);
+  --fill-selected: rgba(var(--accent-rgb), 0.16);
+  --tonal-fill:  rgba(var(--accent-rgb), 0.18);
+  --tonal-on:    var(--accent-deep);
+  --text-button: var(--accent-deep);
+  --indicator:   var(--accent-strong);
+}
+/* Everywhere under the Ultra accent, themed islands included: the
+   dark label on the gold, and the gold fill in light themes too (the
+   dark label cannot sit on the deep gold). */
+[data-accent="ultra"],
+[data-accent="ultra"] :is([data-theme], [data-palette]) {
+  --action-on: var(--ink-900);
+}
+[data-accent="ultra"][data-theme="light"],
+:where([data-theme="light"]) [data-accent="ultra"]:where(:not([data-theme])),
+[data-accent="ultra"] [data-theme="light"] {
+  --action-fill: var(--accent);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   PROFILES (S1, L2, T5) — only the tokens that differ
+   ══════════════════════════════════════════════════════════════════ */
+[data-profile="app"],
+[data-profile="device"] {
+  --tap-min: 56px;
+}
+
+/* Public: 44 tap floor (L2) and the website fluid display scale (T5). */
+[data-profile="public"] {
+  --tap-min: 44px;
+
+  --type-hero-size: clamp(2.5rem, 1.3rem + 5vw, 5.75rem);          /* 40→92 */
+  --type-hero-lh: 0.98;
+  --type-hero-tracking: -0.02em;
+  --type-display-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);    /* 36→60 */
+  --type-display-lh: 1.02;
+  --type-display-tracking: -0.015em;
+  --type-title-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.75rem);     /* 30→44 */
+  --type-title-lh: 1.06;
+  --type-title-tracking: -0.015em;
+  --type-lead-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);     /* 20→26 */
+  --type-lead-lh: 1.45;
+  --type-lead-sm-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);    /* 17→20 */
+  --type-lead-sm-lh: 1.5;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BASE + TYPE ROLE CLASSES (T2–T8)
+   ══════════════════════════════════════════════════════════════════ */
+html {
+  font-size: calc(100% * var(--text-scale));   /* T9 */
+}
+
+html, body {
+  background: var(--bg-primary);
+  color: var(--content-primary);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  line-height: var(--lh-md);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body { font-size: var(--text-md); }
+
+/* A themed wrapper paints its own ground and ink. */
+[data-theme], [data-palette] {
+  background: var(--bg-primary);
+  color: var(--content-primary);
+}
+
+.type-hero, h1, .h1 {
+  font: var(--weight-semibold) var(--type-hero-size)/var(--type-hero-lh) var(--font-sans);
+  letter-spacing: var(--type-hero-tracking);
+  color: var(--content-primary);
+  margin: 0;
+  text-wrap: balance;
+}
+.type-display {
+  font: var(--weight-semibold) var(--type-display-size)/var(--type-display-lh) var(--font-sans);
+  letter-spacing: var(--type-display-tracking);
+  color: var(--content-primary);
+  margin: 0;
+  text-wrap: balance;
+}
+.type-title, h2, .h2 {
+  font: var(--weight-semibold) var(--type-title-size)/var(--type-title-lh) var(--font-sans);
+  letter-spacing: var(--type-title-tracking);
+  color: var(--content-primary);
+  margin: 0;
+}
+h3, .h3 {
+  font: var(--weight-semibold) var(--text-xl)/var(--lh-xl) var(--font-sans);
+  color: var(--content-primary);
+  margin: 0;
+}
+.type-lead {
+  font: var(--weight-medium) var(--type-lead-size)/var(--type-lead-lh) var(--font-sans);
+  color: var(--content-secondary);
+}
+.type-lead-sm {
+  font: var(--weight-medium) var(--type-lead-sm-size)/var(--type-lead-sm-lh) var(--font-sans);
+  color: var(--content-secondary);
+}
+
+/* Fixed product sizes (T2). Weight suffix: -md 500, -sb 600. */
+.type-display-lg { font: var(--weight-semibold) var(--text-4xl)/var(--lh-4xl) var(--font-sans); letter-spacing: -0.02em; margin: 0; }
+.type-display-md { font: var(--weight-semibold) var(--text-3xl)/var(--lh-3xl) var(--font-sans); letter-spacing: -0.01em; margin: 0; }
+.type-display-sm { font: var(--weight-semibold) var(--text-2xl)/var(--lh-2xl) var(--font-sans); letter-spacing: -0.01em; margin: 0; }
+.type-text-xl    { font: var(--weight-semibold) var(--text-xl)/var(--lh-xl) var(--font-sans); }
+.type-text-lg    { font: var(--weight-regular)  var(--text-lg)/var(--lh-lg) var(--font-sans); }
+.type-text-lg-md { font: var(--weight-medium)   var(--text-lg)/var(--lh-lg) var(--font-sans); }
+.type-text-lg-sb { font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans); }
+.type-text-md    { font: var(--weight-regular)  var(--text-md)/var(--lh-md) var(--font-sans); }
+.type-text-md-md { font: var(--weight-medium)   var(--text-md)/var(--lh-md) var(--font-sans); }
+.type-text-md-sb { font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans); }
+.type-text-sm    { font: var(--weight-regular)  var(--text-sm)/var(--lh-sm) var(--font-sans); }
+.type-text-sm-md { font: var(--weight-medium)   var(--text-sm)/var(--lh-sm) var(--font-sans); }
+.type-text-sm-sb { font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); }
+.type-text-xs    { font: var(--weight-regular)  var(--text-xs)/var(--lh-xs) var(--font-sans); }
+.type-text-xs-md { font: var(--weight-medium)   var(--text-xs)/var(--lh-xs) var(--font-sans); }
+.type-text-xs-sb { font: var(--weight-semibold) var(--text-xs)/var(--lh-xs) var(--font-sans); }
+
+p, .type-body {
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-secondary);
+  margin: 0 0 var(--space-md);
+  text-wrap: pretty;
+}
+/* T2 loose exception: long-form reading in Public/docs only. */
+.type-prose {
+  font: var(--weight-regular) var(--text-md)/var(--lh-prose) var(--font-sans);
+  max-width: var(--width-prose);
+}
+/* T4, T6: badges 12px; with caps labels, the only uppercase. */
+.type-badge {
+  font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-sans);
+  letter-spacing: var(--type-badge-tracking);
+  text-transform: uppercase;
+}
+/* T6: caps label: eyebrow, group name, card section title or short spec/status label.
+   Words in sentence case in the markup. */
+.type-eyebrow {
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--content-secondary);
+}
+/* T8: times, counts, specs, prices. */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* T7: green keyword(s) in a headline, max 2 per headline. */
+.green, .hl { color: var(--content-highlight); }
+
+a {
+  color: var(--text-button);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-xs);
+  padding: var(--space-xxs) var(--space-sm);
+  color: var(--content-secondary);
+}
+
+/* Utilities */
+.fg-primary   { color: var(--content-primary); }
+.fg-secondary { color: var(--content-secondary); }
+.fg-tertiary  { color: var(--content-tertiary); }
+.fg-highlight { color: var(--content-highlight); }
+.fg-success   { color: var(--content-success); }
+.fg-error     { color: var(--content-error); }
+.fg-warning   { color: var(--content-warning); }
+.fg-info      { color: var(--content-info); }
+
+.bg-canvas { background: var(--bg-primary); }
+.bg-card   { background: var(--bg-secondary); }
+.bg-raised { background: var(--bg-tertiary); }
+.bg-paper  { background: var(--bg-paper); }

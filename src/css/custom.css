@@ -1,28 +1,674 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+/* The Volumio Design System on Docusaurus. volumio-ds/colors_and_type.css (copied from the Design System) holds every
+   token; this file points Infima at the role tokens and draws the site's parts with the Design System components:
+   PublicHeader, SideRail selection (K7), Card (K11), Callout (K19), Chip (K8) and PublicFooter. Role tokens only:
+   no hex, rgb or px colour here. html[data-theme] outranks Infima's own dark block. */
 
-/* You can override the default Infima variables here. */
-:root {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: rgb(33, 175, 144);
-  --ifm-color-primary-darker: rgb(31, 165, 136);
-  --ifm-color-primary-darkest: rgb(26, 136, 112);
-  --ifm-color-primary-light: rgb(70, 203, 174);
-  --ifm-color-primary-lighter: rgb(102, 212, 189);
-  --ifm-color-primary-lightest: rgb(146, 224, 208);
-  --ifm-code-font-size: 95%;
+html[data-theme] {
+  --ifm-font-family-base: var(--font-sans);
+  --ifm-heading-font-family: var(--font-sans);
+  --ifm-font-family-monospace: var(--font-mono);
+  --ifm-font-size-base: 100%;
+  --ifm-line-height-base: var(--lh-md);
+  --ifm-font-weight-bold: var(--weight-semibold);
+  --ifm-font-weight-semibold: var(--weight-semibold);
+  --ifm-heading-font-weight: var(--weight-semibold);
+
+  --ifm-background-color: var(--bg-primary);
+  --ifm-background-surface-color: var(--bg-primary);
+  --ifm-font-color-base: var(--content-secondary);
+  --ifm-heading-color: var(--content-primary);
+  --ifm-color-content: var(--content-primary);
+  --ifm-color-content-secondary: var(--content-secondary);
+  --ifm-color-primary: var(--text-button);
+  --ifm-color-primary-dark: var(--text-button);
+  --ifm-color-primary-darker: var(--text-button);
+  --ifm-color-primary-darkest: var(--text-button);
+  --ifm-color-primary-light: var(--text-button);
+  --ifm-color-primary-lighter: var(--text-button);
+  --ifm-color-primary-lightest: var(--text-button);
+  --ifm-link-color: var(--text-button);
+  --ifm-link-hover-color: var(--text-button);
+  --ifm-link-decoration: none;
+  --ifm-link-hover-decoration: none;
+
+  --ifm-color-emphasis-100: var(--fill-hover);
+  --ifm-color-emphasis-200: var(--fill-hover);
+  --ifm-color-emphasis-300: var(--border-subtle);
+  --ifm-color-emphasis-400: var(--border-default);
+  --ifm-color-emphasis-500: var(--border-strong);
+  --ifm-color-emphasis-600: var(--content-tertiary);
+  --ifm-color-emphasis-700: var(--content-secondary);
+  --ifm-color-emphasis-800: var(--content-secondary);
+  --ifm-color-emphasis-900: var(--content-primary);
+
+  --ifm-global-radius: var(--radius-sm);
+  --ifm-global-shadow-lw: none;
+  --ifm-global-shadow-md: none;
+  --ifm-global-shadow-tl: none;
+  --ifm-hr-border-color: var(--border-subtle);
+  --ifm-toc-border-color: var(--border-subtle);
+  --ifm-transition-fast: var(--dur-fast);
+  --ifm-transition-slow: var(--dur-slow);
+  --ifm-transition-timing-default: var(--ease-standard);
+  --ifm-dropdown-background-color: var(--bg-tertiary);
+
+  --ifm-code-background: var(--bg-tertiary);
+  --ifm-code-border-radius: var(--radius-xs);
+  --ifm-code-font-size: var(--text-xs);
+  --ifm-code-padding-horizontal: var(--space-sm);
+  --ifm-code-padding-vertical: var(--space-xxs);
+  --ifm-pre-background: var(--bg-secondary);
+  --ifm-pre-border-radius: var(--radius-lg);
+  --docusaurus-highlighted-code-line-bg: var(--fill-selected);
+
+  /* Syntax colours (site-specific: the Design System has none), all role tokens that hold 4.5:1 on the code card */
+  --syntax-comment: var(--content-tertiary);
+  --syntax-punctuation: var(--content-secondary);
+  --syntax-keyword: var(--content-on-tint);
+  --syntax-string: var(--content-warning);
+  --syntax-number: var(--content-info);
+  --syntax-function: var(--content-info);
+  --syntax-tag: var(--content-error);
+
+  --ifm-navbar-background-color: var(--bg-nav);
+  --ifm-navbar-height: 72px;
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-padding-horizontal: var(--space-xl3);
+  --ifm-navbar-padding-vertical: 0;
+  --ifm-navbar-link-color: var(--content-secondary);
+  --ifm-navbar-link-hover-color: var(--content-primary);
+  --ifm-navbar-link-active-color: var(--content-primary);
+  --ifm-navbar-sidebar-width: min(83vw, 360px);
+
+  --ifm-menu-color: var(--content-secondary);
+  --ifm-menu-color-active: var(--content-on-tint);
+  --ifm-menu-color-background-active: var(--fill-selected);
+  --ifm-menu-color-background-hover: var(--fill-hover);
+
+  --ifm-footer-background-color: var(--bg-primary);
+  --ifm-footer-color: var(--content-secondary);
+  --ifm-footer-link-color: var(--content-secondary);
+  --ifm-footer-link-hover-color: var(--content-primary);
+  --ifm-footer-title-color: var(--content-secondary);
+
 }
 
-.docusaurus-highlight-code-line {
-  background-color: rgba(0, 0, 0, 0.1);
+/* DocSearch themes its own elements, so its variables go on them */
+html[data-theme] .DocSearch {
+  --docsearch-primary-color: var(--indicator);
+  --docsearch-text-color: var(--content-primary);
+  --docsearch-muted-color: var(--content-tertiary);
+  --docsearch-container-background: var(--bg-overlay);
+  --docsearch-modal-background: var(--bg-tertiary);
+  --docsearch-modal-shadow: var(--shadow-modal);
+  --docsearch-searchbox-background: var(--bg-input);
+  --docsearch-searchbox-focus-background: var(--bg-input);
+  --docsearch-searchbox-shadow: inset 0 0 0 2px var(--focus-ring);
+  --docsearch-hit-color: var(--content-secondary);
+  --docsearch-hit-active-color: var(--content-on-tint);
+  --docsearch-hit-background: var(--bg-secondary);
+  --docsearch-hit-shadow: none;
+  --docsearch-highlight-color: var(--content-on-tint);
+  --docsearch-key-gradient: none;
+  --docsearch-key-shadow: none;
+  --docsearch-footer-background: var(--bg-secondary);
+  --docsearch-footer-shadow: none;
+  --docsearch-logo-color: var(--content-tertiary);
+  --docsearch-key-background: var(--bg-tertiary);
+  --docsearch-key-color: var(--content-secondary);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+a,
+a:hover {
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.main-wrapper {
+  background: var(--bg-primary);
+}
+
+/* ── Header: PublicHeader, 72 on desktop and 64 on phones, solid bg-nav with a hairline foot ── */
+.navbar {
+  border-bottom: 1px solid var(--border-subtle);
+}
+.navbar__inner,
+.navbar__items {
+  height: 100%;
+}
+.navbar__brand {
+  gap: var(--space-xl);
+  height: 100%;
+  margin-right: var(--space-xl);
+}
+.navbar__logo {
+  height: auto;
+  margin: 0;
+}
+.navbar__logo img {
   display: block;
-  margin: 0 calc(-1 * var(--ifm-pre-padding));
-  padding: 0 var(--ifm-pre-padding);
+  width: 124px;
+  height: auto;
+}
+/* The section name with its 8 indicator dot, as the local nav names a product */
+.navbar__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-primary);
+}
+.navbar__title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--indicator);
+}
+.navbar__item {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+}
+.navbar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 100%;
+  padding: 0 var(--space-md);
+  font: var(--weight-medium) var(--text-md)/var(--lh-md) var(--font-sans);
+}
+.navbar__link--active {
+  color: var(--content-primary);
+}
+.navbar__link--active::after {
+  content: '';
+  position: absolute;
+  left: var(--space-md);
+  right: var(--space-md);
+  bottom: -1px;
+  height: 2px;
+  background: var(--indicator);
+}
+.navbar__link svg {
+  color: var(--content-tertiary);
+}
+.navbar__toggle {
+  width: var(--tap-compact);
+  height: var(--tap-compact);
+  margin-right: var(--space-xs);
+  border-radius: var(--radius-button-md);
+  color: var(--content-secondary);
+}
+.navbar-sidebar {
+  background: var(--bg-nav);
+}
+.navbar-sidebar__brand {
+  height: 64px;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+.navbar-sidebar__close {
+  display: grid;
+  place-items: center;
+  width: var(--tap-compact);
+  height: var(--tap-compact);
+  color: var(--content-secondary);
+}
+.navbar-sidebar__back {
+  min-height: var(--tap-compact);
+  margin: 0 0 var(--space-md);
+  border-radius: var(--radius-row);
+  background: var(--bg-secondary);
+  font: var(--weight-medium) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-secondary);
+}
+@media (max-width: 996px) {
+  .navbar__toggle {
+    display: grid;
+    place-items: center;
+  }
+  html[data-theme] {
+    --ifm-navbar-height: 64px;
+    --ifm-navbar-padding-horizontal: var(--space-xl);
+  }
 }
 
-html[data-theme='dark'] .docusaurus-highlight-code-line {
-  background-color: rgba(0, 0, 0, 0.3);
+/* Theme switch (site-specific): an icon button at the 44 compact target, cycling system, light and dark */
+.navbar [class*='toggleButton'] {
+  width: var(--tap-compact);
+  height: var(--tap-compact);
+  border-radius: var(--radius-button-md);
+  color: var(--content-secondary);
+}
+.navbar [class*='toggleButton']:hover {
+  background: var(--fill-hover);
+  color: var(--content-primary);
+}
+
+/* Search: a compact text field (TextField: bg-input, border-control, r8) at the 44 tap floor */
+.navbar .DocSearch-Button {
+  height: var(--tap-compact);
+  margin: 0 0 0 var(--space-md);
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-input);
+  background: var(--bg-input);
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  color: var(--content-tertiary);
+}
+.navbar .DocSearch-Button:hover {
+  background: var(--bg-input);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  color: var(--content-secondary);
+}
+.navbar .DocSearch-Search-Icon {
+  color: currentColor;
+}
+.navbar .DocSearch-Button-Placeholder {
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+}
+.navbar .DocSearch-Button-Key {
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--bg-tertiary);
+  color: var(--content-secondary);
+  font-family: var(--font-sans);
+}
+
+/* ── Sidebar: rows at the 44 tap floor, r8; the current page in the K7 selected recipe ── */
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--border-subtle) !important;
+}
+.menu {
+  padding: var(--space-xl) var(--space-lg);
+}
+.menu__list-item:not(:first-child) {
+  margin-top: var(--space-xxs);
+}
+.menu__link {
+  min-height: var(--tap-compact);
+  display: flex;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-row);
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.menu__link:hover {
+  color: var(--content-primary);
+}
+.menu__link--active:not(.menu__link--sublist) {
+  border-color: var(--indicator);
+  font-weight: var(--weight-medium);
+}
+.menu__link--sublist.menu__link--active,
+.menu__link--sublist.menu__link--active:hover {
+  background: none;
+  color: var(--content-primary);
+}
+.menu__list .menu__list {
+  margin-top: var(--space-xxs);
+  padding-left: var(--space-lg);
+}
+/* Category carets: Untitled UI chevron-down, drawn through a mask so it takes a token colour */
+.menu__link--sublist-caret::after,
+.menu__caret::before {
+  background: var(--content-tertiary);
+  filter: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m18 15-6-6-6 6' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m18 15-6-6-6 6' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+}
+.menu__caret {
+  border-radius: var(--radius-row);
+}
+
+/* ── Content: the document type roles (title 32/40, h2 24/32, h3 20/28, prose 16/28 at 68ch) ── */
+.markdown {
+  --ifm-h1-vertical-rhythm-bottom: 0;
+}
+.markdown h1,
+.markdown header h1 {
+  margin: 0 0 var(--space-xl3);
+  font: var(--weight-semibold) var(--text-3xl)/var(--lh-3xl) var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--content-primary);
+  text-wrap: balance;
+}
+.markdown h2 {
+  margin: var(--space-xl6) 0 var(--space-lg);
+  font: var(--weight-semibold) var(--text-2xl)/var(--lh-2xl) var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--content-primary);
+}
+.markdown h3 {
+  margin: var(--space-xl4) 0 var(--space-md);
+  font: var(--weight-semibold) var(--text-xl)/var(--lh-xl) var(--font-sans);
+  color: var(--content-primary);
+}
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin: var(--space-xl3) 0 var(--space-md);
+  font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans);
+  color: var(--content-primary);
+}
+.markdown p,
+.markdown li {
+  font: var(--weight-regular) var(--text-md)/var(--lh-prose) var(--font-sans);
+  color: var(--content-secondary);
+}
+.markdown p,
+.markdown > ul,
+.markdown > ol {
+  max-width: var(--width-prose);
+}
+.markdown p {
+  margin: 0 0 var(--space-xl);
+}
+.markdown ul,
+.markdown ol {
+  margin: 0 0 var(--space-xl);
+  padding-left: var(--space-xl3);
+}
+.markdown li + li {
+  margin-top: var(--space-xs);
+}
+.markdown strong {
+  font-weight: var(--weight-semibold);
+  color: var(--content-primary);
+}
+.markdown a {
+  color: var(--text-button);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.markdown hr {
+  margin: var(--space-xl6) 0;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.markdown img {
+  border-radius: var(--radius-lg);
+}
+
+/* Tables: 14/20, tabular numerals, hairlines only, no fills */
+.markdown table {
+  margin: 0 0 var(--space-xl3);
+  border-collapse: collapse;
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--content-secondary);
+}
+.markdown table thead tr,
+.markdown table tr,
+.markdown table tr:nth-child(2n) {
+  border: 0;
+  background: none;
+}
+.markdown table th,
+.markdown table td {
+  padding: var(--space-md) var(--space-lg) var(--space-md) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+.markdown table th {
+  font-weight: var(--weight-medium);
+  color: var(--content-primary);
+  border-bottom-color: var(--border-strong);
+}
+
+/* Code: inline 12 on the raised fill; blocks 14/20 on the card fill with the card edge, r12 */
+code {
+  border: 0;
+  color: var(--content-secondary);
+  vertical-align: baseline;
+}
+.markdown a code {
+  color: inherit;
+}
+.theme-code-block {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+.theme-code-block pre,
+.theme-code-block code {
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-mono);
+}
+.theme-code-block code {
+  background: none;
+  color: inherit;
+}
+.theme-code-block button {
+  border: 0;
+  border-radius: var(--radius-button-sm);
+  background: var(--bg-tertiary);
+  color: var(--content-secondary);
+}
+
+/* Callouts: Docusaurus admonitions in the K19 recipe, status 10% fill and 20% edge, r12, words in primary and
+   secondary, the 20 icon in the status tone */
+.theme-admonition.alert {
+  --tone: var(--status-info-icon);
+  --tone-ink: var(--content-info);
+  margin: 0 0 var(--space-xl3);
+  padding: var(--space-lg) var(--space-xl);
+  border: 1px solid color-mix(in srgb, var(--tone) 20%, transparent);
+  border-radius: var(--radius-callout);
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  box-shadow: none;
+  color: var(--content-secondary);
+}
+.theme-admonition-tip.alert {
+  --tone: var(--status-success-icon);
+  --tone-ink: var(--content-success);
+}
+.theme-admonition-warning.alert,
+.theme-admonition-caution.alert {
+  --tone: var(--status-warning-icon);
+  --tone-ink: var(--content-warning);
+}
+.theme-admonition-danger.alert {
+  --tone: var(--status-error-icon);
+  --tone-ink: var(--content-error);
+}
+.theme-admonition [class*='admonitionHeading'] {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-xs);
+  font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  text-transform: none;
+  color: var(--content-primary);
+}
+.theme-admonition [class*='admonitionIcon'] {
+  display: inline-flex;
+  margin-right: var(--space-lg);
+}
+.theme-admonition [class*='admonitionIcon'] svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  color: var(--tone-ink);
+}
+.theme-admonition [class*='admonitionContent'] {
+  padding-left: calc(20px + var(--space-lg));
+}
+.theme-admonition [class*='admonitionContent'] p,
+.theme-admonition [class*='admonitionContent'] li {
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+}
+.theme-admonition [class*='admonitionContent'] > :last-child {
+  margin-bottom: 0;
+}
+
+/* Details: a card (K11) */
+.markdown details {
+  --docusaurus-details-decoration-color: var(--content-tertiary);
+  margin: 0 0 var(--space-xl3);
+  padding: var(--pad-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+  box-shadow: none;
+  color: var(--content-secondary);
+}
+
+/* ── Around the page: breadcrumbs, table of contents, edit link, previous and next ── */
+.breadcrumbs__link {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-tertiary);
+}
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: none;
+  color: var(--content-secondary);
+}
+.breadcrumbs__link:hover {
+  background: none;
+  color: var(--content-primary);
+}
+.breadcrumbs__item:not(:last-child)::after {
+  width: 16px;
+  height: 16px;
+  margin: 0 var(--space-xs);
+  background: var(--content-tertiary);
+  filter: none;
+  opacity: 1;
+  vertical-align: middle;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m9 18 6-6-6-6' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m9 18 6-6-6-6' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+
+.table-of-contents__link {
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-tertiary);
+}
+.table-of-contents__link:hover,
+.table-of-contents__link--active,
+.table-of-contents__link--active code {
+  color: var(--content-primary);
+}
+.table-of-contents li {
+  margin: var(--space-sm) var(--space-md);
+}
+
+.theme-edit-this-page {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-compact);
+  font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--text-button);
+}
+.theme-last-updated {
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-tertiary);
+}
+
+/* Previous and next: tappable cards (K11) */
+.pagination-nav {
+  gap: var(--space-xl);
+}
+.pagination-nav__link {
+  padding: var(--pad-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+  transition: background-image var(--dur-fast) var(--ease-standard);
+}
+.pagination-nav__link:hover {
+  border-color: var(--border-subtle);
+  background-image: linear-gradient(var(--fill-hover), var(--fill-hover));
+}
+.pagination-nav__link:active {
+  background-image: linear-gradient(var(--fill-press), var(--fill-press));
+}
+.pagination-nav__sublabel {
+  margin-bottom: var(--space-xs);
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-tertiary);
+}
+.pagination-nav__label {
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-primary);
+}
+.pagination-nav__link--prev .pagination-nav__label::before,
+.pagination-nav__link--next .pagination-nav__label::after {
+  content: none;
+}
+
+/* ── Footer: PublicFooter on the canvas, a hairline top, caps group names, links in 44 rows ── */
+.footer {
+  padding: var(--space-xl6) var(--space-xl3) var(--space-xl3);
+  border-top: 1px solid var(--border-subtle);
+}
+.footer__title {
+  margin: 0 0 var(--space-xs);
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--content-secondary);
+}
+.footer__item {
+  margin: 0;
+}
+.footer__link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--tap-compact);
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+}
+.footer__link-item svg {
+  color: var(--content-tertiary);
+}
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-xl4);
+  padding-top: var(--space-xl3);
+  border-top: 1px solid var(--border-subtle);
+  text-align: left;
+}
+.footer__bottom > div {
+  margin: 0 !important;
+}
+.footer__logo {
+  display: block;
+  width: 104px;
+  height: auto;
+  margin: 0;
+}
+.footer__copyright {
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-tertiary);
+}
+@media (max-width: 767px) { /* bp-md: two columns */
+  .footer {
+    padding-inline: var(--space-xl);
+  }
+  .footer__links .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl3);
+    margin: 0;
+  }
+  .footer__links .footer__col {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
 }

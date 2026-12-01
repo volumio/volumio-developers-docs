@@ -3,7 +3,7 @@ id: Introduction
 title: Welcome to Volumio Developers Docs
 sidebar_label: Introduction
 hide_title: true
-slug: /
+slug: /introduction
 sidebar_position: 1
 ---
 
