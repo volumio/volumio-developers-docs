@@ -1,5 +1,5 @@
 {
-  "name": "developers-volumio",
+  "name": "volumio-developers-docs",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./build",
