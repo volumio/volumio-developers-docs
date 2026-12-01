@@ -1,0 +1,252 @@
+/* A section landing page on the developers.cloudflare.com model, in Design System parts only:
+   Public display title and lead, medium buttons (K2 primary, tonal secondary), K11 cards, caps labels (T6). */
+
+/* Hero */
+.hero {
+  display: grid;
+  gap: var(--space-xl);
+  max-width: var(--width-prose);
+  margin: var(--space-xl2) 0 var(--space-xl6);
+}
+.heroBadge {
+  display: flex;
+}
+.heroTitle {
+  margin: 0;
+  font: var(--weight-semibold) var(--type-display-size)/var(--type-display-lh) var(--font-sans);
+  letter-spacing: var(--type-display-tracking);
+  color: var(--content-primary);
+}
+:global(.markdown) .lead,
+.lead {
+  margin: 0;
+  font: var(--weight-medium) var(--type-lead-sm-size)/var(--type-lead-sm-lh) var(--font-sans);
+  color: var(--content-secondary);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+}
+
+/* Buttons (K2), medium: 44 high, r10, padding 16, 16/24 600. Primary is the one green action. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: var(--button-h-md);
+  padding: 0 var(--space-xl);
+  border: 0;
+  border-radius: var(--radius-button-md);
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.button:hover {
+  text-decoration: none;
+}
+.button:focus-visible,
+.textLink:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.primary,
+.primary:hover {
+  background: var(--action-fill);
+  color: var(--action-on);
+}
+.primary:hover {
+  background: var(--action-hover);
+}
+.primary:active {
+  background: var(--action-press);
+}
+.tonal,
+.tonal:hover {
+  background: var(--tonal-fill);
+  color: var(--tonal-on);
+}
+.tonal:hover {
+  background: var(--tonal-hover);
+}
+.tonal:active {
+  background: var(--tonal-press);
+}
+.textLink {
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--text-button);
+}
+
+/* AI agent card: a K11 card in two parts, the prompt on the left and the code-first path on the right. */
+.agent {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  margin: 0 0 var(--space-xl6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+.agentMain,
+.agentAside {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  padding: var(--space-xl3);
+}
+.agentAside {
+  align-content: space-between;
+  border-left: 1px solid var(--border-subtle);
+}
+.agentIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button-md);
+  background: var(--bg-tertiary);
+  color: var(--content-highlight);
+}
+:global(.markdown) .agentTitle,
+.agentTitle {
+  margin: 0;
+  font: var(--weight-semibold) var(--text-2xl)/var(--lh-2xl) var(--font-sans);
+  color: var(--content-primary);
+}
+:global(.markdown) .agentText,
+.agentText,
+:global(.markdown) .asideText,
+.asideText {
+  margin: 0;
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-secondary);
+}
+:global(.markdown) .asideText,
+.asideText {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-lg);
+  line-height: var(--lh-lg);
+  color: var(--content-primary);
+}
+
+/* Guide cards: K11, a caps label with its icon, the title as the card's one target, one line. */
+:global(.markdown) ul.guides,
+.guides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0 0 var(--space-xl6);
+  padding: 0;
+  list-style: none;
+}
+:global(.markdown) .guides li + li {
+  margin-top: 0;
+}
+.guide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-xl);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+  transition: background-image var(--dur-fast) var(--ease-standard);
+}
+.guide:hover {
+  background-image: linear-gradient(var(--fill-hover), var(--fill-hover));
+}
+.guide:active {
+  background-image: linear-gradient(var(--fill-press), var(--fill-press));
+}
+.guideHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.guideIcon {
+  color: var(--content-highlight);
+}
+.eyebrow {
+  font: var(--weight-semibold) var(--text-xs)/var(--lh-xs) var(--font-sans);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--content-tertiary);
+}
+:global(.markdown) .guideTitle,
+.guideTitle {
+  font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans);
+  color: var(--content-primary);
+  text-decoration: none;
+}
+.guideTitle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+.guideTitle:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.guideText {
+  flex: 1;
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+}
+.guideMore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+  font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--text-button);
+}
+
+@media (max-width: 996px) {
+  :global(.markdown) ul.guides,
+  .guides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) { /* bp-md */
+  .agent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agentAside {
+    border-top: 1px solid var(--border-subtle);
+    border-left: 0;
+  }
+  :global(.markdown) ul.guides,
+  .guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Inside a doc page, .markdown underlines every link and caps the width of lists: not these. */
+:global(.markdown) a.button,
+:global(.markdown) a.textLink,
+:global(.markdown) a.guideTitle {
+  text-decoration: none;
+}
+:global(.markdown) a.primary {
+  color: var(--action-on);
+}
+:global(.markdown) a.tonal {
+  color: var(--tonal-on);
+}
+:global(.markdown) a.textLink {
+  color: var(--text-button);
+}
+:global(.markdown) > ul.guides {
+  max-width: none;
+}
+:global(.markdown) .heroTitle {
+  margin: 0;
+}

@@ -23,6 +23,12 @@ const config = {
 
   plugins: [
     require.resolve('./plugins/llms-txt.js'),
+    // `import text from './file.txt?raw'` gives the file's text: the AI prompt is one file
+    // (docs/plugins/prompt.txt), copied by its button and served as /plugins/prompt.md.
+    () => ({
+      name: 'raw-imports',
+      configureWebpack: () => ({module: {rules: [{resourceQuery: /raw/, type: 'asset/source'}]}}),
+    }),
     [
       '@docusaurus/plugin-client-redirects',
       {
@@ -41,6 +47,8 @@ const config = {
           ['/plugins/third-party-user-interface', '/plugins/how-to/own-user-interface'],
           ['/plugins/plugin-publishing', '/plugins/how-to/publish'],
           ['/plugins/submission-checklist', '/plugins/reference/rules'],
+          ['/plugins/ai', '/plugins'],
+          ['/plugins/how-to/write-with-ai', '/plugins'],
         ].map(([from, to]) => ({from, to})),
       },
     ],

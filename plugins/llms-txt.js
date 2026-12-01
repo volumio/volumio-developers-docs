@@ -1,5 +1,5 @@
 // Writes /llms.txt, an index of every page for AI tools (llmstxt.org), and each page's Markdown source next to it,
-// so /plugins/writing-a-plugin.md is the plain text of /plugins/writing-a-plugin.
+// so /plugins/reference/cli.md is the plain text of /plugins/reference/cli. The AI prompt goes to /plugins/prompt.md.
 const fs = require('fs');
 const path = require('path');
 
@@ -25,6 +25,7 @@ module.exports = function llmsTxt(context) {
         groups.set(section, [...(groups.get(section) ?? []), line]);
       }
       const body = [...groups].map(([section, lines]) => `## ${section}\n\n${lines.join('\n')}`).join('\n\n');
+      fs.copyFileSync(path.join(siteDir, 'docs/plugins/prompt.txt'), path.join(outDir, 'plugins/prompt.md'));
       fs.writeFileSync(path.join(outDir, 'llms.txt'), `# ${siteConfig.title}\n\n> ${siteConfig.tagline}\n\n${body}\n`);
     },
   };

@@ -16,7 +16,6 @@ module.exports = {
       type: 'category',
       label: 'How-to',
       items: [
-        'plugins/how-to/write-with-ai',
         'plugins/how-to/test-on-a-device',
         'plugins/how-to/settings-page',
         'plugins/how-to/music-service',

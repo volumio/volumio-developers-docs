@@ -21,7 +21,7 @@ A Volumio plugin is a folder of files. This page lists each file `volumio-plugin
 | `test/` | Tests that run the plugin against a fake Volumio, `test/volumio.js` | `npm test` |
 | `README.md` | What the plugin does and how to set it up | Users, moderators |
 | `LICENSE` | The licence, MIT by default | Users, moderators |
-| `AGENTS.md`, `VOLUMIO_API.md`, `CLAUDE.md` | Instructions for coding agents. See [Write a plugin with AI](/plugins/how-to/write-with-ai). | Coding agents |
+| `AGENTS.md`, `VOLUMIO_API.md`, `CLAUDE.md` | Instructions for coding agents. See [Build with your AI agent](/plugins#build-with-your-ai-agent). | Coding agents |
 | `catalog.json` | Placeholder tracks, in a `music_service` only | `index.js` of the template |
 
 A plugin can also ship a `requiredConf.json`, with the same shape as `config.json`. Each time Volumio loads the plugin, it writes every value of `requiredConf.json` into the saved settings, over what the user saved.

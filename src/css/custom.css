@@ -340,6 +340,10 @@ a:hover {
   color: var(--content-primary);
   text-wrap: balance;
 }
+/* The synthetic title's header spaces its title and page meta itself (DocItem/Content). */
+.markdown header h1 {
+  margin: 0;
+}
 .markdown h2 {
   margin: var(--space-xl6) 0 var(--space-lg);
   font: var(--weight-semibold) var(--text-2xl)/var(--lh-2xl) var(--font-sans);
@@ -432,6 +436,17 @@ code {
   vertical-align: baseline;
 }
 .markdown a code {
+  color: inherit;
+}
+/* A heading that names a command or a method keeps the heading's size and ink; the table of contents lists it as text. */
+.markdown :is(h2, h3) code {
+  font-size: 0.9em;
+  color: inherit;
+}
+.table-of-contents code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
   color: inherit;
 }
 .theme-code-block {

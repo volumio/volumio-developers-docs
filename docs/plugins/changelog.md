@@ -3,7 +3,7 @@ title: Changelog
 description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and changes to the checks every plugin pull request runs.
 ---
 
-Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. Each release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
+Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
 ## 0.3.2
 

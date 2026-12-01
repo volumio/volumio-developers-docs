@@ -140,5 +140,5 @@ Open the Volumio web UI and go to **Plugins** › **Installed Plugins**. Hello V
 
 - [Add a settings page](/plugins/how-to/settings-page) with your own fields.
 - [Test on a Volumio device](/plugins/how-to/test-on-a-device) as you change the code.
-- [Write a plugin with AI](/plugins/how-to/write-with-ai) to let a coding agent do the work.
+- [Build with your AI agent](/plugins#build-with-your-ai-agent) to let a coding agent do the work.
 - [Publish your plugin](/plugins/how-to/publish) when it is ready for other users.

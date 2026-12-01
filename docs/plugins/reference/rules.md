@@ -116,4 +116,4 @@ A plugin published before these rules gets warnings, not errors, for the problem
 ## Related
 
 - [Troubleshooting](/plugins/troubleshooting) explains each finding and its fix.
-- [Write a plugin with AI](/plugins/how-to/write-with-ai) gives these rules to a coding agent.
+- The [AI prompt](/plugins#build-with-your-ai-agent) gives these rules to a coding agent.

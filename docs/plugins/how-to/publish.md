@@ -5,6 +5,8 @@ description: Put your Volumio plugin in the plugin store by opening a pull reque
 
 Put your plugin in the plugin store with a pull request to the [sources repository](https://github.com/volumio/volumio-plugins-sources-bookworm). Volumio's CI builds and checks the plugin, and Volumio publishes it. You never upload a package yourself. Updates to a plugin follow the same steps.
 
+Publishing through a pull request is new. If a step does not work for you, tell us in the [Plugins forum](https://community.volumio.com/c/plugins/53).
+
 ## Prerequisites
 
 - A [GitHub](https://github.com) account.
