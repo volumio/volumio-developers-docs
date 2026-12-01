@@ -2,74 +2,55 @@
 title: Plugins
 sidebar_label: Overview
 hide_title: true
-description: Volumio plugins add music services, hardware control and other features to Volumio 4. Build one with the Volumio plugin SDK, or ask a coding agent to build it, and publish it in the plugin store.
+hide_table_of_contents: true
+description: Volumio plugins add music services, hardware control and other features to Volumio 4. Ask a coding agent to build one, or write it with the Volumio plugin SDK, and publish it in the plugin store.
 ---
 
-import LinkCards from '@site/src/components/LinkCards';
 import BetaBadge from '@site/src/components/PluginsBeta';
-import {Hero, PrimaryLink, CopyButton, AgentCard, GuideCards} from '@site/src/components/SectionHome';
+import {Hero, StartPaths, Cards} from '@site/src/components/SectionHome';
 import prompt from './prompt.txt?raw';
 
 <Hero
   title="Volumio plugins"
-  badge={<BetaBadge />}
-  actions={<><PrimaryLink to="/plugins/get-started/first-plugin">Get started</PrimaryLink><CopyButton text={prompt} label="Copy prompt" /></>}>
-  Add a music service, a display or a remote to Volumio. Build it with the plugin SDK or ask your coding agent, then publish it in the plugin store with a pull request.
+  badge={<BetaBadge tipAlign="center" />}
+  note={<>The plugin SDK is in beta and changes with each release. See the <a href="/plugins/changelog">Changelog</a>, and tell us what to improve in the <a href="https://community.volumio.com/c/plugins/53">Plugins forum</a>.</>}>
+  Add a music service, a display or a remote to Volumio, and share it with every Volumio user through the plugin store.
 </Hero>
 
-:::info[A new way to build plugins]
-
-The plugin SDK, the plugin rules and these pages are in beta. They change with each release, as developers use them: the [Changelog](/plugins/changelog) lists every change. Tell us what works and what does not in the [Plugins forum](https://community.volumio.com/c/plugins/53).
-
-:::
-
-<AgentCard
-  id="build-with-your-ai-agent"
-  title="Build with your AI agent"
-  prompt={prompt}
-  aside="Prefer to write the code yourself?"
-  asideTo="/plugins/get-started/first-plugin"
-  asideLabel="Build your first plugin">
-  Paste the prompt into Claude Code, Codex, Cursor or Copilot. The agent asks what the plugin should do, creates it with the SDK, follows the plugin rules, and tries it on your Volumio.
-</AgentCard>
+<StartPaths prompt={prompt} firstPlugin="/plugins/get-started/first-plugin" />
 
 ## Guides
 
-Start from what you want to do. Each guide is a few steps with commands you can copy.
-
-<GuideCards
+<Cards
   items={[
-    {label: 'Get started', icon: 'rocket-02', title: 'Build your first plugin', to: '/plugins/get-started/first-plugin', text: 'Create a plugin, check it and run it on your Volumio in ten minutes.'},
-    {label: 'Device', icon: 'speaker-01', title: 'Test on a Volumio device', to: '/plugins/how-to/test-on-a-device', text: 'Install your plugin on a Volumio of your network and read its log.'},
-    {label: 'Settings', icon: 'settings-01', title: 'Add a settings page', to: '/plugins/how-to/settings-page', text: 'Let users change your plugin from the Volumio web UI.'},
-    {label: 'Music', icon: 'music-note-01', title: 'Build a music service', to: '/plugins/how-to/music-service', text: 'Show your service in Browse, play its tracks and answer searches.'},
-    {label: 'Publishing', icon: 'git-pull-request', title: 'Publish your plugin', to: '/plugins/how-to/publish', text: 'Open a pull request. Volumio builds, checks and publishes the plugin.'},
-    {label: 'Concept', icon: 'lightbulb-02', title: 'How a plugin runs', to: '/plugins/concepts/how-a-plugin-runs', text: 'What Volumio calls in your plugin, when, and what it expects back.'},
+    {icon: 'speaker-01', title: 'Test on a Volumio device', to: '/plugins/how-to/test-on-a-device', text: 'Install your plugin on a Volumio of your network and read its log.'},
+    {icon: 'settings-01', title: 'Add a settings page', to: '/plugins/how-to/settings-page', text: 'Let users change your plugin from the Volumio web UI.'},
+    {icon: 'music-note-01', title: 'Build a music service', to: '/plugins/how-to/music-service', text: 'Show your service in Browse, play its tracks and answer searches.'},
+    {icon: 'git-pull-request', title: 'Publish your plugin', to: '/plugins/how-to/publish', text: 'Open a pull request: Volumio builds, checks and publishes the plugin.'},
+    {icon: 'lightbulb-02', title: 'How a plugin runs', to: '/plugins/concepts/how-a-plugin-runs', text: 'What Volumio calls in your plugin, and what it expects back.'},
+    {icon: 'tool-02', title: 'Troubleshooting', to: '/plugins/troubleshooting', text: 'The fix for each check and deploy error.'},
   ]}
 />
 
 ## Reference
 
-<LinkCards>
-
-- [volumio-plugin CLI](/plugins/reference/cli): Every command of the SDK and its options.
-- [Plugin rules](/plugins/reference/rules): The rules every plugin follows, and the check behind each one.
-- [Plugin files](/plugins/reference/plugin-files): What each file holds, and every field of the manifest.
-- [index.js methods](/plugins/reference/index-js): What Volumio calls, and the calls a plugin makes into Volumio.
-- [UIConfig.json](/plugins/reference/uiconfig-json): Every field type of a settings page.
-- [Music service API](/plugins/reference/music-service-api): Browse, play and search for a music service.
-
-</LinkCards>
+<Cards
+  items={[
+    {icon: 'terminal', title: 'volumio-plugin CLI', to: '/plugins/reference/cli', text: 'Every command of the SDK and its options.'},
+    {icon: 'check-done-01', title: 'Plugin rules', to: '/plugins/reference/rules', text: 'The rules every plugin follows, and the check behind each one.'},
+    {icon: 'file-code-01', title: 'Plugin files', to: '/plugins/reference/plugin-files', text: 'What each file holds, and every field of the manifest.'},
+    {icon: 'code-02', title: 'index.js methods', to: '/plugins/reference/index-js', text: 'What Volumio calls, and the calls a plugin makes into Volumio.'},
+    {icon: 'settings-01', title: 'UIConfig.json', to: '/plugins/reference/uiconfig-json', text: 'Every field type of a settings page.'},
+    {icon: 'music-note-01', title: 'Music service API', to: '/plugins/reference/music-service-api', text: 'Browse, play and search for a music service.'},
+  ]}
+/>
 
 ## Help shape the plugin SDK
 
-The SDK is built in the open. Each release follows what developers report.
-
-<LinkCards>
-
-- [Plugins forum](https://community.volumio.com/c/plugins/53): Ask a question, propose a plugin, or tell us what to change.
-- [Plugin SDK on GitHub](https://github.com/volumio/volumio-plugin-sdk/issues): Report a bug in the SDK or in a check.
-- [Changelog](/plugins/changelog): What changed in each release of the SDK.
-- [Troubleshooting](/plugins/troubleshooting): The fix for each check and deploy error.
-
-</LinkCards>
+<Cards
+  items={[
+    {icon: 'message-chat-circle', title: 'Plugins forum', to: 'https://community.volumio.com/c/plugins/53', text: 'Ask a question, propose a plugin, or tell us what to change.'},
+    {icon: 'code-02', title: 'Plugin SDK on GitHub', to: 'https://github.com/volumio/volumio-plugin-sdk/issues', text: 'Report a bug in the SDK or in a check.'},
+    {icon: 'announcement-02', title: 'Changelog', to: '/plugins/changelog', text: 'What changed in each release of the SDK.'},
+  ]}
+/>

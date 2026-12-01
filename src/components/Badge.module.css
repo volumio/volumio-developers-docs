@@ -50,6 +50,10 @@
   pointer-events: none;
   transition: opacity var(--dur-fast) var(--ease-standard), visibility var(--dur-fast);
 }
+.tipCenter {
+  left: 50%;
+  transform: translateX(-50%);
+}
 .anchor:hover .tip,
 .anchor:focus-within .tip {
   opacity: 1;

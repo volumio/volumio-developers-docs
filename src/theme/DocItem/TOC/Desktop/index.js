@@ -9,8 +9,8 @@ import styles from './styles.module.css';
 
 const ISSUES_URL = 'https://github.com/volumio/volumio-developers-docs/issues/new';
 
-// The right rail, as on developers.cloudflare.com: the table of contents, "Was this page helpful?",
-// and links to edit the page or give feedback. Plugin pages send feedback to the Plugins forum,
+// The right rail, as on developers.cloudflare.com: the table of contents, "Was this page helpful?"
+// and a link to give feedback. Plugin pages send feedback to the Plugins forum,
 // the rest to the docs repository's issues.
 export default function TOCDesktopWrapper(props) {
   const {metadata} = useDoc();
@@ -21,14 +21,6 @@ export default function TOCDesktopWrapper(props) {
       <div className={styles.extras}>
         <PageFeedback variant="rail" />
         <ul className={styles.links}>
-          {metadata.editUrl && (
-            <li>
-              <Link to={metadata.editUrl} className={styles.link}>
-                <LineIcon name="edit-03" size={16} />
-                Edit page
-              </Link>
-            </li>
-          )}
           <li>
             <Link to={isPlugins ? FORUM_URL : ISSUES_URL} className={styles.link}>
               <LineIcon name="message-chat-circle" size={16} />
