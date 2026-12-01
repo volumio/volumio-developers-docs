@@ -1,8 +1,7 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const {themes} = require('prism-react-renderer');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -11,7 +10,13 @@ const config = {
   url: 'https://developers.volumio.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    // .md pages are CommonMark, .mdx pages are MDX, as in Docusaurus 2.
+    format: 'detect',
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
   favicon: 'img/favicon.ico',
   organizationName: 'volumio',
   projectName: 'volumio-developers-docs',
@@ -105,7 +110,7 @@ const config = {
         copyright: `Copyright © ${new Date().getFullYear()} Volumio SRL. Built with Docusaurus.`,
       },
       prism: {
-        theme: darkCodeTheme,
+        theme: themes.dracula,
       },
       colorMode: {
         defaultMode: 'dark',
