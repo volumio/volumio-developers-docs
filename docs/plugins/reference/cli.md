@@ -37,7 +37,7 @@ volumio-plugin init <dir> --id <id> --type <type> --function <function> --title 
 | `<dir>` | Yes | The folder to create |
 | `--id` | Yes | The plugin's id: 2 to 64 letters, digits and underscores, starting with a letter or a digit. No hyphens. |
 | `--type` | Yes | `audio_interface`, `miscellanea`, `music_service`, `system_controller`, `system_hardware` or `user_interface` |
-| `--function` | Yes | An id from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json) |
+| `--function` | Yes | An id from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json), or a new id in lowercase words joined by hyphens |
 | `--title` | Yes | The name shown in the store and the UI, 80 characters at most |
 | `--description` | Yes | What the plugin does, in one sentence |
 | `--author` | No | The name in `LICENSE`. Default: `The <title> authors` |

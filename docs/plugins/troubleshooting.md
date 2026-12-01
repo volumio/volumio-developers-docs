@@ -131,9 +131,9 @@ Use 2 to 64 letters, digits and underscores, such as `my_plugin`.
 
 ### function "my-new-thing" is not in the registry
 
-Rule `G1.function`. `function` in `volumio-plugin.json` is not in the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json).
+Rule `G1.function`, a warning. `function` in `volumio-plugin.json` is not in the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). The warning does not block the plugin.
 
-Pick a function from the registry. If none fits, propose your plugin in the [Plugins forum](https://community.volumio.com/c/plugins/53), and a moderator adds the function.
+Use a function from the registry when one fits. Otherwise keep yours, and name it in the [Plugins forum](https://community.volumio.com/c/plugins/53) so a moderator adds it.
 
 ### engines.volumio "four" is not a semver range
 
