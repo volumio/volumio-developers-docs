@@ -8,7 +8,7 @@ Install your plugin on a Volumio of your local network and read what the device 
 ## Prerequisites
 
 1. Install [Node.js](https://nodejs.org) 22 or later. `deploy` and `logs` need it to talk to the device.
-2. Have a Volumio 4 device on the same network as your computer, and know its address, such as `volumio.local` or `192.168.1.20`.
+2. Have a Volumio 4 device on the same network as your computer, and know its IP address, such as `192.168.1.20`. A `.local` name such as `volumio.local` does not resolve on every computer.
 3. Have a plugin that passes `volumio-plugin check`. See [Build your first plugin](/plugins/get-started/first-plugin).
 
 ## 1. Install the plugin
@@ -16,7 +16,7 @@ Install your plugin on a Volumio of your local network and read what the device 
 From the plugin's folder, run `deploy` with the address of your device:
 
 ```sh
-npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local .
+npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 .
 ```
 
 `deploy` does these steps:
@@ -24,7 +24,7 @@ npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local .
 1. Builds the plugin package on your computer and runs the checks on it. It stops when a check finds an error.
 2. Asks the device to install the package. The device downloads it from your computer.
 3. Reboots the device, so it loads the new code. The music stops for a minute or two.
-4. Starts the plugin and prints what the device logged meanwhile.
+4. Starts the plugin and prints the lines the device logged about it, and every warning and error. When the plugin did not start, it prints the whole log.
 
 If your computer's firewall asks, allow Node.js to accept incoming connections. The device downloads the package from your computer.
 
@@ -33,11 +33,11 @@ If your computer's firewall asks, allow Node.js to accept incoming connections. 
 `deploy` ends with one of these lines:
 
 ```txt
-✔ hello_volumio is running on volumio.local
+✔ hello_volumio is running on 192.168.1.20
 ```
 
 ```txt
-✖ hello_volumio did not start on volumio.local: the log above says why
+✖ hello_volumio did not start on 192.168.1.20: the log above says why
 ```
 
 When the plugin did not start, `deploy` exits with an error. Read the device log above that line: the error from your plugin is there. [Troubleshooting](/plugins/troubleshooting) covers the common causes.
@@ -47,7 +47,7 @@ When the plugin did not start, `deploy` exits with an error. Read the device log
 `logs` prints the device's log as it is written. Run it while you use the plugin in the Volumio web UI:
 
 ```sh
-npx --package=@volumio/plugin-sdk volumio-plugin logs volumio.local
+npx --package=@volumio/plugin-sdk volumio-plugin logs 192.168.1.20
 ```
 
 It runs until you press Ctrl+C. Add `--seconds 30` to stop it after 30 seconds. Lines your plugin writes with `this.logger` appear among the others: start them with the plugin's id, so you can find them. See [Log from a plugin](/plugins/how-to/logging).
@@ -70,7 +70,7 @@ A native module is compiled for one processor architecture. Your computer builds
 3. Install that package:
 
    ```sh
-   npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local <plugin-folder> --zip <out-folder>/<id>-<version>-armhf.zip
+   npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 <plugin-folder> --zip <out-folder>/<id>-<version>-armhf.zip
    ```
 
 ## Remove the plugin

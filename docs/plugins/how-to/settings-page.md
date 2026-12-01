@@ -137,7 +137,7 @@ onStart() {
 ## 7. Check that it works
 
 1. Run `npm test` and `npx --package=@volumio/plugin-sdk volumio-plugin check .`. Both must pass.
-2. Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local .`.
+2. Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 .`.
 3. In the Volumio web UI, go to **Plugins** › **Installed Plugins** and open the settings of Hello Volumio. The **Capital letters** switch is there.
 4. Turn it on and select **Save**. The toast **Settings saved** appears.
 

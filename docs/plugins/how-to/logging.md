@@ -7,7 +7,7 @@ Write the events that matter in your plugin to the Volumio log, and read them wh
 
 ## Write a log line
 
-The template keeps Volumio's logger as `this.logger`. Start each line with the plugin's id, so you can find your lines among the others:
+The template keeps Volumio's logger as `this.logger`. Start each line with the plugin's id, so you can find your lines among the others. `deploy` shows only the lines that name the plugin, and every warning and error:
 
 ```js title="index.js"
 this.logger.info('hello_volumio: connected to the service');
@@ -36,12 +36,12 @@ Volumio's logger is [winston](https://github.com/winstonjs/winston).
 Follow the device's log from your computer while you use the plugin:
 
 ```sh
-npx --package=@volumio/plugin-sdk volumio-plugin logs volumio.local
+npx --package=@volumio/plugin-sdk volumio-plugin logs 192.168.1.20
 ```
 
 It runs until you press Ctrl+C. Add `--seconds 30` to stop after 30 seconds. `logs` needs Node.js 22 or later.
 
-`volumio-plugin deploy` also prints what the device logged while the plugin started. See [Test on a Volumio device](/plugins/how-to/test-on-a-device).
+`volumio-plugin deploy` also prints the lines the device logged about the plugin while it started. See [Test on a Volumio device](/plugins/how-to/test-on-a-device).
 
 ## Related
 

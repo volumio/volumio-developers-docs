@@ -77,7 +77,7 @@ resetSettings() {
 
 ## Check that it works
 
-1. Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy volumio.local .`.
+1. Install the plugin with `npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 .`.
 2. Open the Volumio web UI and do what shows the toast or the modal.
 3. For a modal, select the button with `emit: 'callMethod'`. The toast from `resetSettings` appears.
 

@@ -5,6 +5,19 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.3.5
+
+2026-12-01
+
+- `volumio-plugin package` builds for an architecture the manifest declares. On an arm64 Mac, a plugin that declares `armhf` and `amd64` is built for `armhf`, not `arm64`.
+- The package no longer holds `AGENTS.md`, `CLAUDE.md`, `VOLUMIO_API.md`, `.gitignore`, or the packages built before in an `--out` folder inside the plugin.
+- `package` runs outside a git checkout. It dates the zip now and warns that the zip is not reproducible.
+- `deploy` prints the lines the device logged about the plugin, and every warning and error, instead of the whole log. When the plugin did not start, it still prints the whole log.
+- `check` counts errors and warnings, and says when ShellCheck or gitleaks did not run because they are not installed.
+- A device that cannot be reached gets a hint. A `.local` name gets the advice to use the IP address.
+- `--help`, `-h` and `help` print the usage.
+- In a new plugin, `npm test` runs only the `*.test.js` files, not the fake Volumio in `test/volumio.js`.
+
 ## 0.3.4
 
 2026-12-01
