@@ -1,23 +1,70 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+/* Home: a Public hero (fluid display title, lead) over tappable Design System cards (K11: card fill, 1px subtle edge,
+   r16, padding 16, no shadow, one target and a chevron). */
+.page {
+  width: 100%;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-xl7) var(--pad-screen-x) var(--space-xl8);
 }
-
-@media screen and (max-width: 966px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.hero {
+  display: grid;
+  gap: var(--space-xl);
+  max-width: var(--width-prose);
+  margin-bottom: var(--space-xl6);
 }
-
-.buttons {
+.hero p {
+  margin: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: var(--space-lg);
+  height: 100%;
+  padding: var(--pad-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+  text-decoration: none;
+  transition: background-image var(--dur-fast) var(--ease-standard);
+}
+.card:hover {
+  background-image: linear-gradient(var(--fill-hover), var(--fill-hover));
+  text-decoration: none;
+}
+.card:active {
+  background-image: linear-gradient(var(--fill-press), var(--fill-press));
+}
+.text {
+  display: grid;
+  gap: var(--space-xs);
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-primary);
+}
+.body {
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+}
+.chev {
+  flex: none;
+  color: var(--content-tertiary);
+}
+@media (max-width: 767px) { /* bp-md */
+  .page {
+    padding-top: var(--space-xl6);
+  }
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

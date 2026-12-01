@@ -1,0 +1,57 @@
+/* A Design System card (K11) holding two chips (K8): rest on border-subtle, selected in the K7 recipe with a 16 check. */
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg) var(--space-xl3);
+  margin-top: var(--space-xl6);
+  padding: var(--pad-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+}
+.question {
+  margin: 0;
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  letter-spacing: 0;
+  color: var(--content-primary);
+}
+.chips {
+  display: flex;
+  gap: var(--space-md);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-compact);
+  padding: 0 var(--space-xl);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: none;
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+.chip:hover {
+  border-color: var(--border-default);
+}
+.chip:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.chip[aria-pressed='true'] {
+  background: var(--fill-selected);
+  border-color: var(--indicator);
+  color: var(--content-on-tint);
+}
+.thanks {
+  flex-basis: 100%;
+  margin: 0;
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+}
+.thanks:empty {
+  display: none;
+}
