@@ -1,0 +1,61 @@
+/* Badge (K22): type-badge, pill, padding 0 6. Neutral rests on a 1px border-subtle edge in content-tertiary;
+   new is the tonal green, no edge. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font: var(--weight-medium) var(--text-xs)/var(--lh-xs) var(--font-sans);
+  letter-spacing: var(--type-badge-tracking);
+  text-transform: uppercase;
+  color: var(--content-tertiary);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.new {
+  border-color: transparent;
+  background: var(--tonal-fill);
+  color: var(--tonal-on);
+}
+.badge:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Tooltip (K18): bg-secondary card, 1px border-subtle, r10, padding 8/12, max 16rem, 8 above the anchor. */
+.anchor {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+.tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: var(--z-tooltip);
+  width: max-content;
+  max-width: 16rem;
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-tooltip);
+  background: var(--bg-secondary);
+  font: var(--weight-regular) var(--text-xs)/var(--lh-xs) var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--content-secondary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard), visibility var(--dur-fast);
+}
+.tipCenter {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.anchor:hover .tip,
+.anchor:focus-within .tip {
+  opacity: 1;
+  visibility: visible;
+}

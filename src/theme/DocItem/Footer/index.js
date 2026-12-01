@@ -1,49 +1,17 @@
-import React, {useState} from 'react';
+import React from 'react';
 import Footer from '@theme-original/DocItem/Footer';
-import LineIcon from '@site/src/components/LineIcon';
-import styles from './styles.module.css';
+import {useDoc} from '@docusaurus/plugin-content-docs/client';
+import PageFeedback from '@site/src/components/PageFeedback';
+import styles from '@site/src/components/PageFeedback.module.css';
 
-const ANSWERS = [
-  {value: 'yes', label: 'Yes'},
-  {value: 'no', label: 'No'},
-];
-
-// "Was this page helpful?" under every page. A vote goes to Google Analytics as docs_feedback
-// (helpful: yes | no, page: the path); the site loads gtag in production builds only.
-function Feedback() {
-  const [answer, setAnswer] = useState(null);
-  const vote = (value) => {
-    if (value === answer) return;
-    setAnswer(value);
-    window.gtag?.('event', 'docs_feedback', {helpful: value, page: window.location.pathname});
-  };
-  return (
-    <section className={styles.card} aria-labelledby="feedback-title">
-      <h2 id="feedback-title" className={styles.question}>Was this page helpful?</h2>
-      <div className={styles.chips}>
-        {ANSWERS.map(({value, label}) => (
-          <button
-            key={value}
-            type="button"
-            className={styles.chip}
-            aria-pressed={answer === value}
-            onClick={() => vote(value)}>
-            {answer === value && <LineIcon name="check" size={16} />}
-            {label}
-          </button>
-        ))}
-      </div>
-      <p className={styles.thanks} role="status">
-        {answer && 'Thanks for letting us know.'}
-      </p>
-    </section>
-  );
-}
-
+// The feedback card under every page. When the page has a table of contents, wide screens show the
+// question in the right rail instead (DocItem/TOC/Desktop), so the card stays for narrow screens.
 export default function FooterWrapper(props) {
+  const {toc, frontMatter} = useDoc();
+  const inRail = !frontMatter.hide_table_of_contents && toc.length > 0;
   return (
     <>
-      <Feedback />
+      <PageFeedback className={inRail ? styles.narrowOnly : undefined} />
       <Footer {...props} />
     </>
   );

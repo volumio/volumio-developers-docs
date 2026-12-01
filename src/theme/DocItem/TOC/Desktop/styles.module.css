@@ -1,0 +1,38 @@
+/* The rail scrolls as one sticky column: the table of contents gives up its own stickiness. */
+.rail {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + var(--space-xl));
+  max-height: calc(100vh - var(--ifm-navbar-height) - var(--space-xl3));
+  overflow-y: auto;
+}
+.rail :global(.theme-doc-toc-desktop) {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+.extras {
+  display: grid;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl2);
+  padding: var(--space-xl) 0 0 var(--space-lg);
+  border-top: 1px solid var(--border-subtle);
+}
+.links {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+  text-decoration: none;
+}
+.link:hover {
+  color: var(--content-primary);
+  text-decoration: none;
+}

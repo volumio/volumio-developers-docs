@@ -57,4 +57,4 @@ This Manifest UI source code is not available
 
 ### Plugins
 
-Plugins are an easy way to extend Volumio's functionality. For more informations see the [Plugins Section](/plugins/plugins-overview)
+Plugins are an easy way to extend Volumio's functionality. For more informations see the [Plugins Section](/plugins)

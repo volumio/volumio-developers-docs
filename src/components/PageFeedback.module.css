@@ -55,3 +55,25 @@
 .thanks:empty {
   display: none;
 }
+
+/* In the right rail, as on developers.cloudflare.com: a caps question over the chips, no card. */
+.rail {
+  display: grid;
+  gap: var(--space-md);
+}
+.rail .question {
+  font: var(--weight-semibold) var(--text-xs)/var(--lh-xs) var(--font-sans);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--content-tertiary);
+}
+.rail .chip {
+  min-height: 36px;
+  padding: 0 var(--space-lg);
+}
+/* With the rail on screen, the card under the page is for narrow screens only. */
+@media (min-width: 997px) {
+  .narrowOnly {
+    display: none;
+  }
+}

@@ -21,7 +21,38 @@ const config = {
   organizationName: 'volumio',
   projectName: 'volumio-developers-docs',
 
-  plugins: [require.resolve('./plugins/llms-txt.js')],
+  plugins: [
+    require.resolve('./plugins/llms-txt.js'),
+    // `import text from './file.txt?raw'` gives the file's text: the AI prompt is one file
+    // (docs/plugins/prompt.txt), copied by its button and served as /plugins/prompt.md.
+    () => ({
+      name: 'raw-imports',
+      configureWebpack: () => ({module: {rules: [{resourceQuery: /raw/, type: 'asset/source'}]}}),
+    }),
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        // The plugin pages before the section was rewritten.
+        redirects: [
+          ['/plugins/plugins-overview', '/plugins'],
+          ['/plugins/writing-a-plugin', '/plugins/get-started/first-plugin'],
+          ['/plugins/plugin-structure', '/plugins/reference/plugin-files'],
+          ['/plugins/index-js', '/plugins/reference/index-js'],
+          ['/plugins/uiconfig-json', '/plugins/reference/uiconfig-json'],
+          ['/plugins/music-service', '/plugins/how-to/music-service'],
+          ['/plugins/toast-messages', '/plugins/how-to/toasts-and-modals'],
+          ['/plugins/modals', '/plugins/how-to/toasts-and-modals'],
+          ['/plugins/logging', '/plugins/how-to/logging'],
+          ['/plugins/dsp-reporting', '/plugins/how-to/dsp-elements'],
+          ['/plugins/third-party-user-interface', '/plugins/how-to/own-user-interface'],
+          ['/plugins/plugin-publishing', '/plugins/how-to/publish'],
+          ['/plugins/submission-checklist', '/plugins/reference/rules'],
+          ['/plugins/ai', '/plugins'],
+          ['/plugins/how-to/write-with-ai', '/plugins'],
+        ].map(([from, to]) => ({from, to})),
+      },
+    ],
+  ],
 
   presets: [
     [
@@ -30,8 +61,6 @@ const config = {
       ({
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          editUrl: 'https://github.com/volumio/volumio-developers-docs/tree/master',
           routeBasePath: '/',
         },
         theme: {
@@ -76,7 +105,7 @@ const config = {
           {
             title: 'Docs',
             items: [
-              {label: 'Plugins', to: '/plugins/plugins-overview'},
+              {label: 'Plugins', to: '/plugins'},
               {label: 'API', to: '/api/volumio-api-overview'},
               {label: 'Device porting', to: '/devices-porting/Introduction'},
               {label: 'Architecture', to: '/Architecture/system-architecture'},

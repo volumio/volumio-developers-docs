@@ -1,0 +1,241 @@
+/* A section landing page on the developers.cloudflare.com model, in Design System parts only:
+   Public display title and lead, medium buttons (K2 primary, tonal secondary), K11 cards, Untitled UI icons. */
+
+/* Hero, centred over the page */
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-lg);
+  max-width: 44rem;
+  margin: var(--space-xl4) auto var(--space-xl7);
+  text-align: center;
+}
+.heroBadge {
+  display: flex;
+}
+:global(.markdown) .heroTitle,
+.heroTitle {
+  margin: 0;
+  font: var(--weight-semibold) var(--type-display-size)/var(--type-display-lh) var(--font-sans);
+  letter-spacing: var(--type-display-tracking);
+  color: var(--content-primary);
+}
+:global(.markdown) .lead,
+.lead {
+  max-width: none;
+  margin: 0;
+  font: var(--weight-medium) var(--type-lead-sm-size)/var(--type-lead-sm-lh) var(--font-sans);
+  color: var(--content-secondary);
+}
+:global(.markdown) .note,
+.note {
+  max-width: none;
+  margin: 0;
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-tertiary);
+}
+
+/* Buttons (K2), medium: 44 high, r10, padding 16, 16/24 600. Primary is the one green action. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--button-h-md);
+  padding: 0 var(--space-xl);
+  border: 0;
+  border-radius: var(--radius-button-md);
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.primary {
+  background: var(--action-fill);
+  color: var(--action-on);
+}
+.primary:hover {
+  background: var(--action-hover);
+}
+.primary:active {
+  background: var(--action-press);
+}
+.tonal {
+  background: var(--tonal-fill);
+  color: var(--tonal-on);
+}
+.tonal:hover {
+  background: var(--tonal-hover);
+}
+.tonal:active {
+  background: var(--tonal-press);
+}
+:global(.markdown) a.button,
+:global(.markdown) a.button:hover {
+  text-decoration: none;
+}
+:global(.markdown) a.tonal {
+  color: var(--tonal-on);
+}
+
+/* The two ways to start: two K11 cards of the same shape, side by side. */
+.paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl7);
+}
+.path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+}
+.pathIcon,
+.cardIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button-md);
+  background: var(--bg-tertiary);
+  color: var(--content-highlight);
+}
+:global(.markdown) .pathTitle,
+.pathTitle {
+  margin: var(--space-sm) 0 0;
+  font: var(--weight-semibold) var(--text-2xl)/var(--lh-2xl) var(--font-sans);
+  color: var(--content-primary);
+}
+:global(.markdown) .pathText,
+.pathText {
+  max-width: none;
+  margin: 0;
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-secondary);
+}
+:global(.markdown) ol.steps,
+.steps {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: none;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+:global(.markdown) .steps li,
+.steps li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin: 0;
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-primary);
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--tonal-fill);
+  font: var(--weight-semibold) var(--text-xs)/1 var(--font-sans);
+  color: var(--tonal-on);
+}
+.pathAction {
+  display: flex;
+  margin-top: auto;
+  padding-top: var(--space-lg);
+}
+
+/* Cards with an icon: K11, one target (the title covers the card), a chevron. */
+:global(.markdown) ul.cards,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  max-width: none;
+  margin: 0 0 var(--space-xl7);
+  padding: 0;
+  list-style: none;
+}
+:global(.markdown) .cards li + li {
+  margin-top: 0;
+}
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding: var(--pad-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
+  transition: background-image var(--dur-fast) var(--ease-standard);
+}
+.card:hover {
+  background-image: linear-gradient(var(--fill-hover), var(--fill-hover));
+}
+.card:active {
+  background-image: linear-gradient(var(--fill-press), var(--fill-press));
+}
+.cardBody {
+  display: grid;
+  flex: 1;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+:global(.markdown) a.cardTitle,
+.cardTitle {
+  font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans);
+  color: var(--content-primary);
+  text-decoration: none;
+}
+.cardTitle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+.cardTitle:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.cardText {
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+}
+.chevron {
+  flex: none;
+  align-self: center;
+  color: var(--content-tertiary);
+}
+
+@media (max-width: 996px) {
+  :global(.markdown) ul.cards,
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) { /* bp-md */
+  .paths,
+  :global(.markdown) ul.cards,
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .path {
+    padding: var(--space-xl);
+  }
+}

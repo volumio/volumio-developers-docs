@@ -1,0 +1,41 @@
+/* Title, then one row of small actions over a subtle rule, as on developers.cloudflare.com. */
+.header {
+  display: grid;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl3);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-xl);
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  color: var(--content-secondary);
+  text-decoration: none;
+  cursor: pointer;
+}
+.action:hover {
+  color: var(--content-primary);
+  text-decoration: none;
+}
+.action:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+:global(.markdown) a.action {
+  color: var(--content-secondary);
+  text-decoration: none;
+}
+:global(.markdown) a.action:hover {
+  color: var(--content-primary);
+}

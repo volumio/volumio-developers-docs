@@ -1,0 +1,146 @@
+---
+title: volumio-plugin CLI
+description: The commands of volumio-plugin, the Volumio plugin SDK's command-line tool, with their arguments, options and exit codes.
+---
+
+`volumio-plugin` is the command-line tool of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), published on npm as `@volumio/plugin-sdk`. It creates, checks, packages and installs plugins.
+
+## Run a command
+
+Run any command through `npx`, from the plugin's folder:
+
+```sh
+npx --package=@volumio/plugin-sdk volumio-plugin <command> [arguments] [options]
+```
+
+The CLI needs Node.js 20 or later. `deploy` and `logs` need Node.js 22 or later, for its built-in WebSocket.
+
+| Command | Does |
+| --- | --- |
+| [`init`](#init) | Creates a new plugin from a template |
+| [`check`](#check) | Runs the gates G1 and G2 on a plugin folder |
+| [`package`](#package) | Builds the plugin package and runs every gate on it |
+| [`arch`](#arch) | Prints the architectures the plugin declares |
+| [`deploy`](#deploy) | Installs the plugin on a Volumio device and starts it |
+| [`logs`](#logs) | Prints a Volumio device's log as it is written |
+
+## `init`
+
+Creates a new plugin in a folder that does not exist or is empty. The plugin runs on Volumio and passes every check.
+
+```sh
+volumio-plugin init <dir> --id <id> --type <type> --function <function> --title <title> --description <text> [--author <name>] [--skip-install]
+```
+
+| Option | Required | Value |
+| --- | --- | --- |
+| `<dir>` | Yes | The folder to create |
+| `--id` | Yes | The plugin's id: 2 to 64 letters, digits and underscores, starting with a letter or a digit. No hyphens. |
+| `--type` | Yes | `audio_interface`, `miscellanea`, `music_service`, `system_controller`, `system_hardware` or `user_interface` |
+| `--function` | Yes | An id from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json) |
+| `--title` | Yes | The name shown in the store and the UI, 80 characters at most |
+| `--description` | Yes | What the plugin does, in one sentence |
+| `--author` | No | The name in `LICENSE`. Default: `The <title> authors` |
+| `--skip-install` | No | Skips `npm install`, so no `package-lock.json` is written |
+
+A `music_service` gets the music service template, with Browse, play and search. Every other type gets the generic template. [Plugin files](/plugins/reference/plugin-files) lists the files.
+
+## `check`
+
+Runs gate G1, on the manifest and the required files, and gate G2, on the code and `install.sh`. Exits with 1 when any error is found.
+
+```sh
+volumio-plugin check [plugin-dir ...] [--built] [--json]
+```
+
+| Option | Value |
+| --- | --- |
+| `plugin-dir` | One or more plugin folders. Default: the current folder |
+| `--built` | Checks a built package instead of the source. Adds `G1.main` and `G1.file.i18n` |
+| `--json` | Prints the result as JSON |
+
+Each finding has a severity, a rule id, a place and a fix:
+
+```txt
+✖ hello_volumio (v2)
+  error   G2.js.console-log  index.js:82  console.log bypasses the Volumio logger
+        fix: Log through this.logger
+```
+
+| Severity | Meaning |
+| --- | --- |
+| `error` | Blocks the pull request |
+| `warning` | Reported, does not block |
+| `todo` | A field a plugin without `volumio-plugin.json` can add |
+
+A folder without `volumio-plugin.json` is read from its `package.json`. ShellCheck and gitleaks findings appear only when those tools are installed. The CI always has them. [Plugin rules](/plugins/reference/rules) lists every rule.
+
+## `package`
+
+Builds the plugin package for the architecture of the computer it runs on, and runs every gate on the result. The CI runs it for each architecture, inside Volumio's build container.
+
+```sh
+volumio-plugin package [plugin-dir] [--out <dir>] [--report-only]
+```
+
+| Option | Value |
+| --- | --- |
+| `plugin-dir` | The plugin folder. Default: the current folder |
+| `--out` | The folder to write to. Default: `dist-plugin` |
+| `--report-only` | Exits with 0 even when a gate finds an error |
+
+`package` copies the plugin without `.git`, `.github`, `node_modules` and test folders, and runs `npm run build` when the plugin has one. Then it installs the production dependencies and runs G1 with `--built`, G2 and G3. It writes three files:
+
+| File | Holds |
+| --- | --- |
+| `<id>-<version>-<arch>.zip` | The package |
+| `<id>-<version>-<arch>.zip.sha256` | The package's SHA-256 checksum |
+| `<id>-<version>-<arch>.provenance.json` | The source repository and commit, the workflow run, the SDK version and every finding |
+
+The same commit always gives the same zip: files are sorted and share one modification time. That time is the commit time, so `package` runs inside a git checkout, or with `SOURCE_DATE_EPOCH` set.
+
+## `arch`
+
+Prints the architectures in the manifest's `arch` field, as JSON.
+
+```sh
+volumio-plugin arch [plugin-dir]
+```
+
+```txt
+["armhf","amd64"]
+```
+
+## `deploy`
+
+Installs the plugin on a Volumio device of the local network and starts it, as the web UI would. No SSH is needed.
+
+```sh
+volumio-plugin deploy <device> [plugin-dir] [--zip <zip>]
+```
+
+| Option | Value |
+| --- | --- |
+| `<device>` | The device's address, such as `volumio.local` or `192.168.1.20` |
+| `plugin-dir` | The plugin folder. Default: the current folder |
+| `--zip` | Installs this package instead of building one. Use it for a plugin with native modules |
+
+`deploy` builds the package, serves it from your computer, and asks the device to install it. Then it reboots the device and starts the plugin. It prints what the device logged meanwhile. A plugin already on the device is updated and keeps its settings. `deploy` exits with 1 when the plugin did not start.
+
+## `logs`
+
+Prints a Volumio device's log as it is written.
+
+```sh
+volumio-plugin logs <device> [--seconds <n>]
+```
+
+| Option | Value |
+| --- | --- |
+| `<device>` | The device's address |
+| `--seconds` | Stops after this many seconds. Default: runs until Ctrl+C |
+
+## Related
+
+- [Test on a Volumio device](/plugins/how-to/test-on-a-device)
+- [Troubleshooting](/plugins/troubleshooting)
