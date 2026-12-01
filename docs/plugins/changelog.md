@@ -5,6 +5,13 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.3.3
+
+2026-12-01
+
+- `volumio-plugin package` writes to a relative `--out` folder, the default `dist-plugin` included. In 0.3.2 it stopped with `zip failed:` and no message.
+- `VOLUMIO_API.md` in every new plugin lists `addDSPSignalPathElement`, `removeDSPSignalPathElement` and `registerThirdPartyUI`.
+
 ## 0.3.2
 
 2026-11-30
