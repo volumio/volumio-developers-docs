@@ -4,8 +4,8 @@ You are helping someone build a plugin for Volumio 4, the music player operating
 
 ## Start
 
-1. Ask what the plugin should do, which service or device it talks to, and the address of a Volumio on their network to test it on (such as volumio.local or 192.168.1.20).
-2. Read the function registry: https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json. If a plugin already covers that function, tell the person: Volumio keeps one plugin per function, and improving that plugin is the way in. If no function fits, tell the person to propose the plugin in the Volumio forum (https://community.volumio.com/c/plugins/53) before you write code.
+1. Ask what the plugin should do, which service or device it talks to, and the IP address of a Volumio on their network to test it on (such as 192.168.1.20). Use the IP address: volumio.local does not resolve on every computer.
+2. Read the function registry: https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json. If a plugin already covers that function, tell the person: Volumio keeps one plugin per function, and improving that plugin is the way in. If no function fits, pick a new id in lowercase words joined by hyphens and go on: `check` reports it as a warning, which does not block the plugin. Tell the person to name the new function in the Volumio forum (https://community.volumio.com/c/plugins/53), so a moderator adds it to the registry.
 3. Create the plugin with the SDK, never by hand: `npx --package=@volumio/plugin-sdk volumio-plugin init <folder> --id <id> --type <type> --function <function> --title <title> --description <text>`.
    - `id`: letters, digits and underscores, no hyphens.
    - `type`: `music_service` for a source of music in Browse; otherwise `audio_interface`, `system_controller`, `system_hardware`, `user_interface` or `miscellanea`.

@@ -15,8 +15,8 @@ Every rule comes from one of these principles.
 
 | Principle | What it means |
 | --- | --- |
-| One plugin per function | A device never runs two plugins that do the same job. When a plugin for your function exists, improve it. |
-| Propose before you build | A new plugin starts with a short proposal in the forum: what it does, its function, the services it calls. |
+| One plugin per function | A device never runs two plugins that do the same job. When a plugin for your function exists, improve it. Volumio does not enforce this rule yet. |
+| Propose before you build | A new plugin starts with a short proposal in the forum: what it does, its function, the services it calls. You can build while the proposal is discussed. |
 | Volumio stays up | A plugin never crashes Volumio, even when its service stops working or the network is not ready. It reports the error, retries when the network is back, and stops cleanly. |
 | Only add, never modify | A plugin adds files and packages of its own. It never changes what ships in the Volumio image, nor another plugin's files. Uninstall removes exactly what install added. |
 | Everything in the package | Dependencies ship inside the plugin, built for each architecture. System packages come only from APT. |
@@ -30,7 +30,7 @@ Every rule comes from one of these principles.
 | Rule | Check | Runs today |
 | --- | --- | --- |
 | The plugin has a `volumio-plugin.json` that matches the schema, with no other fields | `G1.schema` | Yes |
-| `function` is an entry of the function registry | `G1.function` | Yes |
+| `function` is an entry of the function registry. A function outside it is a warning | `G1.function` | Yes |
 | `engines.volumio` is a semver range, and `engines.api` is `"1"` | `G1.engines`, `G1.schema` | Yes |
 | `package.json` sets no `name`, `version` or `volumio_info`. The build writes them from the manifest | `G1.package-json` | Yes |
 | The plugin has a README and a LICENSE file | `G1.file.readme`, `G1.file.license` | Yes |

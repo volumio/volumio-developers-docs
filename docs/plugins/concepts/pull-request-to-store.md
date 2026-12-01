@@ -45,7 +45,7 @@ The store holds plugins published before these checks existed. For each of them,
 
 ## One plugin per function
 
-Each plugin has a function, such as `tidal` or `web-radio`, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). A device never runs two plugins with the same function. When a plugin for your function already exists, improve that plugin. When no function fits your plugin, propose it in the [Plugins forum](https://community.volumio.com/c/plugins/53) before you write code, and a moderator adds the function.
+Each plugin has a function, such as `tidal` or `web-radio`, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). A device never runs two plugins with the same function. When a plugin for your function already exists, improve that plugin. When no function fits your plugin, use a new id in lowercase words joined by hyphens, such as `my-radio`, and name it in the [Plugins forum](https://community.volumio.com/c/plugins/53). `check` reports a function outside the registry as a warning, so you can build the plugin while a moderator adds the function. Volumio does not enforce one plugin per function yet.
 
 ## Beta and stable channels
 

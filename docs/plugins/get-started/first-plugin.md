@@ -26,7 +26,7 @@ Each option sets one field of the plugin:
 | --- | --- |
 | `--id` | The plugin's name on the device. Letters, digits and underscores, no hyphens. |
 | `--type` | The kind of plugin. `miscellanea` is for a plugin that fits no other [type](/plugins/concepts/how-a-plugin-runs#plugin-types). |
-| `--function` | The job the plugin does, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). This guide borrows `http-caller`. A plugin you publish needs its own function: see [Publish your plugin](/plugins/how-to/publish). |
+| `--function` | The job the plugin does, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). This guide borrows `http-caller`. When no function fits your plugin, use a new id in lowercase words joined by hyphens: `check` reports it as a warning. |
 | `--title` | The name users read in the plugin store. |
 | `--description` | The sentence under the name in the plugin store. |
 

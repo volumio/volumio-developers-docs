@@ -58,7 +58,7 @@ echo "plugininstallend"
 | `id` | Yes | string | The plugin's folder name on the device. 2 to 64 letters, digits and underscores, starting with a letter or a digit. No hyphens. |
 | `version` | Yes | string | A semver version, such as `1.2.0` |
 | `type` | Yes | string | `audio_interface`, `miscellanea`, `music_service`, `system_controller`, `system_hardware` or `user_interface` |
-| `function` | Yes | string | An id from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json) |
+| `function` | Yes | string | An id from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json), or a new id in lowercase words joined by hyphens |
 | `title` | Yes | string | The name shown in the store and the UI. 1 to 80 characters. |
 | `description` | Yes | string | What the plugin does |
 | `engines` | Yes | object | `volumio`: a semver range, such as `>=4.0.0 <5.0.0`. `api`: `"1"`, the plugin API Volumio 4 runs. |
