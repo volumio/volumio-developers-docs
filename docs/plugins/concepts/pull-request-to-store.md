@@ -5,6 +5,10 @@ description: Every Volumio plugin reaches the plugin store through a pull reques
 
 Every plugin reaches the plugin store through a pull request to the [sources repository](https://github.com/volumio/volumio-plugins-sources-bookworm). Volumio's CI builds the plugin from that pull request and runs the same checks as `volumio-plugin check`. A Volumio moderator then publishes the package the CI built: first to the beta channel, then to stable. You never upload a package yourself.
 
+:::info Not open yet
+The CI does not build pull requests yet. Until it does, a plugin already in the store is updated with `volumio plugin submit`, as [Publish your plugin](/plugins/how-to/publish) explains. A new plugin made with the SDK waits for this flow.
+:::
+
 ## The path of a release
 
 1. You open a pull request. It adds or changes one plugin folder in the sources repository, with a higher `version`.

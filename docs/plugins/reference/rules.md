@@ -106,7 +106,7 @@ Every rule comes from one of these principles.
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| Every release goes through a pull request to the sources repository. Volumio's CI builds it and Volumio publishes it | CI | Yes |
+| Every release goes through a pull request to the sources repository. Volumio's CI builds it and Volumio publishes it | CI | No |
 | A plugin that needs an account or a token comes with test credentials, sent privately | Review | Yes |
 
 ## Plugins already in the store
