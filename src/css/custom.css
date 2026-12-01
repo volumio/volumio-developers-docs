@@ -61,6 +61,15 @@ html[data-theme] {
   --ifm-pre-border-radius: var(--radius-lg);
   --docusaurus-highlighted-code-line-bg: var(--fill-selected);
 
+  /* Syntax colours (site-specific: the Design System has none), all role tokens that hold 4.5:1 on the code card */
+  --syntax-comment: var(--content-tertiary);
+  --syntax-punctuation: var(--content-secondary);
+  --syntax-keyword: var(--content-on-tint);
+  --syntax-string: var(--content-warning);
+  --syntax-number: var(--content-info);
+  --syntax-function: var(--content-info);
+  --syntax-tag: var(--content-error);
+
   --ifm-navbar-background-color: var(--bg-nav);
   --ifm-navbar-height: 72px;
   --ifm-navbar-shadow: none;
@@ -228,6 +237,18 @@ a:hover {
     --ifm-navbar-height: 64px;
     --ifm-navbar-padding-horizontal: var(--space-xl);
   }
+}
+
+/* Theme switch (site-specific): an icon button at the 44 compact target, cycling system, light and dark */
+.navbar [class*='toggleButton'] {
+  width: var(--tap-compact);
+  height: var(--tap-compact);
+  border-radius: var(--radius-button-md);
+  color: var(--content-secondary);
+}
+.navbar [class*='toggleButton']:hover {
+  background: var(--fill-hover);
+  color: var(--content-primary);
 }
 
 /* Search: a compact text field (TextField: bg-input, border-control, r8) at the 44 tap floor */

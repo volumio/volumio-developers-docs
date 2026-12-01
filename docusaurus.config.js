@@ -105,10 +105,10 @@ const config = {
       prism: {
         theme: prismTheme,
       },
-      // Design System: dark Modern by default, light when the system asks for it.
+      // Design System: dark Modern by default; the switch cycles the system's theme, light and dark.
       colorMode: {
         defaultMode: 'dark',
-        disableSwitch: true,
+        disableSwitch: false,
         respectPrefersColorScheme: true,
       },
       algolia: {
