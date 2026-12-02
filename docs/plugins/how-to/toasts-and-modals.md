@@ -55,7 +55,7 @@ this.commandRouter.broadcastMessage('openModal', {
       name: this.strings.RESET,
       class: 'btn btn-warning',
       emit: 'callMethod',
-      payload: { endpoint: 'miscellanea/hello_volumio', method: 'resetSettings', data: {} },
+      payload: { endpoint: 'system_controller/hello_volumio', method: 'resetSettings', data: {} },
     },
   ],
 });

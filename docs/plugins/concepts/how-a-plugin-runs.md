@@ -17,8 +17,7 @@ Every plugin has one type. The type decides where the plugin lives on the device
 | `audio_interface` | An audio input or output the user does not browse | AirPlay, Bluetooth, UPnP renderer, a DSP |
 | `system_hardware` | Hardware connected to the device | Buttons, LEDs, a rotary encoder, an amplifier relay, a remote |
 | `user_interface` | A way to see or control Volumio from outside the web UI | A display, an on-screen UI, a REST bridge |
-| `system_controller` | Parts of the system itself | Networking, storage, updates |
-| `miscellanea` | Anything that fits no other type | A scrobbler, a scheduler |
+| `system_controller` | Parts of the system itself, or a service in the background | Networking, storage, updates, a scrobbler, a scheduler |
 
 Only a `music_service` appears in Browse and gets Browse, play and search calls. [Build a music service](/plugins/how-to/music-service) covers them.
 
