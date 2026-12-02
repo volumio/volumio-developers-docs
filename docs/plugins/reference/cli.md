@@ -95,7 +95,7 @@ volumio-plugin package [plugin-dir] [--out <dir>] [--report-only]
 | --- | --- |
 | `<id>-<version>-<arch>.zip` | The package |
 | `<id>-<version>-<arch>.zip.sha256` | The package's SHA-256 checksum |
-| `<id>-<version>-<arch>.provenance.json` | The source repository and commit, the workflow run, the SDK version and every finding |
+| `<id>-<version>-<arch>.provenance.json` | The source repository and commit, the workflow run, the SDK version, every finding, and each file outside `node_modules` that is not text, with its SHA-256 and, for an ELF file, its architecture |
 
 The same commit always gives the same zip: files are sorted and share one modification time. That time is the commit time, or `SOURCE_DATE_EPOCH` when it is set. Outside a git checkout, `package` uses the current time and warns that the zip is not reproducible.
 
