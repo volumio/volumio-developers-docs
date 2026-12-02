@@ -5,6 +5,14 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.3.9
+
+2026-12-02
+
+- `miscellanea` is no longer a plugin type. A plugin that works in the background, with no music to browse, is a `system_controller`.
+- The plugin API lists how a plugin reads what is playing: `volumioGetState()` and `addCallback('volumioPushState', callback)`.
+- No plugin moves to Deprecated before the new plugin store. There the move is automatic, and the author has 90 days to answer: see [Duplicates and Deprecated](/plugins/concepts/pull-request-to-store#duplicates-and-deprecated).
+
 ## 0.3.8
 
 2026-12-02
