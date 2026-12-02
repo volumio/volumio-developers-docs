@@ -43,8 +43,8 @@ Every rule comes from one of these principles.
 | Rule | Check | Runs today |
 | --- | --- | --- |
 | Log with `this.logger`, never `console.log` | `G2.js.console-log` | Yes |
-| Run a program with `execFile` or `spawn` and its arguments as a list. No `exec`, no `shell: true`. A value from the settings never reaches a shell | `G2.js.shell` | Yes |
-| No blocking calls: no `execSync`, `execFileSync` or `spawnSync`, no synchronous network calls. They freeze playback and the UI | `G2.js.sync-exec`; network calls: G8 | Yes |
+| Run a program with `execFile` or `spawn` and its arguments as a list. No `exec`, no `shell: true`. A value from the settings never reaches a shell. Taking `exec` from `child_process` is the finding, under any name (`util.promisify(exec)` included) | `G2.js.shell` | Yes |
+| No blocking calls: no `execSync`, `execFileSync` or `spawnSync`, under any name, and no synchronous network calls. They freeze playback and the UI | `G2.js.sync-exec`; network calls: G8 | Yes |
 | No `process.exit`, and no process-wide `uncaughtException` or `unhandledRejection` handlers | `G2.js.process-exit`, `G2.js.global-handler` | Yes |
 | Never replace a Volumio method (`this.commandRouter.something = ...`) | `G2.js.command-router-override` | Yes |
 | No private key or service token in any file. A key the service needs is typed by the user in the settings | `G2.secret` | Yes |
@@ -52,14 +52,17 @@ Every rule comes from one of these principles.
 | A long-running program runs as a systemd unit the plugin declares in `system.services`, never as a child process of the plugin | G8 | No |
 | No password piped into sudo (`echo volumio \| sudo -S`) | G8 | No |
 
-## install.sh
+## install.sh and uninstall.sh
+
+The checks read every JavaScript file the package ships, and both scripts.
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| POSIX `sh`, because Volumio runs it with dash: `set -e`, no `pipefail`, no `\|\| true`, no ShellCheck warnings | `G2.shell.*`, `G2.shellcheck.*` | Yes |
-| System packages only as `apt-get install -y <package>`, each named in full and listed in `system.apt`. No npm, pip, dpkg or local `.deb` | `G2.shell.package-manager` | Yes |
-| Every download is checked with `sha256sum -c` | `G2.shell.download` | Yes |
-| Never write a sudoers rule | `G2.shell.sudoers` | Yes |
+| POSIX `sh`, because Volumio runs both scripts with dash: no `pipefail`, no ShellCheck warnings | `G2.shell.pipefail`, `G2.shellcheck.*` | Yes |
+| `install.sh` makes `set -eu` its first command, never turns it off with `set +e`, and has no `\|\| true`. `uninstall.sh` may go on past what is already gone | `G2.shell.set-e`, `G2.shell.or-true` | Yes |
+| System packages only as `apt-get update` and `apt-get install -y <package>`, each named in full and listed in `system.apt`; `uninstall.sh` may `apt-get remove` or `purge` them. No upgrade, no other removal, no `apt-mark`, no `apt-key`, and no other package manager: npm, pip, gem, cargo, go, snap, flatpak, `dpkg -i`. Queries such as `dpkg --print-architecture` are fine | `G2.shell.package-manager` | Yes |
+| Each download is saved to a file and checked with `sha256sum -c` against a digest written in the script or a checksum file shipped in the plugin, never one downloaded beside it. A download is never piped to a shell | `G2.shell.download` | Yes |
+| Never write a sudoers rule. `uninstall.sh` may remove one an older version wrote | `G2.shell.sudoers` | Yes |
 | Never change, overwrite or remove a file or package that ships in the Volumio image (`/boot`, `/etc/asound.conf`, `mpd.conf` and the like), nor another plugin's files | G4 | No |
 | Uninstall removes exactly what install added, and nothing else | G4 | No |
 

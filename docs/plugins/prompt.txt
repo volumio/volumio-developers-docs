@@ -31,11 +31,11 @@ Run `npm test` and `npx --package=@volumio/plugin-sdk volumio-plugin check .`. B
 ## Rules the checks enforce
 
 - Log with `this.logger`, never `console.log`.
-- Run a program with `execFile` or `spawn` and its arguments as a list. No `exec`, no `shell: true`: a value from the settings never reaches a shell. No `execSync` or `spawnSync`, and no synchronous network call: they freeze playback and the UI.
+- Run a program with `execFile` or `spawn` and its arguments as a list. No `exec`, no `shell: true`: a value from the settings never reaches a shell. No `execSync` or `spawnSync`, and no synchronous network call: they freeze playback and the UI. These hold under any name: `util.promisify(exec)` is still `exec`.
 - No `process.exit`, and no process-wide `uncaughtException` or `unhandledRejection` handlers.
 - Never replace a Volumio method (`this.commandRouter.something = ...`), and never `require` Volumio's own files.
 - No API key, token or private key in any file. A key the service needs is typed by the user in the settings page.
-- `install.sh` runs with `sh` (dash) as root: POSIX shell only, `set -e`, no `pipefail`, no `|| true`. Install a system package only as `apt-get install -y <package>`, each named in full and listed in `system.apt` in the manifest. No npm, pip or dpkg there. Check every download with `sha256sum -c`. Never write a sudoers rule, and never pipe a password into sudo.
+- `install.sh` and `uninstall.sh` run with `sh` (dash) as root: POSIX shell only, no `pipefail`. `install.sh` makes `set -eu` its first command, never `set +e`, and has no `|| true`. Install a system package only as `apt-get install -y <package>`, each named in full and listed in `system.apt` in the manifest; `uninstall.sh` may `apt-get remove -y` those. No upgrade, no other removal, no other package manager (npm, pip, dpkg, gem, cargo and the like). Save each download to a file and check it with `sha256sum -c` against a digest written in the script; never pipe a download to a shell. Never write a sudoers rule, and never pipe a password into sudo.
 - Dependencies ship inside the plugin. Commit `package-lock.json`. Every production dependency has a licence and no high or critical `npm audit` advisory.
 
 ## Rules the device tests will check

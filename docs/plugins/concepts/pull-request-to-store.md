@@ -27,7 +27,7 @@ A gate is a group of automatic checks. Each check reports a finding with a rule 
 | Gate | Checks | Runs on every pull request |
 | --- | --- | --- |
 | G1 | The manifest and the files every plugin has | Yes |
-| G2 | The code, `install.sh`, secrets, dependencies and their licences | Yes |
+| G2 | The code, `install.sh` and `uninstall.sh`, secrets, dependencies and their licences | Yes |
 | G3 | The build: the lockfile, native modules for each architecture | Yes |
 | G4 | What installing the plugin changes on a real device | No |
 | G5 | That the plugin survives a lost network or a service that stops answering | No |
