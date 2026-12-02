@@ -249,6 +249,12 @@ At boot Volumio waits at most 30 seconds for all plugins' `onStart`, then goes o
 
 Resolve `onStart` at once and do the slow work afterwards. Retry a login when the network comes back.
 
+### Failed to open ALSA device "volumio": Device or resource busy, right after deploy
+
+Volumio plays its startup sound for about 5 seconds after every plugin has started, so after `deploy` too. A track started in those seconds cannot open the audio output, and the player goes back to stop.
+
+Press Play again once the startup sound has ended.
+
 ## Still stuck?
 
 Ask in the [Plugins forum](https://community.volumio.com/c/plugins/53). Include:
