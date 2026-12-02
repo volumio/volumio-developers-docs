@@ -64,13 +64,19 @@ Rule `G2.secret`. A file of the plugin holds a private key or a service token. T
 
 Remove the secret and revoke it: once pushed, it is public. Let the user type the key in the plugin's settings page, or read it from the device at runtime.
 
-## install.sh
+## install.sh and uninstall.sh
 
 ### install.sh does not stop on the first error
 
-Rule `G2.shell.set-e`. `install.sh` does not start with `set -e`. Volumio runs the script with `sh`, so a `-e` on the shebang line does not count.
+Rule `G2.shell.set-e`. The first command of `install.sh` is not `set -e`. Volumio runs the script with `sh`, so a `-e` on the shebang line does not count, and a `set -e` after other commands, or inside a function, leaves them unchecked.
 
-Add `set -eu` as the first command after the shebang line.
+Make `set -eu` the first command after the shebang line.
+
+### set +e lets install.sh go on after an error
+
+Rule `G2.shell.set-e`. `set +e` turns off what `set -e` turned on, and the rest of `install.sh` goes on after a failed command.
+
+Remove it. Run a command that may fail as the condition of an `if`.
 
 ### pipefail stops install.sh: Volumio runs it with sh (dash), which has no pipefail
 
@@ -90,13 +96,19 @@ Add the package to `system.apt`:
 
 ### install.sh runs a package manager
 
-Rule `G2.shell.package-manager`. `install.sh` runs npm, yarn, pnpm, pip or `dpkg -i`.
+Rule `G2.shell.package-manager`. `install.sh` runs npm, yarn, pnpm, pip, gem, cargo, go, snap or flatpak.
 
 List npm packages in `package.json`: the build puts them in the package. Install Debian packages with `apt-get install -y <package>`, listed in `system.apt`.
 
+### install.sh runs apt-get dist-upgrade
+
+Rule `G2.shell.package-manager`. `install.sh` uses the system's package tools for something other than `apt-get update` and installing the packages `system.apt` declares: an upgrade, a removal, `dpkg -i`, `apt-mark` or `apt-key`. These change what ships in Volumio, on every device that installs the plugin.
+
+Remove the command. `uninstall.sh` may `apt-get remove` or `purge` the packages `system.apt` declares.
+
 ### a download with no checksum check
 
-Rule `G2.shell.download`. `install.sh` downloads a file with `wget` or `curl` and never checks it.
+Rule `G2.shell.download`. The script downloads a file with `wget` or `curl` and no later `sha256sum -c` checks that file. Each download is checked on its own. The digest is written in the script, or in a checksum file shipped in the plugin: a digest downloaded from beside the file proves only that the transfer worked.
 
 Check the file with `sha256sum -c` before you use it:
 
@@ -104,6 +116,12 @@ Check the file with `sha256sum -c` before you use it:
 wget -O /tmp/tool.tar.gz https://example.com/tool-1.2.0.tar.gz
 echo "<sha256>  /tmp/tool.tar.gz" | sha256sum -c
 ```
+
+### a download run by a shell: nothing checks it before it runs
+
+Rule `G2.shell.download`. A download is piped to `sh` or `bash`, or run with `sh -c "$(curl ...)"`. Nothing can check it before it runs as root.
+
+Save the script to a file, check it as above, then run it.
 
 ### || true hides a failure
 

@@ -36,8 +36,8 @@ A plugin written before the SDK has only a `package.json`, with its metadata und
 
 Volumio runs both scripts as root with `sh`, which is dash on Volumio. The shebang line is ignored.
 
-- Use POSIX shell only. Start with `set -eu`. Do not use `pipefail`, which dash does not have.
-- Install system packages only as `apt-get install -y <package>`, each listed in `system.apt`.
+- Use POSIX shell only. Make `set -eu` the first command of `install.sh`. Do not use `pipefail`, which dash does not have.
+- Install system packages only as `apt-get install -y <package>`, each listed in `system.apt`. `uninstall.sh` may remove them with `apt-get remove -y <package>`.
 - End `install.sh` with `echo "plugininstallend"` and `uninstall.sh` with `echo "pluginuninstallend"`. Volumio waits for these lines to know the script finished.
 
 The template's `install.sh`:

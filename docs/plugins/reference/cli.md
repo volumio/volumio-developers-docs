@@ -47,7 +47,7 @@ A `music_service` gets the music service template, with Browse, play and search.
 
 ## `check`
 
-Runs gate G1, on the manifest and the required files, and gate G2, on the code and `install.sh`. Exits with 1 when any error is found.
+Runs gate G1, on the manifest and the required files, and gate G2, on the code that ships, `install.sh` and `uninstall.sh`. Exits with 1 when any error is found.
 
 ```sh
 volumio-plugin check [plugin-dir ...] [--built] [--json]
