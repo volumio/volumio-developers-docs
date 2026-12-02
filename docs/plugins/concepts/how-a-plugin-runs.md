@@ -75,7 +75,7 @@ Call `defer.resolve` and `defer.reject` on `defer`, as above. Passed on their ow
 this.commandRouter.pushToastMessage('success', 'Hello Volumio', 'Settings saved');
 ```
 
-A plugin never replaces a command router method and never loads Volumio's own files with `require`. Both change Volumio for every other plugin. [index.js methods](/plugins/reference/index-js#calls-into-volumio) lists the calls a plugin can make.
+A plugin never replaces a command router method and never loads Volumio's own code (`/volumio/app/...`) with `require`. The one module it takes from Volumio is `v-conf`. Both change Volumio for every other plugin. [index.js methods](/plugins/reference/index-js#calls-into-volumio) lists the calls a plugin can make.
 
 ## Settings
 

@@ -33,7 +33,7 @@ Every rule comes from one of these principles.
 | `function` is an entry of the function registry. A function outside it is a warning | `G1.function` | Yes |
 | `engines.volumio` is a semver range, and `engines.api` is `"1"` | `G1.engines`, `G1.schema` | Yes |
 | `package.json` sets no `name`, `version` or `volumio_info`. The build writes them from the manifest | `G1.package-json` | Yes |
-| The plugin has a README and a LICENSE file | `G1.file.readme`, `G1.file.license` | Yes |
+| The plugin has a README and a licence file: `LICENSE`, `LICENSE-MIT`, `COPYING`, `UNLICENSE` or a `LICENSES/` folder | `G1.file.readme`, `G1.file.license` | Yes |
 | The built package has `main` set to `index.js`, and an `i18n/strings_en.json` | `G1.main`, `G1.file.i18n` | Yes |
 | Every host the plugin connects to, streams included, is listed in `network` | G4 | No |
 | `version` (semver) goes up with each release | Review | Yes |
@@ -47,7 +47,7 @@ Every rule comes from one of these principles.
 | No blocking calls: no `execSync`, `execFileSync` or `spawnSync`, under any name, and no synchronous network calls. They freeze playback and the UI | `G2.js.sync-exec`; network calls: G8 | Yes |
 | No `process.exit`, and no process-wide `uncaughtException` or `unhandledRejection` handlers | `G2.js.process-exit`, `G2.js.global-handler` | Yes |
 | Never replace a Volumio method (`this.commandRouter.something = ...`) | `G2.js.command-router-override` | Yes |
-| No private key or service token in any file. A key the service needs is typed by the user in the settings | `G2.secret` | Yes |
+| No private key or service token in any file the package ships. A key the service needs is typed by the user in the settings. A string that only looks random is a warning | `G2.secret` | Yes |
 | Inline `eslint-disable` comments, `# shellcheck disable` directives and `.shellcheckrc` are ignored | All gates | Yes |
 | A long-running program runs as a systemd unit the plugin declares in `system.services`, never as a child process of the plugin | G8 | No |
 | No password piped into sudo (`echo volumio \| sudo -S`) | G8 | No |
@@ -61,7 +61,7 @@ The checks read every JavaScript file the package ships, and both scripts.
 | POSIX `sh`, because Volumio runs both scripts with dash: no `pipefail`, no ShellCheck warnings | `G2.shell.pipefail`, `G2.shellcheck.*` | Yes |
 | `install.sh` makes `set -eu` its first command, never turns it off with `set +e`, and has no `\|\| true`. `uninstall.sh` may go on past what is already gone | `G2.shell.set-e`, `G2.shell.or-true` | Yes |
 | System packages only as `apt-get update` and `apt-get install -y <package>`, each named in full and listed in `system.apt`; `uninstall.sh` may `apt-get remove` or `purge` them. No upgrade, no other removal, no `apt-mark`, no `apt-key`, and no other package manager: npm, pip, gem, cargo, go, snap, flatpak, `dpkg -i`. Queries such as `dpkg --print-architecture` are fine | `G2.shell.package-manager` | Yes |
-| Each download is saved to a file and checked with `sha256sum -c` against a digest written in the script or a checksum file shipped in the plugin, never one downloaded beside it. A download is never piped to a shell | `G2.shell.download` | Yes |
+| Each download is saved to a file and checked: with `sha256sum -c` against a digest written in the script or a checksum file shipped in the plugin, never one downloaded beside it unless its signature is checked; or with a signature check against a key the plugin ships. A download is never piped to a shell | `G2.shell.download` | Yes |
 | Never write a sudoers rule. `uninstall.sh` may remove one an older version wrote | `G2.shell.sudoers` | Yes |
 | Never change, overwrite or remove a file or package that ships in the Volumio image (`/boot`, `/etc/asound.conf`, `mpd.conf` and the like), nor another plugin's files | G4 | No |
 | Uninstall removes exactly what install added, and nothing else | G4 | No |
@@ -83,7 +83,7 @@ The checks read every JavaScript file the package ships, and both scripts.
 | Every method Volumio calls returns a kew promise: no `async` method, no native `Promise` | G7 | No |
 | `onVolumioStart` and `onStart` resolve within seconds and do long work afterwards. At boot Volumio waits 30 seconds for all plugins | G5 | No |
 | The plugin acts only between `onStart` and `onStop`. `onStop` releases everything: timers, sockets, child processes, Browse entries | G5 | No |
-| Call only the command router methods the plugin API lists, and never `require` Volumio's own files | G8 | No |
+| Call only the command router methods the plugin API lists, and never `require` Volumio's own code (`/volumio/app/...`). The one module taken from Volumio is `v-conf`, as `require('/volumio/node_modules/v-conf')`: it is GPL-3.0, so the plugin ships no copy | G8 | No |
 | Every text the user sees is an i18n key, with English always present. No placeholder title, description or README | G8 | No |
 | A `music_service`'s URIs start with `music_service/<id>`. `search` never rejects and puts a time limit on each request | G7 | No |
 | The plugin does not depend on the network being ready at start. A login retries when the network is back | G5 | No |
