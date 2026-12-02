@@ -6,6 +6,8 @@
   "routes": [
     { "pattern": "developers.volumio.com", "custom_domain": true, "previews_enabled": true }
   ],
+  // wrangler preview, which Workers Builds runs on each branch, needs this block, even empty.
+  "previews": {},
   "assets": {
     "directory": "./build",
     "html_handling": "drop-trailing-slash",
