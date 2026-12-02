@@ -119,6 +119,8 @@ A plugin calls Volumio through `this.commandRouter`. These calls make up plugin 
 | `volumioRemoveToBrowseSources(name)` | Removes a Browse entry by name | |
 | `volumioUpdateToBrowseSources(name, source)` | Changes a Browse entry in place | |
 | `servicePushState(state, id)` | Tells Volumio what a `music_service` that plays by itself is playing | |
+| `volumioGetState()` | What the player plays now: `status` (`play`, `pause` or `stop`), `title`, `artist`, `album`, `albumart`, `uri`, `service`, `seek` in milliseconds, `duration` in seconds, `volume` | object, not a promise |
+| `addCallback('volumioPushState', callback)` | Calls `callback` with the new state each time it changes. A callback cannot be removed: register it once, in `onVolumioStart`, and ignore it while the plugin is stopped | |
 
 Plugins that need them also use these calls:
 

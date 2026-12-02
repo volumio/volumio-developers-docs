@@ -44,7 +44,7 @@ In `UIConfig.json`, add a field to the section's `content`, and add its `id` to 
       "element": "section",
       "label": "TRANSLATE.SETTINGS",
       "icon": "fa-cog",
-      "onSave": { "type": "controller", "endpoint": "miscellanea/hello_volumio", "method": "saveSettings" },
+      "onSave": { "type": "controller", "endpoint": "system_controller/hello_volumio", "method": "saveSettings" },
       "saveButton": { "label": "TRANSLATE.SAVE", "data": ["greeting", "shout"] },
       "content": [
         {

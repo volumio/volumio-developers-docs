@@ -16,7 +16,7 @@ Open a terminal and run `init` from the Volumio plugin SDK:
 
 ```sh
 npx --package=@volumio/plugin-sdk volumio-plugin init hello_volumio \
-  --id hello_volumio --type miscellanea --function http-caller \
+  --id hello_volumio --type system_controller --function http-caller \
   --title "Hello Volumio" --description "Writes a greeting to the log"
 ```
 
@@ -25,7 +25,7 @@ Each option sets one field of the plugin:
 | Option | What it sets |
 | --- | --- |
 | `--id` | The plugin's name on the device. Letters, digits and underscores, no hyphens. |
-| `--type` | The kind of plugin. `miscellanea` is for a plugin that fits no other [type](/plugins/concepts/how-a-plugin-runs#plugin-types). |
+| `--type` | The kind of plugin. `system_controller` is for a plugin that works in the background, with no music to browse; see the [plugin types](/plugins/concepts/how-a-plugin-runs#plugin-types). |
 | `--function` | The job the plugin does, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). This guide borrows `http-caller`. When no function fits your plugin, use a new id in lowercase words joined by hyphens: `check` reports it as a warning. |
 | `--title` | The name users read in the plugin store. |
 | `--description` | The sentence under the name in the plugin store. |

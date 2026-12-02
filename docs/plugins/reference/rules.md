@@ -94,7 +94,7 @@ The checks read every JavaScript file the package ships, and both scripts.
 | --- | --- | --- |
 | A plugin that changes the audio path passes Volumio's audio test with Fusion DSP on, in every audio format | G6 | No |
 
-Volumio plans an analyzer module for spectrum and VU meters. Until it is published, a meter reads the audio through [AAMPP](/AAMPP/using-aampp), like any plugin that processes it; once the module is published, a meter may have to move to it.
+A spectrum or VU meter reads the audio through [AAMPP](/AAMPP/using-aampp), like any plugin that processes it.
 
 ## Behaviour on a device
 

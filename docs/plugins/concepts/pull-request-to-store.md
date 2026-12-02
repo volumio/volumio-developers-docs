@@ -47,6 +47,16 @@ The store holds plugins published before these checks existed. For each of them,
 
 Each plugin has a function, such as `tidal` or `web-radio`, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). A device never runs two plugins with the same function. When a plugin for your function already exists, improve that plugin. When no function fits your plugin, use a new id in lowercase words joined by hyphens, such as `my-radio`, add it to `registry/functions.json` with a pull request to [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk), and name it in your plugin's pull request. `check` reports a function outside the registry as a warning, so you can build the plugin while a moderator reviews that pull request. Volumio does not enforce one plugin per function yet.
 
+### Duplicates and Deprecated
+
+When several plugins cover one function, the registry lists the one kept under `plugin` and the others under `duplicates`. No plugin moves to Deprecated before the new plugin store. There the move is automatic, on what the store measures for each plugin:
+
+- it passes the checks;
+- it had a release in the last 12 months;
+- how many devices install it and use it, and how reliably it runs on them, from Volumio's telemetry.
+
+The store keeps the plugin that measures best and tells the author of every other one. Each author has 90 days to improve their plugin, or to bring what it does into the one kept. Then the plugin moves to Deprecated: it leaves the catalogue for new installs, keeps working where it is installed, and its users see a notice.
+
 ## Beta and stable channels
 
 The store has two channels:
