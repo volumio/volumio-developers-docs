@@ -24,13 +24,24 @@ pcm.in {
 
 There are several important things to note about this snippet:
 * The file name is of the form `<a>.<b>.conf`, where `<a>` and `<b>` are the "input" and "output" of the contribution snippet
+* Volumio links the snippets by these names, so name them after the plugin: Fusion DSP ships `volumioDsp.postDsp.10.conf`. A name another plugin also uses breaks the chain
 * The snippet does not attempt to directly address the audio hardware - it only deals with the behaviour of the plugin (in this case an no-op transform)
 * Snippets should expect that their input samples are linear, and should output linear samples.
 * The snippet must be prepared to handle a variety of input sample rates, bit depths, and channel counts. In most cases this will not need special handling, however if it does then an ALSA `plug` can be used.
 
 ### Providing an ALSA Contribution Snippet
 
-Plugins must opt-in to providing ALSA contributions. This is done by setting the `has_alsa_contribution` property to `true` in the `volumio_info` of the plugin's `package.json`.
+Plugins must opt-in to providing ALSA contributions.
+
+A plugin made with the [plugin SDK](/plugins) declares the `aampp` permission in `volumio-plugin.json`:
+
+```json
+"permissions": ["aampp"]
+```
+
+`volumio-plugin package` then sets `has_alsa_contribution` in the `package.json` it builds. Do not set `volumio_info` in the source `package.json`: `check` rejects it.
+
+A plugin without `volumio-plugin.json` sets the `has_alsa_contribution` property to `true` in the `volumio_info` of its `package.json`.
 
 ```json
 {

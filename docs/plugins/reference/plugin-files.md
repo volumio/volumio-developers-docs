@@ -82,11 +82,11 @@ echo "plugininstallend"
 | `broadcast` | Sends messages to every open Volumio UI |
 | `ui:toast` | Shows toasts |
 | `ui:modal` | Opens modal windows |
-| `aampp` | Processes audio through [AAMPP](/AAMPP/aampp-overview), Volumio's audio processing pipeline |
+| `aampp` | Processes audio through [AAMPP](/AAMPP/aampp-overview), Volumio's audio processing pipeline. `package` sets `has_alsa_contribution` from it, without which Volumio leaves the plugin's ALSA snippets out of the chain |
 | `spectrum` | Reads the audio spectrum |
 | `plugin:<type>.<id>` | Calls methods of another plugin, such as `plugin:music_service.mpd` |
 
-Volumio does not enforce permissions. They tell users and moderators what the plugin does.
+Volumio does not enforce permissions. Apart from `aampp`, they only tell users and moderators what the plugin does.
 
 ### System
 

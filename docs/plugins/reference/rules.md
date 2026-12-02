@@ -90,7 +90,8 @@ Every rule comes from one of these principles.
 | Rule | Check | Runs today |
 | --- | --- | --- |
 | A plugin that changes the audio path passes Volumio's audio test with Fusion DSP on, in every audio format | G6 | No |
-| A plugin that shows a spectrum or a VU meter uses Volumio's analyzer module, once Volumio publishes it | Review | No |
+
+Volumio plans an analyzer module for spectrum and VU meters. Until it is published, a meter reads the audio through [AAMPP](/AAMPP/using-aampp), like any plugin that processes it; once the module is published, a meter may have to move to it.
 
 ## Behaviour on a device
 
