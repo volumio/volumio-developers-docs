@@ -5,6 +5,13 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.3.7
+
+2026-12-02
+
+- The first line of `check` no longer shows `(v1)` or `(v2)`: `✔ my_radio: no errors, no warnings`.
+- A function outside the registry: the `fix:` line says to add it to `registry/functions.json` with a pull request to the SDK, and to name it in the plugin's pull request.
+
 ## 0.3.6
 
 2026-12-02
