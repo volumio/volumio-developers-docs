@@ -50,7 +50,7 @@ getConfigurationFiles() {
 
 ### `onVolumioStart()`
 
-Loads the saved settings with `v-conf`, from Volumio's own copy at `/volumio/node_modules/v-conf`. Resolves quickly: at boot Volumio waits at most 30 seconds for all plugins.
+Loads the saved settings with `v-conf`, from Volumio's own copy at `/volumio/node_modules/v-conf`: it is GPL-3.0, so the plugin does not ship one. Resolves quickly: at boot Volumio waits at most 30 seconds for all plugins.
 
 ```js
 onVolumioStart() {
@@ -128,7 +128,7 @@ Plugins that need them also use these calls:
 | `removeDSPSignalPathElement({ id })` | Removes that element | [Report DSP elements](/plugins/how-to/dsp-elements) |
 | `registerThirdPartyUI({ uiPrettyName, uiName, uiPath })` | Adds a user interface users can pick | [Add your own user interface](/plugins/how-to/own-user-interface) |
 
-A plugin never assigns to a command router method and never loads Volumio's own files with `require`.
+A plugin never assigns to a command router method and never loads Volumio's own code (`/volumio/app/...`) with `require`; `v-conf` is the one module it takes from Volumio.
 
 ## The logger
 

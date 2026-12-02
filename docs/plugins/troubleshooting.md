@@ -64,6 +64,12 @@ Rule `G2.secret`. A file of the plugin holds a private key or a service token. T
 
 Remove the secret and revoke it: once pushed, it is public. Let the user type the key in the plugin's settings page, or read it from the device at runtime.
 
+### generic-api-key (gitleaks): a string that looks like a secret
+
+Rule `G2.secret.generic-api-key`, a warning. gitleaks found a string that looks random next to a word such as `key`. It can be wrong: the sample key of RFC 6455 matches. If it is a secret, remove it and revoke it as above. If it is not, leave it: the warning does not block.
+
+Only the files the package ships are searched: a top-level `test` folder is not.
+
 ## install.sh and uninstall.sh
 
 ### install.sh does not stop on the first error
@@ -110,7 +116,7 @@ Remove the command. `uninstall.sh` may `apt-get remove` or `purge` the packages 
 
 Rule `G2.shell.download`. The script downloads a file with `wget` or `curl` and no later `sha256sum -c` checks that file. Each download is checked on its own. The digest is written in the script, or in a checksum file shipped in the plugin: a digest downloaded from beside the file proves only that the transfer worked.
 
-Check the file with `sha256sum -c` before you use it:
+Check the file with `sha256sum -c` before you use it, or check its signature (`openssl ... -verify`, `gpgv`, `minisign -V`, `signify -V`, `cosign verify-blob`) against a key the plugin ships:
 
 ```sh
 wget -O /tmp/tool.tar.gz https://example.com/tool-1.2.0.tar.gz
@@ -167,7 +173,7 @@ Remove the field from `package.json`, and set its value in `volumio-plugin.json`
 
 ### README is missing, LICENSE is missing
 
-Rules `G1.file.readme` and `G1.file.license`. The plugin folder has no README or no LICENSE file.
+Rules `G1.file.readme` and `G1.file.license`. The plugin folder has no README, or no licence file. A licence file is `LICENSE` (or `LICENCE`), `LICENSE-MIT` and the like, `COPYING`, `UNLICENSE`, or a `LICENSES/` folder.
 
 Add a `README.md` that says what the plugin does and how to set it up. Add a `LICENSE` that matches the `license` field.
 
@@ -195,7 +201,7 @@ Run `npm audit fix`, or update the package. When no fixed version exists, replac
 
 Rule `G2.licence.missing`. A production dependency has no licence, so it cannot be redistributed.
 
-Replace the dependency. GPL-family and unknown licences give the warnings `G2.licence.copyleft` and `G2.licence.unknown`, which do not block.
+Replace the dependency. A package with no `license` field that keeps its licence in a `LICENSE` or `COPYING` file, or in a License section of its README, gives a warning instead: check that the licence allows redistribution. GPL-family and unknown licences give the warnings `G2.licence.copyleft` and `G2.licence.unknown`, which do not block.
 
 ## Deploy
 
