@@ -62,7 +62,7 @@ volumio-plugin check [plugin-dir ...] [--built] [--json]
 The first line counts the errors and warnings. Each finding has a severity, a rule id, a place and a fix:
 
 ```txt
-✖ hello_volumio (v2): 1 error, no warnings
+✖ hello_volumio: 1 error, no warnings
   error   G2.js.console-log  index.js:82  console.log bypasses the Volumio logger
         fix: Log through this.logger
 ```

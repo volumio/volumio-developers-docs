@@ -8,7 +8,7 @@ Create a plugin that adds a music service to Volumio: an entry in Browse, tracks
 ## Prerequisites
 
 - [Node.js](https://nodejs.org) 22 or later, and a Volumio 4 device on your network.
-- Your service's function from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). If no function fits, use a new id in lowercase words joined by hyphens, and name it in the [Plugins forum](https://community.volumio.com/c/plugins/53).
+- Your service's function from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). If no function fits, use a new id in lowercase words joined by hyphens, add it to `registry/functions.json` with a pull request to [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk), and name it in your plugin's pull request.
 - A way to get a stream URL for each track from your service, such as an HTTP API.
 
 ## 1. Create the plugin
