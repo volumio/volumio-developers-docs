@@ -5,6 +5,12 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.3.8
+
+2026-12-02
+
+- The provenance file lists every file in the package outside `node_modules` that is not text, with its SHA-256 and, for an ELF file, its architecture. A file is not text when its first 8000 bytes hold a NUL byte, so WebAssembly modules, static libraries and firmware count too.
+
 ## 0.3.7
 
 2026-12-02
