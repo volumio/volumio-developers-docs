@@ -88,13 +88,13 @@ npx --package=@volumio/plugin-sdk volumio-plugin check .
 ```
 
 ```txt
-✔ hello_volumio (v2): no errors, no warnings
+✔ hello_volumio: no errors, no warnings
 ```
 
 When a rule fails, `check` names the rule, the file and the line, and says how to fix it. For example, a `console.log` in `index.js` gives this result:
 
 ```txt
-✖ hello_volumio (v2): 1 error, no warnings
+✖ hello_volumio: 1 error, no warnings
   error   G2.js.console-log  index.js:82  console.log bypasses the Volumio logger
         fix: Log through this.logger
 ```
