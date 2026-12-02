@@ -5,6 +5,24 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.3.6
+
+2026-12-02
+
+Answers to the reports filed in [issues 33 to 46](https://github.com/volumio/volumio-plugin-sdk/issues?q=is%3Aissue+33..46). The checks are stricter where they let through what they exist to stop, and fewer where they refused what is right. A plugin already in the store can now fail a check it passed before.
+
+- The `aampp` permission sets `has_alsa_contribution` in the package. Without it Volumio left the plugin's ALSA snippet out of the chain. `VOLUMIO_API.md` describes AAMPP: snippet names, `rebuildALSAConfiguration` and `sharedVars.registerCallback('alsa.outputdevice', ...)`.
+- A plugin published before the checks gets warnings, not errors, for the G1 problems it had: a missing README, a hyphen in its id.
+- `uninstall.sh` is checked like `install.sh`. It may go on past what is already gone, remove the packages `system.apt` declares, and remove a sudoers rule an older version wrote.
+- Each download is checked on its own. A digest written in the script, or a checksum file the script did not download or had signed, checks it, and so does a signature against a key the plugin ships. A download piped to a shell always fails.
+- APT is allow-listed. `install.sh` may run `apt-get update` and install the packages `system.apt` declares. Upgrades, other removals, `dpkg -i`, `apt-mark`, `apt-key`, gem, pip, cargo, go, snap and flatpak fail.
+- `set -eu` is the first command of `install.sh`, and `set +e` fails.
+- G2 reads every JavaScript file the package ships: tests below the top level, `*.test.js`, `*.spec.js`, `*.min.js`. Taking `exec`, `execSync`, `execFileSync` or `spawnSync` from `child_process` fails, under any name: `util.promisify(exec)` included.
+- `check` and `package` look for secrets in the same files, the ones that ship. `generic-api-key`, which guesses from how random a string looks, is a warning.
+- A dependency with no `license` field but a licence file, or a License section in its README, is a warning.
+- A licence file may be `COPYING`, `LICENSE-MIT`, `UNLICENSE` or a `LICENSES/` folder.
+- The rule on `require` names what it means: Volumio's code under `/volumio/app`. `v-conf`, which is GPL-3.0, is the one module a plugin takes from Volumio, by its literal path.
+
 ## 0.3.5
 
 2026-12-01
