@@ -63,6 +63,7 @@ echo "plugininstallend"
 | `description` | Yes | string | What the plugin does |
 | `engines` | Yes | object | `volumio`: a semver range, such as `>=4.0.0 <5.0.0`. `api`: `"1"`, the plugin API Volumio 4 runs. |
 | `arch` | Yes | array | The architectures to build for: `armhf`, `arm64`, `amd64`. At least one. |
+| `hardware` | No | array | The hardware the plugin needs to start: `audio`, `board`, `display`, `gpio`, `i2c`, `ir`, `spi`, `uart`, `usb`. G4's sandbox has none: a plugin that lists it and does not start there gets a warning, not an error. |
 | `permissions` | Yes | array | What the plugin does through Volumio. See [Permissions](#permissions). Can be empty. |
 | `license` | Yes | string | An [SPDX identifier](https://spdx.org/licenses/), such as `MIT` |
 | `icon` | No | string | A Font Awesome class, such as `fa-puzzle-piece` |
@@ -93,8 +94,8 @@ Volumio does not enforce permissions. Apart from `aampp`, they only tell users a
 | Field | Type | Value |
 | --- | --- | --- |
 | `system.apt` | array | The Debian packages `install.sh` installs, each named in full |
-| `system.services` | array | The systemd units the plugin installs, such as `my-daemon.service` |
-| `system.writes` | array | The absolute paths outside the plugin folder that the plugin writes |
+| `system.services` | array | The systemd units the plugin installs, of any type, such as `my-daemon.service` or `my-daemon.timer` |
+| `system.writes` | array | The absolute paths outside the plugin folder that the plugin writes. A file that ships in Volumio, such as `/boot/config.txt`, is listed by its full path. A folder that ships cannot be listed |
 
 ### Example
 
