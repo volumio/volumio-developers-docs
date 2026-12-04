@@ -29,8 +29,8 @@ A gate is a group of automatic checks. Each check reports a finding with a rule 
 | G1 | The manifest and the files every plugin has | Yes |
 | G2 | The code, `install.sh` and `uninstall.sh`, secrets, dependencies and their licences | Yes |
 | G3 | The build: the lockfile, native modules for each architecture | Yes |
-| G4 | What installing the plugin changes on a real device | No |
-| G5 | That the plugin survives a lost network or a service that stops answering | No |
+| G4 | What installing and uninstalling the plugin changes, in a sandbox: a Volumio release in a container | No |
+| G5 | That the plugin survives a lost network or a service that stops answering, in the same sandbox | No |
 | G6 | Audio playback, for audio plugins | No |
 | G7 | Install, play, update and uninstall on each Volumio product family | No |
 | G8 | A review of code quality, error handling and the settings page | No |
@@ -41,7 +41,7 @@ A plugin cannot switch a check off. `check` ignores inline `eslint-disable` comm
 
 ## Plugins already in the store
 
-The store holds plugins published before these checks existed. For each of them, the SDK keeps a list of the findings the plugin had on that day. Those findings are warnings. A new finding in the same plugin is an error.
+The store holds plugins published before these checks existed. For each of them, the SDK keeps a list of the findings the plugin had on that day. Those findings are warnings. A new finding in the same plugin is an error. G4 and G5 keep no such list: their findings are errors for every plugin.
 
 ## One plugin per function
 

@@ -1,6 +1,6 @@
 ---
 title: Plugin rules
-description: The 9 principles and 44 rules every Volumio plugin follows, with the check that enforces each rule and whether it runs on every pull request today.
+description: The 9 principles and 45 rules every Volumio plugin follows, with the check that enforces each rule and whether it runs on every pull request today.
 ---
 
 Every Volumio plugin follows these rules. Each rule names the check that enforces it. Checks whose id starts with G1, G2 or G3 run in `volumio-plugin check` and on every pull request. The others belong to gates that do not run yet, so a moderator checks those rules in review. [From pull request to store](/plugins/concepts/pull-request-to-store#gates) describes the gates.
@@ -18,7 +18,7 @@ Every rule comes from one of these principles.
 | One plugin per function | A device never runs two plugins that do the same job. When a plugin for your function exists, improve it. Volumio does not enforce this rule yet. |
 | Propose before you build | A new plugin starts with a short proposal in the forum: what it does, its function, the services it calls. You can build while the proposal is discussed. |
 | Volumio stays up | A plugin never crashes Volumio, even when its service stops working or the network is not ready. It reports the error, retries when the network is back, and stops cleanly. |
-| Only add, never modify | A plugin adds files and packages of its own. It never changes what ships in the Volumio image, nor another plugin's files. Uninstall removes exactly what install added. |
+| Only add, never modify | A plugin adds files and packages of its own. It never removes what ships in the Volumio image, changes a file that ships only when it declares it, and never touches another plugin's files. Uninstall removes what install added and puts back what it changed. |
 | Everything in the package | Dependencies ship inside the plugin, built for each architecture. System packages come only from APT. |
 | Declare what you do | Every host, system package, service, file outside the plugin folder and permission is listed in `volumio-plugin.json`. |
 | Built by Volumio | The package users install is built by Volumio's CI from your pull request. Installing by hand or over SSH is for development only. |
@@ -35,7 +35,8 @@ Every rule comes from one of these principles.
 | `package.json` sets no `name`, `version` or `volumio_info`. The build writes them from the manifest | `G1.package-json` | Yes |
 | The plugin has a README and a licence file: `LICENSE`, `LICENSE-MIT`, `COPYING`, `UNLICENSE` or a `LICENSES/` folder | `G1.file.readme`, `G1.file.license` | Yes |
 | The built package has `main` set to `index.js`, and an `i18n/strings_en.json` | `G1.main`, `G1.file.i18n` | Yes |
-| Every host the plugin connects to, streams included, is listed in `network` | G4 | No |
+| Every host the plugin connects to, streams included, is listed in `network`. G4 sees the hosts from the install to 15 seconds after the start; a host contacted later is checked in review | G4, Review | No |
+| A plugin that needs hardware to start lists it in `hardware`: `audio`, `board`, `display`, `gpio`, `i2c`, `ir`, `spi`, `uart` or `usb`. G4's sandbox has none: a plugin that lists it and does not start there gets a warning, any other plugin an error | `G4.start` | No |
 | `version` (semver) goes up with each release | Review | Yes |
 
 ## Code
@@ -63,8 +64,8 @@ The checks read every JavaScript file the package ships, and both scripts.
 | System packages only as `apt-get update` and `apt-get install -y <package>`, each named in full and listed in `system.apt`; `uninstall.sh` may `apt-get remove` or `purge` them. No upgrade, no other removal, no `apt-mark`, no `apt-key`, and no other package manager: npm, pip, gem, cargo, go, snap, flatpak, `dpkg -i`. Queries such as `dpkg --print-architecture` are fine | `G2.shell.package-manager` | Yes |
 | Each download is saved to a file and checked: with `sha256sum -c` against a digest written in the script or a checksum file shipped in the plugin, never one downloaded beside it unless its signature is checked; or with a signature check against a key the plugin ships. A download is never piped to a shell | `G2.shell.download` | Yes |
 | Never write a sudoers rule. `uninstall.sh` may remove one an older version wrote | `G2.shell.sudoers` | Yes |
-| Never change, overwrite or remove a file or package that ships in the Volumio image (`/boot`, `/etc/asound.conf`, `mpd.conf` and the like), nor another plugin's files | G4 | No |
-| Uninstall removes exactly what install added, and nothing else | G4 | No |
+| Never remove a file or package that ships in the Volumio image, nor change another plugin's files. A file that ships and that the plugin changes (`/boot/config.txt`, `/etc/asound.conf` and the like) is listed in `system.writes` by its full path. A folder that ships cannot be listed | `G4.write`, `G4.apt` | No |
+| Uninstall removes the files and units install added, and puts back the files it changed. Packages may stay: another plugin may need them. What the plugin added under `/data/INTERNAL`, the user's storage that Volumio shares on the network as Internal Storage, may stay: keep the user's backups, fonts and images there | `G4.uninstall` | No |
 
 ## Dependencies
 
@@ -98,10 +99,12 @@ A spectrum or VU meter reads the audio through [AAMPP](/AAMPP/using-aampp), like
 
 ## Behaviour on a device
 
+G4 and G5 run in a sandbox: a Volumio release in a container, of the package's architecture, armhf or amd64. There is no sandbox for arm64. An error stands only when a second run shows it too. G6 and G7 run on Volumio devices.
+
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| Installing the plugin changes on the device only what the manifest declares: packages, files, services, hosts | G4 | No |
-| The plugin survives a lost network or a service that stops answering, without taking Volumio down. No process is left after stop | G5 | No |
+| Installing the plugin changes only what the manifest declares: packages, files, services, hosts | G4 | No |
+| The plugin survives losing the network while it runs, starts without it, and survives a service that stops answering, without taking Volumio down. No process is left after stop | G5 | No |
 | An audio plugin plays audio correctly | G6 | No |
 | The plugin installs, plays, updates and uninstalls on each Volumio product family | G7 | No |
 | The plugin reaches the quality score for its code, error handling, settings page, network use and disk use | G8 | No |
@@ -115,7 +118,9 @@ A spectrum or VU meter reads the audio through [AAMPP](/AAMPP/using-aampp), like
 
 ## Plugins already in the store
 
-A plugin published before these rules gets warnings, not errors, for the problems it had when the rules arrived. Any new problem is an error. A plugin with only a `package.json` gets warnings where a plugin with `volumio-plugin.json` gets errors.
+A plugin published before these rules gets warnings, not errors, for the problems G1, G2 and G3 found when the rules arrived. Any new problem is an error. A plugin with only a `package.json` gets warnings where a plugin with `volumio-plugin.json` gets errors.
+
+G4 and G5 make no exception: every finding is an error, for every plugin. A plugin with only a `package.json` cannot declare packages, services, paths or hosts, so it moves to `volumio-plugin.json`.
 
 ## Related
 

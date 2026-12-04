@@ -40,7 +40,8 @@ Run `npm test` and `npx --package=@volumio/plugin-sdk volumio-plugin check .`. B
 
 ## Rules the device tests will check
 
-- Only add, never modify: create the plugin's own files and install packages the image lacks. Never change, overwrite or remove a file or package that ships in Volumio (`/boot`, `/etc/asound.conf`, `mpd.conf` and the like), nor another plugin's files. `uninstall.sh` removes exactly what `install.sh` added. A problem in Volumio itself is a pull request to Volumio, not a change from the plugin.
+- Only add, never modify: create the plugin's own files and install packages the image lacks. Never remove a file or package that ships in Volumio, nor change another plugin's files. Change a file that ships (`/boot/config.txt`, `/etc/asound.conf` and the like) only when the plugin cannot work without it, and list it in `system.writes` by its full path. `uninstall.sh` removes the files and units `install.sh` added and puts back what it changed; packages may stay. A problem in Volumio itself is a pull request to Volumio, not a change from the plugin.
+- If the plugin needs hardware to start, list it in `hardware` in the manifest: `audio`, `board`, `display`, `gpio`, `i2c`, `ir`, `spi`, `uart` or `usb`.
 - A program that keeps running is a systemd unit the plugin installs and lists in `system.services`, never a child process of the plugin.
 - Never depend on the network being ready at start. A login that fails because the network is down retries when it is back.
 - Download nothing at runtime without a pinned version and a sha256 check; better, ship it inside the plugin.
