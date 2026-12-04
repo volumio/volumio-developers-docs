@@ -24,6 +24,7 @@ module.exports = {
         'plugins/how-to/logging',
         'plugins/how-to/dsp-elements',
         'plugins/how-to/own-user-interface',
+        'plugins/how-to/privileged-commands',
         'plugins/how-to/publish',
       ],
     },
