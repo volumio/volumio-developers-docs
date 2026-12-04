@@ -5,6 +5,16 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.3.10
+
+2026-12-04
+
+- G4 and G5 run in a sandbox: a Volumio release booted in Docker, for the architecture the package is built for. `volumio-plugin sandbox <zip>` installs the package as the web UI's upload does, starts it, stops it and starts it again with the network cut, then uninstalls it. See [Behaviour on a device](/plugins/reference/rules#behaviour-on-a-device).
+- G4 and G5 make no exception for plugins already in the store. A plugin with only a `package.json` declares nothing, so what it does outside its own folders fails until it moves to `volumio-plugin.json` and declares it.
+- A plugin declares the hardware it needs in `hardware`. The sandbox has none, so for such a plugin a failed start is a warning, and G7 decides on real devices.
+- What the plugin added under `/data/INTERNAL`, the user's storage, may stay after an uninstall.
+- The `AGENTS.md` that `init` writes lists the rules it left out before, so a coding agent is told them: kew promises, quick `onStart`, a clean `onStop`, no `require` of Volumio's code, a systemd unit for a long-running program.
+
 ## 0.3.9
 
 2026-12-02

@@ -65,7 +65,7 @@ The checks read every JavaScript file the package ships, and both scripts.
 | Each download is saved to a file and checked: with `sha256sum -c` against a digest written in the script or a checksum file shipped in the plugin, never one downloaded beside it unless its signature is checked; or with a signature check against a key the plugin ships. A download is never piped to a shell | `G2.shell.download` | Yes |
 | Never write a sudoers rule. `uninstall.sh` may remove one an older version wrote | `G2.shell.sudoers` | Yes |
 | Never remove a file or package that ships in the Volumio image, nor change another plugin's files. A file that ships and that the plugin changes (`/boot/config.txt`, `/etc/asound.conf` and the like) is listed in `system.writes` by its full path. A folder that ships cannot be listed | `G4.write`, `G4.apt` | No |
-| Uninstall removes the files and units install added, and puts back the files it changed. Packages may stay: another plugin may need them | `G4.uninstall` | No |
+| Uninstall removes the files and units install added, and puts back the files it changed. Packages may stay: another plugin may need them. What the plugin added under `/data/INTERNAL`, the user's storage that Volumio shares on the network as Internal Storage, may stay: keep the user's backups, fonts and images there | `G4.uninstall` | No |
 
 ## Dependencies
 
