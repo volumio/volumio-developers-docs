@@ -5,6 +5,22 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.4.1
+
+2026-12-04
+
+- GitHub's ARM host cannot always run 32-bit ARM natively. The armhf sandbox then moves to a new job, on a new host, with up to 3 attempts.
+- armhf jobs report whether they ran native or in QEMU, and the CPU.
+- The sandbox uses the images published from `main`.
+
+## 0.4.0
+
+2026-12-04
+
+- G4 and G5 run in the reusable build workflow. A build that passed before can now fail on the sandbox gates.
+- The `sdk-ref` input is removed. The workflow runs the SDK of its own commit, so the tag a plugin repository calls is the SDK that builds it.
+- The provenance file gains `gates.sandbox`: `{"volumio": "<version>"}`, or `null` when the architecture has no sandbox. G4 and G5 findings count in `gates.errors` and `gates.warnings`.
+
 ## 0.3.10
 
 2026-12-04
