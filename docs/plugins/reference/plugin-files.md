@@ -62,7 +62,7 @@ echo "plugininstallend"
 | `title` | Yes | string | The name shown in the store and the UI. 1 to 80 characters. |
 | `description` | Yes | string | What the plugin does |
 | `engines` | Yes | object | `volumio`: a semver range, such as `>=4.0.0 <5.0.0`. `api`: `"1"`, the plugin API Volumio 4 runs. |
-| `arch` | Yes | array | The architectures to build for: `armhf`, `arm64`, `amd64`. At least one. |
+| `arch` | Yes | array | The architectures to build for: `armhf`, `amd64`. At least one. |
 | `hardware` | No | array | The hardware the plugin needs to start: `audio`, `board`, `display`, `gpio`, `i2c`, `ir`, `spi`, `uart`, `usb`. G4's sandbox has none: a plugin that lists it and does not start there gets a warning, not an error. |
 | `permissions` | Yes | array | What the plugin does through Volumio. See [Permissions](#permissions). Can be empty. |
 | `license` | Yes | string | An [SPDX identifier](https://spdx.org/licenses/), such as `MIT` |

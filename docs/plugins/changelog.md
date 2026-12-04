@@ -5,6 +5,20 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.4.2
+
+2026-12-04
+
+- A rule that plugins already in the store break is a warning for every plugin, until Volumio makes it an error. The list of findings each published plugin had is gone. A secret and a manifest that breaks the schema are errors from the start. See [Plugins already in the store](/plugins/reference/rules#plugins-already-in-the-store).
+- A plugin without `volumio-plugin.json` gets a `G1.manifest-fields` warning.
+- Three new checks: `G2.shell.sudo-stdin` (no password piped into sudo), `G2.js.volumio-require` (no `require` of Volumio's own code, except `v-conf`) and `G2.js.async-method` (a method Volumio calls returns a kew promise). Plugins in the store break them, so they are warnings for now.
+- The shell checks run on every shell script the package ships, not only `install.sh` and `uninstall.sh`.
+- `check` lists the rules it did not run, and agrees with `package` on the rest.
+- `arm64` is no longer an architecture a plugin can declare: no Volumio image runs it.
+- G4 compares the content of the files Volumio rewrites at each boot, so a plugin that changes one is caught.
+- The sandbox records how long `onStart` took.
+- `VOLUMIO_API.md` lists the calls a plugin needs most often, not the only ones allowed.
+
 ## 0.4.1
 
 2026-12-04
