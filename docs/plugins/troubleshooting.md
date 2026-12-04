@@ -139,7 +139,11 @@ Let the command fail. When a failure is expected, test for it with `if`.
 
 Rule `G2.shell.sudoers`. `install.sh` writes under `/etc/sudoers`.
 
-Remove it. If the plugin needs a privilege Volumio does not give, ask in the [Plugins forum](https://community.volumio.com/c/plugins/53).
+Move the command to one of the ways in [Privileged commands](/plugins/how-to/privileged-commands): `install.sh`, a command `volumio` may already run, or a systemd unit.
+
+Until the plugin moves, a sudoers file it already ships works only under one name. sudo reads the files in `/etc/sudoers.d` in sorted order, and the last rule that matches wins. Volumio's own file, `volumio-user`, holds `volumio ALL=(ALL) ALL`, which matches every command and asks for the password. A rule in a file that sorts before `volumio-user` loses to it, with no error at install. sudo also skips a file whose name contains a dot.
+
+So the file is `volumio-user-<plugin id>`, with no dot, mode 0440, checked with `visudo -c -f` before it is left in place, and removed by `uninstall.sh`. This is the way out for a plugin that already has the file, not a second way in: a new sudoers rule is still a `G2.shell.sudoers` error.
 
 ## Manifest and files
 
