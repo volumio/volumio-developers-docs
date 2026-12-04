@@ -15,7 +15,7 @@ Every rule comes from one of these principles.
 
 | Principle | What it means |
 | --- | --- |
-| One plugin per function | A device never runs two plugins that do the same job. When a plugin for your function exists, improve it. Volumio does not enforce this rule yet. |
+| A function for every plugin | Each plugin declares its function from the registry. Several plugins can share a function, and Volumio recommends one of them. When a plugin for your function exists, consider improving it first. |
 | Propose before you build | A new plugin starts with a short proposal in the forum: what it does, its function, the services it calls. You can build while the proposal is discussed. |
 | Volumio stays up | A plugin never crashes Volumio, even when its service stops working or the network is not ready. It reports the error, retries when the network is back, and stops cleanly. |
 | Only add, never modify | A plugin adds files and packages of its own. It never removes what ships in the Volumio image, changes a file that ships only when it declares it, and never touches another plugin's files. Uninstall removes what install added and puts back what it changed. |

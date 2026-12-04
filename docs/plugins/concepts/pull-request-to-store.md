@@ -43,19 +43,23 @@ A plugin cannot switch a check off. `check` ignores inline `eslint-disable` comm
 
 The store holds plugins published before these checks existed. For each of them, the SDK keeps a list of the findings the plugin had on that day. Those findings are warnings. A new finding in the same plugin is an error. G4 and G5 keep no such list: their findings are errors for every plugin.
 
-## One plugin per function
+## Functions
 
-Each plugin has a function, such as `tidal` or `web-radio`, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). A device never runs two plugins with the same function. When a plugin for your function already exists, improve that plugin. When no function fits your plugin, use a new id in lowercase words joined by hyphens, such as `my-radio`, add it to `registry/functions.json` with a pull request to [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk), and name it in your plugin's pull request. `check` reports a function outside the registry as a warning, so you can build the plugin while a moderator reviews that pull request. Volumio does not enforce one plugin per function yet.
+Each plugin has a function, such as `tidal` or `web-radio`, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). When a plugin for your function already exists, consider improving it before you publish another one. When no function fits your plugin, use a new id in lowercase words joined by hyphens, such as `my-radio`, add it to `registry/functions.json` with a pull request to [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk), and name it in your plugin's pull request. `check` reports a function outside the registry as a warning, so you can build the plugin while a moderator reviews that pull request.
 
 ### Duplicates and Deprecated
 
-When several plugins cover one function, the registry lists the one kept under `plugin` and the others under `duplicates`. No plugin moves to Deprecated before the new plugin store. There the move is automatic, on what the store measures for each plugin:
+Several plugins can cover one function, and all of them stay in the store. For each function, the registry lists the plugin Volumio recommends under `plugin` and the others under `duplicates`. `plugin: null` means Volumio has not picked one yet. The recommendation is used in one place: when a plugin moves to Deprecated, its users are shown the recommended one.
 
-- it passes the checks;
-- it had a release in the last 12 months;
-- how many devices install it and use it, and how reliably it runs on them, from Volumio's telemetry.
+A plugin moves to Deprecated only for one of these causes:
 
-The store keeps the plugin that measures best and tells the author of every other one. Each author has 90 days to improve their plugin, or to bring what it does into the one kept. Then the plugin moves to Deprecated: it leaves the catalogue for new installs, keeps working where it is installed, and its users see a notice.
+- its author asks;
+- it fails the checks and its author does not answer;
+- nobody downloaded it in 90 days.
+
+Ranking below another plugin of the same function is never a cause. Neither is the age of the last release: after 24 months without a release, the store shows a notice on the plugin, and nothing more.
+
+A deprecated plugin leaves the catalogue for new installs and keeps working where it is installed. Its users see a notice that points to the recommended plugin.
 
 ## Beta and stable channels
 
