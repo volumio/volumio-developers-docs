@@ -26,10 +26,10 @@ Call them with `sudo -n`, for example `sudo -n systemctl restart my_plugin.servi
 
 ## Any other command: a systemd unit
 
-Ship a systemd unit, declare it in `system.services` of the manifest, and start it with `sudo systemctl start <unit>`. The unit is part of the package, so the review sees it and G4 checks it.
+Ship a systemd unit, declare it in `system.services` of the manifest, and start it with `sudo -n systemctl start <unit>`. The unit is part of the package, so the review sees it.
 
 - A one-off command: a `Type=oneshot` unit.
-- A command with an argument: a template unit, `name@.service`, started as `sudo -n systemctl start name@<argument>.service`. The unit reads the argument as `%i`.
+- A command with an argument: a template unit, `name@.service`, started as `sudo -n systemctl start name@<argument>.service`. Escape the argument with `systemd-escape`; the unit reads it back, unescaped, as `%I`.
 
 ```ini title="my_plugin-apply@.service"
 [Unit]
@@ -37,7 +37,40 @@ Description=Apply a my_plugin setting
 
 [Service]
 Type=oneshot
-ExecStart=/data/plugins/system_controller/my_plugin/bin/apply.sh %i
+ExecStart=/bin/sh /data/plugins/system_controller/my_plugin/bin/apply.sh %I
 ```
 
-The unit runs as root with an argument your code passes. Pass only values your code has checked against a fixed list or a strict pattern, and escape them with `systemd-escape`.
+Start a script with `/bin/sh`, as above. The plugin manager unpacks the package without execute bits, so a script named alone in `ExecStart` fails with `status=203/EXEC`.
+
+The unit runs as root with an argument your code passes. Pass only values your code has checked against a fixed list or a strict pattern. The script checks them again before it uses them.
+
+### Install and remove the unit
+
+`system.services` declares the unit. It does not install it. `install.sh` copies the unit into systemd's folder, and `uninstall.sh` removes it:
+
+```sh title="install.sh"
+cp /data/plugins/system_controller/my_plugin/my_plugin-apply@.service /etc/systemd/system/
+systemctl daemon-reload
+```
+
+```sh title="uninstall.sh"
+rm -f /etc/systemd/system/my_plugin-apply@.service
+systemctl daemon-reload
+```
+
+### When the unit fails
+
+`systemctl start` then exits 1 with a general line: "Job for ... failed because the control process exited with error code". The script's own message is in the journal. Read it with `journalctl`, which `volumio` may run:
+
+```sh
+sudo -n journalctl -u 'my_plugin-apply@<argument>.service' -o cat -n 20 --no-pager
+```
+
+### A helper with several commands
+
+A root helper that takes a verb and several arguments, reads input, and reports errors maps onto units like this:
+
+- One template unit for each verb: `my_plugin-backlight@.service`, `my_plugin-xorg-conf@.service`.
+- Several arguments: join them with a character none of the checked values can contain, such as `:`, escape the result with `systemd-escape`, and split it in the script.
+- Input, such as the text of a file to write: your code writes it to a file in the plugin's folder, and the unit's argument names that file. The script checks the content as it checks an argument.
+- The error to show the user: the script writes it to stderr, and your code reads it from the journal as above.
