@@ -5,6 +5,15 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.4.3
+
+2026-12-07
+
+- The sandbox checks that a plugin works: Volumio installs it, it starts, it survives a lost network, it stops, and Volumio uninstalls it. It no longer compares what the plugin changes with `network` and `system`: `G4.apt`, `G4.service`, `G4.write` and `G4.network` are gone, and so are the leftover files of `G4.uninstall`. The review reads those fields. See [Plugin rules](/plugins/reference/rules#behaviour-on-a-device).
+- `volumio-plugin sandbox` lists what the install changed (`changed`) and what the uninstall left (`leftAfterUninstall`), for you to read. No finding comes from them.
+- `package` leaves out the plugin's ELF files built for another architecture, and lists them in the provenance as `dropped`.
+- The fix of `G2.shell.sudoers` points at [Privileged commands](/plugins/how-to/privileged-commands).
+
 ## 0.4.2
 
 2026-12-04
