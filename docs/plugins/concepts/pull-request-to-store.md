@@ -29,7 +29,7 @@ A gate is a group of automatic checks. Each check reports a finding with a rule 
 | G1 | The manifest and the files every plugin has | Yes |
 | G2 | The code, `install.sh` and `uninstall.sh`, secrets, dependencies and their licences | Yes |
 | G3 | The build: the lockfile, native modules for each architecture | Yes |
-| G4 | What installing and uninstalling the plugin changes, in a sandbox: a Volumio release in a container | No |
+| G4 | That Volumio installs, starts and uninstalls the plugin, in a sandbox: a Volumio release in a container | No |
 | G5 | That the plugin survives a lost network or a service that stops answering, in the same sandbox | No |
 | G6 | Audio playback, for audio plugins | No |
 | G7 | Install, play, update and uninstall on each Volumio product family | No |

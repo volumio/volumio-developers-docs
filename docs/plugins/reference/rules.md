@@ -35,7 +35,7 @@ Every rule comes from one of these principles.
 | `package.json` sets no `name`, `version` or `volumio_info`. The build writes them from the manifest | `G1.package-json` | Yes |
 | The plugin has a README and a licence file: `LICENSE`, `LICENSE-MIT`, `COPYING`, `UNLICENSE` or a `LICENSES/` folder | `G1.file.readme`, `G1.file.license` | Yes |
 | The built package has `main` set to `index.js`, and an `i18n/strings_en.json` | `G1.main`, `G1.file.i18n` | Yes |
-| Every host the plugin connects to, streams included, is listed in `network`. G4 sees the hosts from the install to 15 seconds after the start; a host contacted later is checked in review | G4, Review | No |
+| Every host the plugin connects to, streams included, is listed in `network`. The review reads the list, and the store shows it | Review | Yes |
 | A plugin that needs hardware to start lists it in `hardware`: `audio`, `board`, `display`, `gpio`, `i2c`, `ir`, `spi`, `uart` or `usb`. G4's sandbox has none: a plugin that lists it and does not start there gets a warning, any other plugin an error | `G4.start` | No |
 | `version` (semver) goes up with each release | Review | Yes |
 
@@ -64,8 +64,8 @@ The checks read every JavaScript file the package ships, and both scripts.
 | System packages only as `apt-get update` and `apt-get install -y <package>`, each named in full and listed in `system.apt`; `uninstall.sh` may `apt-get remove` or `purge` them. No upgrade, no other removal, no `apt-mark`, no `apt-key`, and no other package manager: npm, pip, gem, cargo, go, snap, flatpak, `dpkg -i`. Queries such as `dpkg --print-architecture` are fine | `G2.shell.package-manager` | Yes |
 | Each download is saved to a file and checked: with `sha256sum -c` against a digest written in the script or a checksum file shipped in the plugin, never one downloaded beside it unless its signature is checked; or with a signature check against a key the plugin ships. A download is never piped to a shell | `G2.shell.download` | Yes |
 | Never write a sudoers rule. `uninstall.sh` may remove one an older version wrote | `G2.shell.sudoers` | Yes |
-| Never remove a file or package that ships in the Volumio image, nor change another plugin's files. A file that ships and that the plugin changes (`/boot/config.txt`, `/etc/asound.conf` and the like) is listed in `system.writes` by its full path. A folder that ships cannot be listed | `G4.write`, `G4.apt` | No |
-| Uninstall removes the files and units install added, and puts back the files it changed. Packages may stay: another plugin may need them. What the plugin added under `/data/INTERNAL`, the user's storage that Volumio shares on the network as Internal Storage, may stay: keep the user's backups, fonts and images there | `G4.uninstall` | No |
+| Never remove a file or package that ships in the Volumio image, nor change another plugin's files. A file that ships and that the plugin changes (`/boot/config.txt`, `/etc/asound.conf` and the like) is listed in `system.writes` by its full path. A folder that ships cannot be listed | Review | Yes |
+| Uninstall removes the files and units install added, and puts back the files it changed. Packages may stay: another plugin may need them. What the plugin added under `/data/INTERNAL`, the user's storage that Volumio shares on the network as Internal Storage, may stay: keep the user's backups, fonts and images there. The sandbox lists what the uninstall left, for the review | Review | Yes |
 
 ## Dependencies
 
@@ -75,7 +75,7 @@ The checks read every JavaScript file the package ships, and both scripts.
 | No high or critical `npm audit` advisory in the production dependencies | `G2.audit` | Yes |
 | Every production dependency has a licence. GPL-family and unknown licences are flagged | `G2.licence.*` | Yes |
 | Dependencies ship inside the package. Native modules are built for every architecture in `arch` | `G3.native-arch` | Yes |
-| Nothing is downloaded at runtime without a pinned version and a checksum | G4, G8 | No |
+| Nothing is downloaded at runtime without a pinned version and a checksum | G8 | No |
 
 ## Plugin API
 
@@ -103,7 +103,7 @@ G4 and G5 run in a sandbox: a Volumio release in a container, of the package's a
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| Installing the plugin changes only what the manifest declares: packages, files, services, hosts | G4 | No |
+| Volumio installs the plugin, starts it, and uninstalls it. The sandbox also lists what the install changed and what the uninstall left: the author and the review read the lists, and no check judges them | G4 | No |
 | The plugin survives losing the network while it runs, starts without it, and survives a service that stops answering, without taking Volumio down. No process is left after stop | G5 | No |
 | An audio plugin plays audio correctly | G6 | No |
 | The plugin installs, plays, updates and uninstalls on each Volumio product family | G7 | No |
@@ -120,7 +120,7 @@ G4 and G5 run in a sandbox: a Volumio release in a container, of the package's a
 
 A rule that plugins already in the store break is a warning for every plugin, new or published, until Volumio makes it an error. A secret and a manifest that breaks the schema are errors from the start. The ids `gpio-buttons` and `volumio-stream-watchdog`, published with a hyphen, stay valid.
 
-G4 and G5 make no exception: every finding is an error, for every plugin. A plugin with only a `package.json` cannot declare packages, services, paths or hosts, so it moves to `volumio-plugin.json`.
+G4 and G5 make no exception: every finding is an error, for every plugin. A plugin with only a `package.json` cannot declare packages, services, paths or hosts, which the review reads, so it moves to `volumio-plugin.json`.
 
 ## Related
 

@@ -91,6 +91,8 @@ Volumio does not enforce permissions. Apart from `aampp`, they only tell users a
 
 ### System
 
+The review reads `network` and `system`, and the store shows them. No check compares them with what the plugin does.
+
 | Field | Type | Value |
 | --- | --- | --- |
 | `system.apt` | array | The Debian packages `install.sh` installs, each named in full |
