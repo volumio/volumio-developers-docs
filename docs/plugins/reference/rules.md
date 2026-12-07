@@ -29,7 +29,7 @@ Every rule comes from one of these principles.
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| The plugin has a `volumio-plugin.json` that matches the schema, with no other fields | `G1.schema` | Yes |
+| The plugin has a `volumio-plugin.json` that matches the schema, with no other fields | `G1.schema`, `G1.manifest-fields` | Yes |
 | `function` is an entry of the function registry. A function outside it is a warning | `G1.function` | Yes |
 | `engines.volumio` is a semver range, and `engines.api` is `"1"` | `G1.engines`, `G1.schema` | Yes |
 | `package.json` sets no `name`, `version` or `volumio_info`. The build writes them from the manifest | `G1.package-json` | Yes |
@@ -51,7 +51,7 @@ Every rule comes from one of these principles.
 | No private key or service token in any file the package ships. A key the service needs is typed by the user in the settings. A string that only looks random is a warning | `G2.secret` | Yes |
 | Inline `eslint-disable` comments, `# shellcheck disable` directives and `.shellcheckrc` are ignored | All gates | Yes |
 | A long-running program runs as a systemd unit the plugin declares in `system.services`, never as a child process of the plugin | G8 | No |
-| No password piped into sudo (`echo volumio \| sudo -S`) | G8 | No |
+| No password piped into sudo (`echo volumio \| sudo -S`) | `G2.shell.sudo-stdin` | Yes |
 
 ## install.sh and uninstall.sh
 
@@ -81,10 +81,10 @@ The checks read every JavaScript file the package ships, and both scripts.
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| Every method Volumio calls returns a kew promise: no `async` method, no native `Promise` | G7 | No |
+| Every method Volumio calls returns a kew promise: no `async` method, no native `Promise` | `G2.js.async-method` | Yes |
 | `onVolumioStart` and `onStart` resolve within seconds and do long work afterwards. At boot Volumio waits 30 seconds for all plugins | G5 | No |
 | The plugin acts only between `onStart` and `onStop`. `onStop` releases everything: timers, sockets, child processes, Browse entries | G5 | No |
-| Call only the command router methods the plugin API lists, and never `require` Volumio's own code (`/volumio/app/...`). The one module taken from Volumio is `v-conf`, as `require('/volumio/node_modules/v-conf')`: it is GPL-3.0, so the plugin ships no copy | G8 | No |
+| Never `require` Volumio's own code (`/volumio/app/...`). The one module taken from Volumio is `v-conf`, as `require('/volumio/node_modules/v-conf')`: it is GPL-3.0, so the plugin ships no copy | `G2.js.volumio-require` | Yes |
 | Every text the user sees is an i18n key, with English always present. No placeholder title, description or README | G8 | No |
 | A `music_service`'s URIs start with `music_service/<id>`. `search` never rejects and puts a time limit on each request | G7 | No |
 | The plugin does not depend on the network being ready at start. A login retries when the network is back | G5 | No |
@@ -99,7 +99,7 @@ A spectrum or VU meter reads the audio through [AAMPP](/AAMPP/using-aampp), like
 
 ## Behaviour on a device
 
-G4 and G5 run in a sandbox: a Volumio release in a container, of the package's architecture, armhf or amd64. There is no sandbox for arm64. An error stands only when a second run shows it too. G6 and G7 run on Volumio devices.
+G4 and G5 run in a sandbox: a Volumio release in a container, of the package's architecture, armhf or amd64. An error stands only when a second run shows it too. G6 and G7 run on Volumio devices.
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ G4 and G5 run in a sandbox: a Volumio release in a container, of the package's a
 
 ## Plugins already in the store
 
-A plugin published before these rules gets warnings, not errors, for the problems G1, G2 and G3 found when the rules arrived. Any new problem is an error. A plugin with only a `package.json` gets warnings where a plugin with `volumio-plugin.json` gets errors.
+A rule that plugins already in the store break is a warning for every plugin, new or published, until Volumio makes it an error. A secret and a manifest that breaks the schema are errors from the start. The ids `gpio-buttons` and `volumio-stream-watchdog`, published with a hyphen, stay valid.
 
 G4 and G5 make no exception: every finding is an error, for every plugin. A plugin with only a `package.json` cannot declare packages, services, paths or hosts, so it moves to `volumio-plugin.json`.
 

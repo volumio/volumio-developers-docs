@@ -41,7 +41,7 @@ A plugin cannot switch a check off. `check` ignores inline `eslint-disable` comm
 
 ## Plugins already in the store
 
-The store holds plugins published before these checks existed. For each of them, the SDK keeps a list of the findings the plugin had on that day. Those findings are warnings. A new finding in the same plugin is an error. G4 and G5 keep no such list: their findings are errors for every plugin.
+The store holds plugins published before these checks existed. A rule they break is a warning for every plugin until Volumio makes it an error: see [Plugins already in the store](/plugins/reference/rules#plugins-already-in-the-store). G4 and G5 make no exception: their findings are errors for every plugin.
 
 ## Functions
 

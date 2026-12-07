@@ -61,7 +61,7 @@ Change the code and run `deploy` again. When the plugin is already on the device
 A native module is compiled for one processor architecture. Your computer builds for its own architecture, which is often not the device's. Build the package for the device in Volumio's build container, then pass it to `deploy` with `--zip`.
 
 1. Install [Docker](https://docs.docker.com/get-docker/) and clone [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk).
-2. From the SDK folder, build the package for the device's architecture: `armhf`, `arm64` or `amd64`. This example builds for `armhf`.
+2. From the SDK folder, build the package for the device's architecture: `armhf` or `amd64`. This example builds for `armhf`.
 
    ```sh
    scripts/build.sh <plugin-folder> armhf <out-folder>
