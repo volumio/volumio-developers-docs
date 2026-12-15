@@ -47,19 +47,9 @@ The store holds plugins published before these checks existed. A rule they break
 
 Each plugin has a function, such as `tidal` or `web-radio`, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). When a plugin for your function already exists, consider improving it before you publish another one. When no function fits your plugin, use a new id in lowercase words joined by hyphens, such as `my-radio`, add it to `registry/functions.json` with a pull request to [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk), and name it in your plugin's pull request. `check` reports a function outside the registry as a warning, so you can build the plugin while a moderator reviews that pull request.
 
-### Duplicates and Deprecated
+### Duplicates
 
-Several plugins can cover one function, and all of them stay in the store. For each function, the registry lists the plugin Volumio recommends under `plugin` and the others under `duplicates`. `plugin: null` means Volumio has not picked one yet. The recommendation is used in one place: when a plugin moves to Deprecated, its users are shown the recommended one.
-
-A plugin moves to Deprecated only for one of these causes:
-
-- its author asks;
-- it fails the checks and its author does not answer;
-- nobody downloaded it in 90 days.
-
-Ranking below another plugin of the same function is never a cause. Neither is the age of the last release: after 24 months without a release, the store shows a notice on the plugin, and nothing more.
-
-A deprecated plugin leaves the catalogue for new installs and keeps working where it is installed. Its users see a notice that points to the recommended plugin.
+Several plugins can cover one function, and all of them stay in the store. For each function, the registry lists the plugin Volumio recommends under `plugin` and the others under `duplicates`. `plugin: null` means Volumio has not picked one yet.
 
 ## Beta and stable channels
 
