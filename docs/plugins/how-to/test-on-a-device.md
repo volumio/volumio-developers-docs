@@ -56,11 +56,26 @@ It runs until you press Ctrl+C. Add `--seconds 30` to stop it after 30 seconds. 
 
 Change the code and run `deploy` again. When the plugin is already on the device, `deploy` updates it and keeps its saved settings. The device reboots each time. Volumio keeps running the code of a plugin it has loaded until its backend restarts, even after an update or an uninstall. The reboot makes sure the new code runs.
 
+## A device of another architecture
+
+`deploy` builds the package for your computer's architecture. When the device has another one, such as a Raspberry Pi (`armhf`) and an `amd64` laptop, add `--arch` with the device's architecture:
+
+```sh
+npx --package=@volumio/plugin-sdk volumio-plugin deploy 192.168.1.20 . --arch armhf
+```
+
+The package keeps the programs your plugin ships for that architecture and leaves out the others. The architecture must be one that `arch` in `volumio-plugin.json` lists. A plugin with native modules needs the build container instead: see the next section.
+
 ## Plugins with native modules
 
 A native module is compiled for one processor architecture. Your computer builds for its own architecture, which is often not the device's. Build the package for the device in Volumio's build container, then pass it to `deploy` with `--zip`.
 
-1. Install [Docker](https://docs.docker.com/get-docker/) and clone [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk).
+1. Install [Docker](https://docs.docker.com/get-docker/) and clone [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk). On Linux, Docker runs a container of another architecture only with QEMU. Install it once, with `arm` for an `armhf` package or `amd64` for an `amd64` package on an ARM computer. Docker Desktop on macOS and Windows has it already.
+
+   ```sh
+   docker run --privileged --rm tonistiigi/binfmt --install arm
+   ```
+
 2. From the SDK folder, build the package for the device's architecture: `armhf` or `amd64`. This example builds for `armhf`.
 
    ```sh
