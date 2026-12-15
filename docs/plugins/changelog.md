@@ -5,6 +5,18 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.4.4
+
+2026-12-15
+
+- `system.binaries` in the manifest lists every ELF file and `.deb` the package ships outside `node_modules`, with its sha256 for each architecture. With a `url`, the build downloads it. `G2.binary.undeclared` and `G2.binary.sha256` check it in `package`, as warnings for now. `install.sh` may `dpkg -i` a `.deb` the package ships and the list names.
+- `deploy` no longer stops with `RangeError: Maximum call stack size exceeded` while the device reboots.
+- `package` and `deploy` take `--arch`, to build for a device of another architecture. See [Test on a Volumio device](/plugins/how-to/test-on-a-device#a-device-of-another-architecture).
+- `exclude` in the manifest leaves paths out of the package, such as the screenshots of the README.
+- `init --template service` writes a plugin whose program runs as a systemd unit. See [Privileged commands](/plugins/how-to/privileged-commands#any-other-command-a-systemd-unit).
+- `apt-get -q 2` and `--quiet 2` no longer give a `G2.shell.package-manager` warning.
+- The sandbox turns off Volumio's Bluetooth units, which have no adapter there, and a slow start or stop names the systemd jobs it waited behind.
+
 ## 0.4.3
 
 2026-12-07
