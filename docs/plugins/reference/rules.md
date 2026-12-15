@@ -117,7 +117,7 @@ G4 and G5 run in a sandbox: a Volumio release in a container, of the package's a
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| Every release goes through a pull request to the sources repository. Volumio's CI builds it and Volumio publishes it | CI | No |
+| Every release goes through a pull request to the sources repository. Volumio's CI builds it and Volumio publishes it | CI | Yes |
 | A plugin that needs an account or a token comes with test credentials, sent privately | Review | Yes |
 
 ## Plugins already in the store
