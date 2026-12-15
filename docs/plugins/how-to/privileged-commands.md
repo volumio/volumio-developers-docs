@@ -28,6 +28,8 @@ Call them with `sudo -n`, for example `sudo -n systemctl restart my_plugin.servi
 
 Ship a systemd unit, declare it in `system.services` of the manifest, and start it with `sudo -n systemctl start <unit>`. The unit is part of the package, so the review sees it.
 
+For a program that runs while the plugin is on, `volumio-plugin init <folder> --template service` writes a plugin that does this: a unit that runs as `volumio`, `install.sh` and `uninstall.sh` that install and remove it, and a setting the program reads.
+
 - A one-off command: a `Type=oneshot` unit.
 - A command with an argument: a template unit, `name@.service`, started as `sudo -n systemctl start name@<argument>.service`. Escape the argument with `systemd-escape`; the unit reads it back, unescaped, as `%I`.
 

@@ -64,6 +64,7 @@ echo "plugininstallend"
 | `engines` | Yes | object | `volumio`: a semver range, such as `>=4.0.0 <5.0.0`. `api`: `"1"`, the plugin API Volumio 4 runs. |
 | `arch` | Yes | array | The architectures to build for: `armhf`, `amd64`. At least one. |
 | `hardware` | No | array | The hardware the plugin needs to start: `audio`, `board`, `display`, `gpio`, `i2c`, `ir`, `spi`, `uart`, `usb`. G4's sandbox has none: a plugin that lists it and does not start there gets a warning, not an error. |
+| `exclude` | No | array | Paths in the plugin folder that do not ship, such as the screenshots of the README. A folder leaves out everything in it. The build and the checks do not see them either. |
 | `permissions` | Yes | array | What the plugin does through Volumio. See [Permissions](#permissions). Can be empty. |
 | `license` | Yes | string | An [SPDX identifier](https://spdx.org/licenses/), such as `MIT` |
 | `icon` | No | string | A Font Awesome class, such as `fa-puzzle-piece` |
@@ -91,13 +92,14 @@ Volumio does not enforce permissions. Apart from `aampp`, they only tell users a
 
 ### System
 
-The review reads `network` and `system`, and the store shows them. No check compares them with what the plugin does.
+The review reads `network` and `system`, and the store shows them. No check compares them with what the plugin does, except `system.binaries`.
 
 | Field | Type | Value |
 | --- | --- | --- |
 | `system.apt` | array | The Debian packages `install.sh` installs, each named in full |
 | `system.services` | array | The systemd units the plugin installs, of any type, such as `my-daemon.service` or `my-daemon.timer` |
 | `system.writes` | array | The absolute paths outside the plugin folder that the plugin writes. A file that ships in Volumio, such as `/boot/config.txt`, is listed by its full path. A folder that ships cannot be listed |
+| `system.binaries` | array | Every ELF file and `.deb` the package ships outside `node_modules`. Each entry has `path`, relative to the plugin folder, and `sha256` with one digest per architecture. With `url`, one `https://` address per architecture, the build downloads the file to `path`; without it, the file is in the plugin folder. `G2.binary` checks this field |
 
 ### Example
 
