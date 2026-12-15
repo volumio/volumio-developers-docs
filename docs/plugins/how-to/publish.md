@@ -10,9 +10,9 @@ Publish a plugin with a pull request to the [sources repository](https://github.
 - A [GitHub](https://github.com) account, and a fork of [volumio-plugins-sources-bookworm](https://github.com/volumio/volumio-plugins-sources-bookworm).
 - A plugin that passes `volumio-plugin check`.
 
-## 1. Update the plugin folder
+## 1. Add or change the plugin folder
 
-Each plugin is a folder at the top of the repository, named as the plugin id. Clone your fork, create a branch and copy your changes into that folder:
+Each plugin is a folder at the top of the repository, named as the plugin id. Your pull request adds or changes one folder. Clone your fork, create a branch, and add the folder of a new plugin or copy your changes into the folder of an existing one:
 
 ```sh
 git clone https://github.com/<your-user>/volumio-plugins-sources-bookworm.git --depth=1
@@ -22,9 +22,9 @@ git checkout -b <your-branch>
 
 Change only that one folder. Do not commit `node_modules`.
 
-## 2. Raise the version
+## 2. Set the version
 
-Raise `version` in the manifest of the plugin. Use [semver](https://semver.org): `1.2.0` to `1.2.1` for a fix, `1.3.0` for a new feature. A pull request without a higher version is not merged.
+Set `version` in the manifest of the plugin. Use [semver](https://semver.org). A new plugin starts at a version such as `1.0.0`. A change raises it: `1.2.0` to `1.2.1` for a fix, `1.3.0` for a new feature. A change without a higher version is not merged.
 
 ## 3. Check the plugin
 
@@ -58,7 +58,7 @@ When a check fails, the pull request stays open with a comment that starts with 
 
 ## After the merge
 
-The plugin is in the beta channel. Users who turn on **Plugins Test Mode** at `http://<device>/dev` get it from the plugin details dialog. The **Install** and **Update** buttons prefer stable. Volumio moves the plugin to stable once it has run well in beta.
+The plugin is in the beta channel. Users who turn on **Plugins test mode** at `http://<device>/dev` get it from the plugin details dialog. The **Install** and **Update** buttons prefer stable. Volumio moves the plugin to stable once it has run well in beta.
 
 A plugin that the store has never verified stays hidden until a Volumio moderator verifies it.
 

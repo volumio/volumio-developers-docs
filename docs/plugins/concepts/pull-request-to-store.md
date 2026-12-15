@@ -12,7 +12,7 @@ Every plugin reaches the plugin store through a pull request to the [sources rep
 3. The CI runs the gates. Each gate is a group of checks. The findings appear in the run summary of the pull request.
 4. The automatic checks run. They look at the folders the pull request changes, the plugin id, the author and the version. When a check fails, the pull request stays open with a comment that says why, as the next section shows.
 5. The pull request merges.
-6. The CI builds the plugin again from `master`, runs the gates again and publishes one package for each architecture to the beta channel. It comments on the pull request: `Published to beta:` and the result, or `Publishing failed:` and the last lines of the log.
+6. The CI builds the plugin again from `master`, runs the gates again and publishes one package for each architecture to the beta channel. It comments on the pull request: `Published to beta:` and the result, or `Publishing failed:` and the last lines of the log. When the build or its gates fail, the comment is `Publishing failed: the build or its gates failed.` When the build or the download does not finish, it is `Publishing failed: the build or the download did not finish.` Each comment links to the run.
 7. Volumio moves the plugin to stable. Once it has run well in beta, every user gets it.
 
 A pull request with a gate error stops at step 3. Warnings do not stop it.
@@ -25,9 +25,10 @@ The automatic checks leave one comment that starts with `Automatic merge skipped
 
 | Reason | What to do |
 | --- | --- |
-| `No single open pull request for this commit.` | Open one pull request for the change. A draft does not merge. |
+| `No single open pull request for this commit.` | Open one pull request for the change. |
+| `The pull request is a draft.` | Mark the pull request ready for review. No comment is posted for a draft. Marking it ready for review runs the checks again. |
 | `The pull request changes more than one plugin folder, or files outside a plugin folder.` | Split the change into one pull request for each plugin folder, with no other files. |
-| `The plugin in <folder> on master cannot be read; a maintainer must merge.` | Wait for a maintainer. |
+| `The plugin in <folder> on master cannot be read; a maintainer must merge.` | Wait. A Volumio maintainer fixes it. |
 | `The CI did not build <folder> for <architectures>.` | Open the run of the pull request and fix the build for those architectures. Every architecture the plugin lists must build. |
 | `package.json lacks <fields>.` | Add the fields to `package.json`. |
 | `<user> has no merged commit in <folder> and no write access.` | Wait for a maintainer. Only an author of the plugin or a maintainer merges a change to an existing plugin. |
@@ -38,6 +39,8 @@ The automatic checks leave one comment that starts with `Automatic merge skipped
 | `Version <version> is not greater than <version>.` | Raise `version` above the one on `master`. |
 | `Version <version> is already in the store.` | Raise `version` above the newest one in the store. |
 | `Version <version> is not greater than <version> in the store.` | Raise `version` above the newest one in the store. |
+
+When the automatic checks cannot finish, the comment is `Automatic merge failed. A maintainer will review this pull request.` and a link to the run. Wait for a maintainer.
 
 ## Gates
 
@@ -79,7 +82,7 @@ The store has two channels:
 | Stable | Every Volumio user |
 | Beta | Users who turn on **Plugins test mode** at `http://<device>/dev` |
 
-Beta reaches only devices in plugin test mode, and only from the plugin details dialog. The **Install** and **Update** buttons prefer stable.
+Beta reaches only devices in Plugins test mode, and only from the plugin details dialog. The **Install** and **Update** buttons prefer stable.
 
 ## Why Volumio builds the package
 
