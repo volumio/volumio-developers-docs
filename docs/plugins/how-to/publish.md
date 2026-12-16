@@ -58,9 +58,9 @@ When a check fails, the pull request stays open with a comment that starts with 
 
 ## After the merge
 
-The plugin is in the beta channel. Users who turn on **Plugins test mode** at `http://<device>/dev` get it from the plugin details dialog. The **Install** and **Update** buttons prefer stable. Volumio moves the plugin to stable once it has run well in beta.
+The plugin is in the beta channel. Users who turn on **Plugins test mode** at `http://<device>/dev` get it from the plugin details dialog. The **Install** and **Update** buttons prefer stable. A Volumio moderator reads the release and moves it to stable once it has run well in beta.
 
-A plugin that the store has never verified stays hidden until a Volumio moderator verifies it.
+A new plugin is visible in the beta channel at once. A plugin that the store already holds unverified, from an earlier submit, stays hidden until a Volumio moderator verifies it.
 
 ## Publish from a device
 

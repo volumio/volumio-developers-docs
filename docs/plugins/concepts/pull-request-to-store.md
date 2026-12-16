@@ -10,14 +10,14 @@ Every plugin reaches the plugin store through a pull request to the [sources rep
 1. You open a pull request. It changes one plugin folder in the sources repository, with a higher `version`. The first pull request from a new contributor waits until a maintainer approves its CI run.
 2. The CI builds the plugin. It builds one package for each architecture the plugin lists, inside Volumio's build container: Debian Bookworm and Node.js 20.
 3. The CI runs the gates. Each gate is a group of checks. The findings appear in the run summary of the pull request.
-4. The automatic checks run. They look at the folders the pull request changes, the plugin id, the author and the version. When a check fails, the pull request stays open with a comment that says why, as the next section shows.
+4. The automatic checks run. They look at the folders the pull request changes, the plugin id, the author, the version and the findings on what runs as root. When a check fails, the pull request stays open with a comment that says why, as the next section shows.
 5. The pull request merges.
 6. The CI builds the plugin again from `master`, runs the gates again and publishes one package for each architecture to the beta channel. It comments on the pull request: `Published to beta:` and the result, or `Publishing failed:` and the last lines of the log. When the build or its gates fail, the comment is `Publishing failed: the build or its gates failed.` When the build or the download does not finish, it is `Publishing failed: the build or the download did not finish.` When a later merge of the same plugin superseded the version, the comment starts with `Not published: a later merge of this plugin superseded this version.` and the later pull request publishes. Each comment links to the run.
-7. Volumio moves the plugin to stable. Once it has run well in beta, every user gets it.
+7. A Volumio moderator reads the release and moves it to stable. Once it has run well in beta, every user gets it.
 
 A pull request with a gate error stops at step 3. Warnings do not stop it.
 
-A plugin that the store has never verified stays hidden after it is published. A Volumio moderator verifies it first.
+A new plugin is visible in the beta channel as soon as it is published. A plugin that the store already holds unverified, from an earlier submit, stays hidden until a Volumio moderator verifies it.
 
 ## When a pull request is not merged
 
@@ -32,6 +32,8 @@ The automatic checks leave one comment that starts with `Automatic merge skipped
 | `The CI did not build <folder> for <architectures>.` | Open the run of the pull request and fix the build for those architectures. Every architecture the plugin lists must build. |
 | `package.json lacks <fields>.` | Add the fields to `package.json`. |
 | `<user> has no merged commit in <folder> and no write access.` | Wait for a maintainer. Only an author of the plugin or a maintainer merges a change to an existing plugin. |
+| `The build has findings on what runs as root: <rules>.` | Fix the findings the run summary lists for those rules, or wait for a maintainer to review them. |
+| `The findings of the build cannot be read.` | Wait for a maintainer, or push again to run the checks again. |
 | `The store did not answer; a maintainer can merge by hand.` | Wait for a maintainer, or push again to run the checks again. |
 | `The plugin id <id> is already used.` | Choose another id for a new plugin. |
 | `The plugin id changed from <old> to <new>.` | Keep the id of the plugin. |
