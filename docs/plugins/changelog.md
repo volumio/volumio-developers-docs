@@ -5,6 +5,16 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.4.5
+
+2026-12-16
+
+- `deploy` and `logs` run on Node.js 20: the whole CLI now needs Node.js 20 or later.
+- A new function needs no entry in the function registry: write its id in `volumio-plugin.json`. `G1.function` is gone. The build writes the function into `package.json`, for Volumio to run one plugin per function on a device.
+- Three new checks on what the user sees, as warnings for now: `G1.browse-icon` (a Browse source has a 512×512 PNG icon, a white logo on a transparent background), `G2.js.system-name` (a plugin that reads the player name follows a rename) and `G1.name-setting` (no setting of its own for the player name). See [Plugin rules](/plugins/reference/rules#plugin-api).
+- The `music_service` template gives its Browse source an icon.
+- A plugin on the SDK's `registry/dynamic-binaries.json`, whose vendor publishes its build with no version and no checksum, may fetch that build at runtime from the listed host, over https.
+
 ## 0.4.4
 
 2026-12-15
