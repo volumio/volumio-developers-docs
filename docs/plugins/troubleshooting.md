@@ -183,6 +183,12 @@ Rule `G1.name-setting`. The settings page asks for the name the device shows to 
 
 Remove the setting, and read the name with `sharedVars.get('system.name')`.
 
+### package.json has no author, the plugin has no changelog
+
+Rules `G1.author` and `G1.changelog`, warnings. The store shows the author from `package.json` and the changelog of each version. Without them, the plugin's store page has none.
+
+Add `"author": "<your name>"` to `package.json`, and write what changed in this version in `"changelog"` in `volumio-plugin.json` (`volumio_info.changelog` in a plugin with only `package.json`). Change the changelog with each version.
+
 ### engines.volumio "four" is not a semver range
 
 Rule `G1.engines`. `engines.volumio` is not a version range.
@@ -202,6 +208,14 @@ Rules `G1.file.readme` and `G1.file.license`. The plugin folder has no README, o
 Add a `README.md` that says what the plugin does and how to set it up. Add a `LICENSE` that matches the `license` field.
 
 ## Build
+
+### name the folder my_plugin, the plugin id
+
+The CI of a pull request to the sources repository stops before the build: a plugin folder the pull request changes is not named after the plugin id. Rename the folder to the id, `id` in `volumio-plugin.json` (`name` in a plugin with only `package.json`).
+
+### node_modules is committed
+
+The CI of a pull request to the sources repository stops before the build: the plugin folder has `node_modules` committed. Remove it from the repository with `git rm -r --cached <folder>/node_modules` and commit. The CI installs the dependencies from `package-lock.json`, and the sources repository ignores `node_modules`.
 
 ### no package-lock.json: the dependencies are not reproducible
 
