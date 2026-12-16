@@ -1,6 +1,6 @@
 ---
 title: Plugin rules
-description: The 9 principles and 45 rules every Volumio plugin follows, with the check that enforces each rule and whether it runs on every pull request today.
+description: The 9 principles and 48 rules every Volumio plugin follows, with the check that enforces each rule and whether it runs on every pull request today.
 ---
 
 Every Volumio plugin follows these rules. Each rule names the check that enforces it. Checks whose id starts with G1, G2 or G3 run in `volumio-plugin check` and on every pull request. The others belong to gates that do not run yet, so a moderator checks those rules in review. [From pull request to store](/plugins/concepts/pull-request-to-store#gates) describes the gates.
@@ -15,7 +15,7 @@ Every rule comes from one of these principles.
 
 | Principle | What it means |
 | --- | --- |
-| A function for every plugin | Each plugin declares its function from the registry. Several plugins can share a function, and Volumio recommends one of them. When a plugin for your function exists, consider improving it first. |
+| A function for every plugin | Each plugin declares its function in its manifest: an id from the registry when one fits, or a new one. Several plugins can share a function and can all be installed; Volumio runs one of them at a time. When a plugin for your function exists, consider improving it first. |
 | Propose before you build | A new plugin starts with a short proposal in the forum: what it does, its function, the services it calls. You can build while the proposal is discussed. |
 | Volumio stays up | A plugin never crashes Volumio, even when its service stops working or the network is not ready. It reports the error, retries when the network is back, and stops cleanly. |
 | Only add, never modify | A plugin adds files and packages of its own. It never removes what ships in the Volumio image, changes a file that ships only when it declares it, and never touches another plugin's files. Uninstall removes what install added and puts back what it changed. |
@@ -30,7 +30,7 @@ Every rule comes from one of these principles.
 | Rule | Check | Runs today |
 | --- | --- | --- |
 | The plugin has a `volumio-plugin.json` that matches the schema, with no other fields | `G1.schema`, `G1.manifest-fields` | Yes |
-| `function` is an entry of the function registry. A function outside it is a warning | `G1.function` | Yes |
+| `function` says what the plugin does: an id from the function registry when one fits, or a new one. Volumio starts one plugin per function on a device | Volumio | No |
 | `engines.volumio` is a semver range, and `engines.api` is `"1"` | `G1.engines`, `G1.schema` | Yes |
 | `package.json` sets no `name`, `version` or `volumio_info`. The build writes them from the manifest | `G1.package-json` | Yes |
 | The plugin has a README and a licence file: `LICENSE`, `LICENSE-MIT`, `COPYING`, `UNLICENSE` or a `LICENSES/` folder | `G1.file.readme`, `G1.file.license` | Yes |
@@ -76,7 +76,7 @@ The checks read every JavaScript file the package ships, and both scripts.
 | No high or critical `npm audit` advisory in the production dependencies | `G2.audit` | Yes |
 | Every production dependency has a licence. GPL-family and unknown licences are flagged | `G2.licence.*` | Yes |
 | Dependencies ship inside the package. Native modules are built for every architecture in `arch` | `G3.native-arch` | Yes |
-| Nothing is downloaded at runtime without a pinned version and a checksum | G8 | No |
+| Nothing is downloaded at runtime without a pinned version and a checksum. A plugin on the SDK's [`registry/dynamic-binaries.json`](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/dynamic-binaries.json), whose vendor publishes its build with no version and no checksum, may fetch that build at runtime from the listed host, over https | G8 | No |
 
 ## Plugin API
 
@@ -89,6 +89,9 @@ The checks read every JavaScript file the package ships, and both scripts.
 | Every text the user sees is an i18n key, with English always present. No placeholder title, description or README | G8 | No |
 | A `music_service`'s URIs start with `music_service/<id>`. `search` never rejects and puts a time limit on each request | G7 | No |
 | The plugin does not depend on the network being ready at start. A login retries when the network is back | G5 | No |
+| A Browse source has an icon: a 512×512 PNG of the logo in white on a transparent background, named by `albumart: '/albumart?sourceicon=<type>/<id>/<file>.png'` | `G1.browse-icon` | Yes |
+| A plugin that makes the device visible to other apps uses the player name set in System settings, exactly as written, follows a rename at once and adds no setting for the name | `G2.js.system-name`, `G1.name-setting` | Yes |
+| A plugin whose app has its own volume keeps it and Volumio's volume in step, both ways | Review | Yes |
 
 ## Audio
 

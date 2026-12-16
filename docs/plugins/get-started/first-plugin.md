@@ -1,13 +1,13 @@
 ---
 title: Build your first plugin
-description: Create a Volumio plugin with the plugin SDK, check it the way the store does, and run it on your own Volumio. You need Node.js 22 and a Volumio 4 device on your network.
+description: Create a Volumio plugin with the plugin SDK, check it the way the store does, and run it on your own Volumio. You need Node.js 20 and a Volumio 4 device on your network.
 ---
 
 In this guide you create a plugin called Hello Volumio, check it the way the plugin store does, and run it on your own Volumio. The plugin writes a greeting to the Volumio log, and users can change the greeting in its settings page. It takes about ten minutes.
 
 ## Prerequisites
 
-1. Install [Node.js](https://nodejs.org) 22 or later.
+1. Install [Node.js](https://nodejs.org) 20 or later.
 2. Have a Volumio 4 device on the same network as your computer. You need its IP address, such as `192.168.1.20`.
 
 ## 1. Create the plugin
@@ -26,7 +26,7 @@ Each option sets one field of the plugin:
 | --- | --- |
 | `--id` | The plugin's name on the device. Letters, digits and underscores, no hyphens. |
 | `--type` | The kind of plugin. `system_controller` is for a plugin that works in the background, with no music to browse; see the [plugin types](/plugins/concepts/how-a-plugin-runs#plugin-types). |
-| `--function` | The job the plugin does, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). This guide borrows `http-caller`. When no function fits your plugin, use a new id in lowercase words joined by hyphens: `check` reports it as a warning. |
+| `--function` | The job the plugin does, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). This guide borrows `http-caller`. When no function fits your plugin, use a new id in lowercase words joined by hyphens. |
 | `--title` | The name users read in the plugin store. |
 | `--description` | The sentence under the name in the plugin store. |
 

@@ -45,7 +45,7 @@ The store holds plugins published before these checks existed. A rule they break
 
 ## Functions
 
-Each plugin has a function, such as `tidal` or `web-radio`, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). When a plugin for your function already exists, consider improving it before you publish another one. When no function fits your plugin, use a new id in lowercase words joined by hyphens, such as `my-radio`, add it to `registry/functions.json` with a pull request to [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk), and name it in your plugin's pull request. `check` reports a function outside the registry as a warning, so you can build the plugin while a moderator reviews that pull request.
+Each plugin has a function, such as `tidal` or `web-radio`, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). When a plugin for your function already exists, consider improving it before you publish another one. When no function fits your plugin, use a new id in lowercase words joined by hyphens, such as `my-radio`, in the manifest: nothing else is needed. The build writes the function into `package.json`, for Volumio to run one plugin per function on a device.
 
 ### Duplicates
 

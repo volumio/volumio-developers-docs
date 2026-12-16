@@ -13,7 +13,7 @@ Run any command through `npx`, from the plugin's folder:
 npx --package=@volumio/plugin-sdk volumio-plugin <command> [arguments] [options]
 ```
 
-The CLI needs Node.js 20 or later. `deploy` and `logs` need Node.js 22 or later, for its built-in WebSocket. `--help`, `-h` or `help` prints the usage.
+The CLI needs Node.js 20 or later. `--help`, `-h` or `help` prints the usage.
 
 | Command | Does |
 | --- | --- |
