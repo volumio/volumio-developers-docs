@@ -70,6 +70,16 @@ Rule `G2.secret.generic-api-key`, a warning. gitleaks found a string that looks 
 
 Only the files the package ships are searched: a top-level `test` folder is not.
 
+### the plugin reads the player name but does not follow a rename
+
+Rule `G2.js.system-name`. The plugin reads the player name, with `sharedVars.get('system.name')` or `playerName`, and never registers for its changes. When the user renames the device in System settings, the plugin keeps showing the old name.
+
+Follow the name, and pass each new name on. Restart the daemon if it reads the name only at start:
+
+```js
+this.commandRouter.sharedVars.registerCallback('system.name', (name) => this.restartDaemon(name));
+```
+
 ## install.sh and uninstall.sh
 
 ### install.sh does not stop on the first error
@@ -157,11 +167,21 @@ Rule `G1.schema`. The plugin's `id` has a hyphen or another character the build 
 
 Use 2 to 64 letters, digits and underscores, such as `my_plugin`.
 
-### function "my-new-thing" is not in the registry
+### the Browse source has no icon, or its icon is not a 512×512 white PNG
 
-Rule `G1.function`, a warning. `function` in `volumio-plugin.json` is not in the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). The warning does not block the plugin.
+Rule `G1.browse-icon`. The Browse source has no `albumart`, or the file it names is missing, is not a PNG, is not 512×512, has no transparent background or is not white.
 
-Use a function from the registry when one fits. Otherwise keep yours, add it to `registry/functions.json` with a pull request to [volumio-plugin-sdk](https://github.com/volumio/volumio-plugin-sdk), which a moderator merges, and name it in your plugin's pull request.
+Make the icon a 512×512 PNG of the logo in white on a transparent background, in the plugin folder, and name it in the source:
+
+```js
+{ name, uri, plugin_type: 'music_service', plugin_name: 'my_plugin', albumart: '/albumart?sourceicon=music_service/my_plugin/icon.png' }
+```
+
+### UIConfig.json has a setting for the player name: device_name
+
+Rule `G1.name-setting`. The settings page asks for the name the device shows to other apps. That name is the one set in System settings, and the plugin follows it.
+
+Remove the setting, and read the name with `sharedVars.get('system.name')`.
 
 ### engines.volumio "four" is not a semver range
 
@@ -208,12 +228,6 @@ Rule `G2.licence.missing`. A production dependency has no licence, so it cannot 
 Replace the dependency. A package with no `license` field that keeps its licence in a `LICENSE` or `COPYING` file, or in a License section of its README, gives a warning instead: check that the licence allows redistribution. GPL-family and unknown licences give the warnings `G2.licence.copyleft` and `G2.licence.unknown`, which do not block.
 
 ## Deploy
-
-### Talking to a device needs Node 22 or later
-
-`deploy` and `logs` use the WebSocket built into Node.js 22.
-
-Install Node.js 22 or later. Check your version with `node --version`.
 
 ### Cannot connect to volumio.local
 

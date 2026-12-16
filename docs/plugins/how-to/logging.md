@@ -39,7 +39,7 @@ Follow the device's log from your computer while you use the plugin:
 npx --package=@volumio/plugin-sdk volumio-plugin logs 192.168.1.20
 ```
 
-It runs until you press Ctrl+C. Add `--seconds 30` to stop after 30 seconds. `logs` needs Node.js 22 or later.
+It runs until you press Ctrl+C. Add `--seconds 30` to stop after 30 seconds.
 
 `volumio-plugin deploy` also prints the lines the device logged about the plugin while it started. See [Test on a Volumio device](/plugins/how-to/test-on-a-device).
 
