@@ -10,7 +10,7 @@ A Volumio plugin is a folder of files. This page lists each file `volumio-plugin
 | File | Holds | Read by |
 | --- | --- | --- |
 | `volumio-plugin.json` | The manifest: id, version, type, function, permissions, system packages, hosts. See [Manifest fields](#manifest-fields). | The SDK, the CI, moderators |
-| `package.json` | The npm dependencies and scripts | npm, and Volumio through the fields the build adds |
+| `package.json` | The npm dependencies and scripts, and a copy of the manifest fields Volumio reads | npm and Volumio |
 | `package-lock.json` | The exact version of each dependency | npm, during the build |
 | `index.js` | The plugin: the class Volumio creates and calls. See [index.js methods](/plugins/reference/index-js). | Volumio |
 | `config.json` | Each setting with its type and default value | Volumio, which copies it to the device the first time |
@@ -28,7 +28,7 @@ A plugin can also ship a `requiredConf.json`, with the same shape as `config.jso
 
 ## package.json
 
-`package.json` holds `dependencies`, `devDependencies`, `scripts` and `main`. `main` is `index.js`. The source never sets `name`, `version` or `volumio_info`: `volumio-plugin package` writes them, with `description`, `license` and `engines.volumio`, from `volumio-plugin.json`. Volumio reads those fields from the `package.json` in the package.
+`package.json` holds `dependencies`, `devDependencies`, `scripts` and `main`. `main` is `index.js`. `volumio-plugin init` and `volumio-plugin check` write `name`, `version`, `description`, `license`, `engines.volumio` and `volumio_info` from `volumio-plugin.json`. Change them in `volumio-plugin.json`, not in `package.json`. Volumio reads those fields from `package.json`.
 
 A plugin written before the SDK has only a `package.json`, with its metadata under `volumio_info`. It keeps working, and `volumio-plugin check` reads it.
 

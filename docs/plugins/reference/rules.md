@@ -32,7 +32,6 @@ Every rule comes from one of these principles.
 | The plugin has a `volumio-plugin.json` that matches the schema, with no other fields | `G1.schema`, `G1.manifest-fields` | Yes |
 | `function` says what the plugin does: an id from the function registry when one fits, or a new one. Volumio starts one plugin per function on a device | Volumio | No |
 | `engines.volumio` is a semver range, and `engines.api` is `"1"` | `G1.engines`, `G1.schema` | Yes |
-| `package.json` sets no `name`, `version` or `volumio_info`. The build writes them from the manifest | `G1.package-json` | Yes |
 | The plugin has a README and a licence file: `LICENSE`, `LICENSE-MIT`, `COPYING`, `UNLICENSE` or a `LICENSES/` folder | `G1.file.readme`, `G1.file.license` | Yes |
 | The built package has `main` set to `index.js`, and an `i18n/strings_en.json` | `G1.main`, `G1.file.i18n` | Yes |
 | Every host the plugin connects to, streams included, is listed in `network`. The review reads the list, and the store shows it | Review | Yes |

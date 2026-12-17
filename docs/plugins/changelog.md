@@ -5,6 +5,15 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.6.0
+
+2026-12-17
+
+- `package.json` carries the fields Volumio reads: `name`, `version`, `description`, `license`, `engines.volumio` and `volumio_info`. `volumio-plugin init` writes them, and `check` rewrites them from `volumio-plugin.json` when they differ. Change them in `volumio-plugin.json`.
+- A plugin made with `volumio-plugin init` 0.5.1 or earlier has a line in `AGENTS.md` that tells coding agents never to set these fields. Replace it with the template's line, so an agent does not delete what `check` writes.
+- `volumio plugin submit` works on a plugin made with the SDK.
+- `G1.package-json` is gone.
+
 ## 0.5.1
 
 2026-12-16
