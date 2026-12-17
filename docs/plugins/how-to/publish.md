@@ -64,7 +64,7 @@ A new plugin is visible in the beta channel at once. A plugin that the store alr
 
 ## Publish from a device
 
-`volumio plugin submit` still works for a plugin with a `package.json`. It packages the plugin on a Volumio 4 device signed in to MyVolumio and uploads it to the beta channel. Run it from the plugin folder in a clone of your fork, with the changes committed and pushed. Then open the pull request as above.
+`volumio plugin submit` still works for a plugin with a `package.json`. It packages the plugin on a Volumio 4 device signed in to MyVolumio and uploads it to the beta channel. Run it from the plugin folder in a clone of your fork, with the changes committed and pushed. Then open the pull request as above. The CI does not run on it: a maintainer reviews it and merges it by hand.
 
 ## Related
 

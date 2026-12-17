@@ -5,6 +5,8 @@ description: Every Volumio plugin reaches the plugin store through a pull reques
 
 Every plugin reaches the plugin store through a pull request to the [sources repository](https://github.com/volumio/volumio-plugins-sources-bookworm). Volumio's CI builds the plugin from that pull request and runs the same checks as `volumio-plugin check`. When the CI is green and the automatic checks pass, the pull request merges by itself. The CI then builds the plugin again from `master` and publishes it to the beta channel. Volumio moves a plugin to stable. You never upload a package yourself.
 
+The CI runs only on a pull request that changes a `volumio-plugin.json`. A pull request for a plugin with only a `package.json` gets no CI: a maintainer reviews it and merges it by hand.
+
 ## The path of a release
 
 1. You open a pull request. It changes one plugin folder in the sources repository, with a higher `version`. The first pull request from a new contributor waits until a maintainer approves its CI run.
@@ -30,7 +32,6 @@ The automatic checks leave one comment that starts with `Automatic merge skipped
 | `The pull request changes more than one plugin folder, or files outside a plugin folder.` | Split the change into one pull request for each plugin folder, with no other files. |
 | `The plugin in <folder> on master cannot be read; a maintainer must merge.` | Wait. A Volumio maintainer fixes it. |
 | `The CI did not build <folder> for <architectures>.` | Open the run of the pull request and fix the build for those architectures. Every architecture the plugin lists must build. |
-| `package.json lacks <fields>.` | Add the fields to `package.json`. |
 | `<user> has no merged commit in <folder> and no write access.` | Wait for a maintainer. Only an author of the plugin or a maintainer merges a change to an existing plugin. |
 | `The build has findings on what runs as root: <rules>.` | Fix the findings the run summary lists for those rules, or wait for a maintainer to review them. |
 | `The findings of the build cannot be read.` | Wait for a maintainer, or push again to run the checks again. |

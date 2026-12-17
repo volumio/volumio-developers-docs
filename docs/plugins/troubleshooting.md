@@ -211,7 +211,7 @@ Add a `README.md` that says what the plugin does and how to set it up. Add a `LI
 
 ### name the folder my_plugin, the plugin id
 
-The CI of a pull request to the sources repository stops before the build: a plugin folder the pull request changes is not named after the plugin id. Rename the folder to the id, `id` in `volumio-plugin.json` (`name` in a plugin with only `package.json`).
+The CI of a pull request to the sources repository stops before the build: a plugin folder the pull request changes is not named after the plugin id. Rename the folder to the id, `id` in `volumio-plugin.json`.
 
 ### node_modules is committed
 
