@@ -18,7 +18,7 @@ You are helping someone build a plugin for Volumio 4, the music player operating
 - `UIConfig.json`, `config.json`, `i18n/`: the settings page, the saved values with their defaults, the text in each language.
 - `install.sh`, `uninstall.sh`: run as root when the plugin is installed and removed.
 - `test/`: tests against a fake Volumio (`test/volumio.js`).
-- `package.json`: dependencies and scripts only. Never set its `name`, `version` or `volumio_info`: the build writes them from the manifest.
+- `package.json`: dependencies and scripts. `volumio-plugin check` writes `name`, `version` and `volumio_info` from the manifest: change them there.
 
 ## After every change
 

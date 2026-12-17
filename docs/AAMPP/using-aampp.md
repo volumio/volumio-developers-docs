@@ -39,7 +39,7 @@ A plugin made with the [plugin SDK](/plugins) declares the `aampp` permission in
 "permissions": ["aampp"]
 ```
 
-`volumio-plugin package` then sets `has_alsa_contribution` in the `package.json` it builds. Do not set `volumio_info` in the source `package.json`: `check` rejects it.
+`volumio-plugin package` then sets `has_alsa_contribution` in the `package.json` it builds.
 
 A plugin without `volumio-plugin.json` sets the `has_alsa_contribution` property to `true` in the `volumio_info` of its `package.json`.
 

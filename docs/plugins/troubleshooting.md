@@ -195,12 +195,6 @@ Rule `G1.engines`. `engines.volumio` is not a version range.
 
 Use a range such as `>=4.0.0 <5.0.0`.
 
-### package.json sets name, which is generated from volumio-plugin.json
-
-Rule `G1.package-json`. `package.json` sets `name`, `version` or `volumio_info`. The build writes them from `volumio-plugin.json`.
-
-Remove the field from `package.json`, and set its value in `volumio-plugin.json`.
-
 ### README is missing, LICENSE is missing
 
 Rules `G1.file.readme` and `G1.file.license`. The plugin folder has no README, or no licence file. A licence file is `LICENSE` (or `LICENCE`), `LICENSE-MIT` and the like, `COPYING`, `UNLICENSE`, or a `LICENSES/` folder.
