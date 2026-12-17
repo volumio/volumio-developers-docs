@@ -1,6 +1,6 @@
 ---
 title: Plugin rules
-description: The 9 principles and 48 rules every Volumio plugin follows, with the check that enforces each rule and whether it runs on every pull request today.
+description: The 9 principles and 50 rules every Volumio plugin follows, with the check that enforces each rule and whether it runs on every pull request today.
 ---
 
 Every Volumio plugin follows these rules. Each rule names the check that enforces it. Checks whose id starts with G1, G2 or G3 run in `volumio-plugin check` and on every pull request. The others belong to gates that do not run yet, so a moderator checks those rules in review. [From pull request to store](/plugins/concepts/pull-request-to-store#gates) describes the gates.
@@ -38,6 +38,7 @@ Every rule comes from one of these principles.
 | Every host the plugin connects to, streams included, is listed in `network`. The review reads the list, and the store shows it | Review | Yes |
 | A plugin that needs hardware to start lists it in `hardware`: `audio`, `board`, `display`, `gpio`, `i2c`, `ir`, `spi`, `uart` or `usb`. G4's sandbox has none: a plugin that lists it and does not start there gets a warning, any other plugin an error | `G4.start` | No |
 | `version` (semver) goes up with each release | Review | Yes |
+| `package.json` has an `author` and the plugin a `changelog` that says what changed in the version. The store shows both. A warning | `G1.author`, `G1.changelog` | Yes |
 
 ## Code
 
@@ -117,8 +118,9 @@ G4 and G5 run in a sandbox: a Volumio release in a container, of the package's a
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| Every release goes through a pull request to the sources repository. Volumio's CI builds it and Volumio publishes it | CI | No |
+| Every release goes through a pull request to the sources repository. Volumio's CI builds it and Volumio publishes it | CI | Yes |
 | A plugin that needs an account or a token comes with test credentials, sent privately | Review | Yes |
+| Each plugin folder in the sources repository is named after the plugin id, and commits no `node_modules`: the CI installs the dependencies | CI | Yes |
 
 ## Plugins already in the store
 

@@ -5,6 +5,21 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.5.1
+
+2026-12-16
+
+- `volumio-plugin init` writes the author into the plugin's `package.json`, and the templates start with a `changelog`. The store shows both. `check` warns with `G1.author` and `G1.changelog` when either is missing.
+- In the sources repository, a pull request fails before the build when a plugin folder it changes is not named after the plugin id, or commits `node_modules`. The repository ignores `node_modules`.
+
+## 0.5.0
+
+2026-12-16
+
+- A pull request to the sources repository that passes the CI and the automatic checks merges by itself, and the CI publishes the plugin to the beta channel. See [From pull request to store](/plugins/concepts/pull-request-to-store).
+- `volumio-plugin publish` sends the packages the CI built and checked to the store's beta channel. The sources repository's CI runs it; developers do not need it.
+- A build with a finding on what runs as root (`G2.shell.download`, `G2.shell.sudoers`, `G2.shell.sudo-stdin`, `G2.shell.package-manager`, `G2.binary.undeclared`, `G2.binary.sha256`) is not merged automatically: a maintainer reviews it.
+
 ## 0.4.5
 
 2026-12-16

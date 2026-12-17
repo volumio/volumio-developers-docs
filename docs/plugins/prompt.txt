@@ -66,7 +66,7 @@ Run `npm test` and `npx --package=@volumio/plugin-sdk volumio-plugin check .`. B
 
 ## Publish
 
-Publishing through a pull request alone, with Volumio's CI building and checking the plugin, opens soon. Until then a plugin made with `volumio-plugin init` cannot be published: tell the person so, and help them run it on their Volumio with `deploy`. A plugin already in the store is updated from a Volumio device signed in to MyVolumio. In a clone of the person's fork of https://github.com/volumio/volumio-plugins-sources-bookworm, raise `version` in the plugin's `package.json`, delete `node_modules`, commit and push. Then run `volumio plugin submit` in the plugin folder, and open a pull request. If the service needs an account or a token, tell the person to write in the pull request that test credentials are available, and never to put them in a file.
+Publish with a pull request to https://github.com/volumio/volumio-plugins-sources-bookworm, ask first. In a clone of the person's fork, add or update the plugin's folder at the root, with a higher `version`, `package-lock.json` committed and no `node_modules`, and nothing else in the pull request. Run `volumio-plugin check` on the folder first. Volumio's CI builds and checks it; when it is green and the automatic checks pass, the pull request merges by itself and the CI publishes the plugin to the beta channel. When a check fails, the comment that starts with `Automatic merge skipped:` says why: fix it, or tell the person a maintainer will review it. A plugin already in the store can still be updated from a Volumio device with `volumio plugin submit`.
 
 ## How Volumio runs the plugin (plugin API 1)
 
