@@ -205,11 +205,11 @@ Add a `README.md` that says what the plugin does and how to set it up. Add a `LI
 
 ### name the folder my_plugin, the plugin id
 
-The CI of a pull request to the sources repository stops before the build: a plugin folder the pull request changes is not named after the plugin id. Rename the folder to the id, `id` in `volumio-plugin.json`.
+The CI of the pull request stops before the build: the plugin folder is not named after the plugin id. Rename the folder to the id, `id` in `volumio-plugin.json`.
 
 ### node_modules is committed
 
-The CI of a pull request to the sources repository stops before the build: the plugin folder has `node_modules` committed. Remove it from the repository with `git rm -r --cached <folder>/node_modules` and commit. The CI installs the dependencies from `package-lock.json`, and the sources repository ignores `node_modules`.
+The CI of the pull request stops before the build: the plugin folder has `node_modules` committed. Remove `node_modules` from the plugin folder and submit again. `volumio-plugin submit` leaves it out. The CI installs the dependencies from `package-lock.json`.
 
 ### no package-lock.json: the dependencies are not reproducible
 
@@ -234,6 +234,44 @@ Run `npm audit fix`, or update the package. When no fixed version exists, replac
 Rule `G2.licence.missing`. A production dependency has no licence, so it cannot be redistributed.
 
 Replace the dependency. A package with no `license` field that keeps its licence in a `LICENSE` or `COPYING` file, or in a License section of its README, gives a warning instead: check that the licence allows redistribution. GPL-family and unknown licences give the warnings `G2.licence.copyleft` and `G2.licence.unknown`, which do not block.
+
+## Submit
+
+### Fix the findings first
+
+`volumio-plugin submit` runs `check` before it sends anything. A blocking finding stops it. Fix the findings it lists and run `submit` again.
+
+### MyVolumio sign-in failed: check the email and password
+
+The email or the password of your MyVolumio account is wrong. Run `submit` again and type them again, or correct `VOLUMIO_STORE_EMAIL` and `VOLUMIO_STORE_PASSWORD`.
+
+### VOLUMIO_STORE_API_KEY is not valid
+
+The variable is missing or holds a wrong key. Set it to the key in the SDK README and run `submit` again.
+
+### `package.json has an email address in <field>; remove it and submit again.`
+
+An email address is in a field the store does not clean. `author`, `contributors` and `maintainers` keep their names only, and `bugs.email` is removed. Remove the address from the field the message names, and submit again. `repository`, `homepage`, `engines` and dependency specs are not checked.
+
+### `<id> <version> is already in the store`
+
+The store holds this version. Raise `version` in `volumio-plugin.json` and submit again.
+
+### `<id> waits for the first submission of another account.`
+
+The plugin was in the sources repository before submissions. The first account that submits it claims it, and its first pull request waits for a maintainer. Other accounts wait until the maintainer merges it and the CI publishes it. Then the owner can add you as a contributor.
+
+### The first submission of a plugin already in the repository waits for a maintainer.
+
+The pull request of your submission is open, and a maintainer merges it. Your account becomes the owner once the CI publishes it. Wait for the maintainer.
+
+### `<id> is in the store but not in this repository; a maintainer merges its first submission.`
+
+The store holds the plugin, but the sources repository has no folder for it. A maintainer merges the first submission by hand. Wait for the maintainer.
+
+### Plugins come in through volumio plugin submit or volumio-plugin submit; a maintainer can still merge this by hand.
+
+A pull request was opened by hand on the sources repository. It is not merged automatically. Submit the plugin with `volumio-plugin submit`, or with `volumio plugin submit` on a Volumio device, and close the pull request.
 
 ## Deploy
 

@@ -3,7 +3,7 @@ title: volumio-plugin CLI
 description: The commands of volumio-plugin, the Volumio plugin SDK's command-line tool, with their arguments, options and exit codes.
 ---
 
-`volumio-plugin` is the command-line tool of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), published on npm as `@volumio/plugin-sdk`. It creates, checks, packages and installs plugins.
+`volumio-plugin` is the command-line tool of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), published on npm as `@volumio/plugin-sdk`. It creates, checks, packages, submits and installs plugins.
 
 ## Run a command
 
@@ -20,6 +20,7 @@ The CLI needs Node.js 20 or later. `--help`, `-h` or `help` prints the usage.
 | [`init`](#init) | Creates a new plugin from a template |
 | [`check`](#check) | Runs the gates G1 and G2 on a plugin folder |
 | [`package`](#package) | Builds the plugin package and runs every gate on it |
+| [`submit`](#submit) | Sends the plugin to the plugin store |
 | [`arch`](#arch) | Prints the architectures the plugin declares |
 | [`deploy`](#deploy) | Installs the plugin on a Volumio device and starts it |
 | [`logs`](#logs) | Prints a Volumio device's log as it is written |
@@ -69,7 +70,7 @@ The first line counts the errors and warnings. Each finding has a severity, a ru
 
 | Severity | Meaning |
 | --- | --- |
-| `error` | Blocks the pull request |
+| `error` | Blocks the submission |
 | `warning` | Reported, does not block |
 | `todo` | A field a plugin without `volumio-plugin.json` can add |
 
@@ -98,6 +99,34 @@ volumio-plugin package [plugin-dir] [--out <dir>] [--report-only]
 | `<id>-<version>-<arch>.provenance.json` | The source repository and commit, the workflow run, the SDK version, every finding, and each file outside `node_modules` that is not text, with its SHA-256 and, for an ELF file, its architecture |
 
 The same commit always gives the same zip: files are sorted and share one modification time. That time is the commit time, or `SOURCE_DATE_EPOCH` when it is set. Outside a git checkout, `package` uses the current time and warns that the zip is not reproducible.
+
+## `submit`
+
+Checks the plugin, zips its source and sends it to the plugin store. The store opens the pull request on the sources repository.
+
+```sh
+volumio-plugin submit [plugin-dir]
+```
+
+| Argument | Value |
+| --- | --- |
+| `plugin-dir` | The plugin folder. Default: the current folder |
+
+| Variable | Holds |
+| --- | --- |
+| `VOLUMIO_STORE_API_KEY` | The store's API key. Required |
+| `VOLUMIO_STORE_EMAIL` | The MyVolumio email. Skips the prompt |
+| `VOLUMIO_STORE_PASSWORD` | The MyVolumio password. Skips the prompt |
+
+The command runs in this order:
+
+1. It runs `check` and stops on any blocking finding.
+2. It zips the plugin source. It leaves out `node_modules/`, `.git/`, `.github/`, `*.zip`, `.env*`, `.npmrc`, `dist-plugin/`, `.DS_Store`, `.vscode/` and `.idea/`.
+3. It scans the files it sends for secrets.
+4. It asks for the MyVolumio email and password. Nothing is saved.
+5. It sends the plugin to the store and prints `✔ <id> <version> submitted`, and the address of the pull request.
+
+[Publish your plugin](/plugins/how-to/publish) describes the whole path. On a Volumio device, `volumio plugin submit` does the same inside the plugin folder.
 
 ## `arch`
 

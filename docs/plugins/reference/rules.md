@@ -1,9 +1,9 @@
 ---
 title: Plugin rules
-description: The 9 principles and 50 rules every Volumio plugin follows, with the check that enforces each rule and whether it runs on every pull request today.
+description: The 9 principles and 50 rules every Volumio plugin follows, with the check that enforces each rule and whether it runs on every submission today.
 ---
 
-Every Volumio plugin follows these rules. Each rule names the check that enforces it. Checks whose id starts with G1, G2 or G3 run in `volumio-plugin check` and on every pull request. The others belong to gates that do not run yet, so a moderator checks those rules in review. [From pull request to store](/plugins/concepts/pull-request-to-store#gates) describes the gates.
+Every Volumio plugin follows these rules. Each rule names the check that enforces it. Checks whose id starts with G1, G2 or G3 run in `volumio-plugin check` and on every submission. The others belong to gates that do not run yet, so a moderator checks those rules in review. [From submission to store](/plugins/concepts/pull-request-to-store#gates) describes the gates.
 
 :::info Draft
 These rules are a draft. Tell us what is wrong, missing or unclear in the [Plugins forum](https://community.volumio.com/c/plugins/53).
@@ -21,7 +21,7 @@ Every rule comes from one of these principles.
 | Only add, never modify | A plugin adds files and packages of its own. It never removes what ships in the Volumio image, changes a file that ships only when it declares it, and never touches another plugin's files. Uninstall removes what install added and puts back what it changed. |
 | Everything in the package | Dependencies ship inside the plugin, built for each architecture. System packages come only from APT. |
 | Declare what you do | Every host, system package, service, file outside the plugin folder and permission is listed in `volumio-plugin.json`. |
-| Built by Volumio | The package users install is built by Volumio's CI from your pull request. Installing by hand or over SSH is for development only. |
+| Built by Volumio | The package users install is built by Volumio's CI from your submission. Installing by hand or over SSH is for development only. |
 | Checks, not opinions | Every rule has a check that says how to fix it. A plugin cannot switch a check off. |
 | Plain for users | Every text the user sees is translatable, with English first. Settings use Volumio's settings page. |
 
@@ -117,7 +117,7 @@ G4 and G5 run in a sandbox: a Volumio release in a container, of the package's a
 
 | Rule | Check | Runs today |
 | --- | --- | --- |
-| Every release goes through a pull request to the sources repository. Volumio's CI builds it and Volumio publishes it | CI | Yes |
+| Every release goes through a submission to the plugin store. Volumio's CI builds it and Volumio publishes it | CI | Yes |
 | A plugin that needs an account or a token comes with test credentials, sent privately | Review | Yes |
 | Each plugin folder in the sources repository is named after the plugin id, and commits no `node_modules`: the CI installs the dependencies | CI | Yes |
 

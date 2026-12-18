@@ -81,7 +81,7 @@ npm test
 
 ## 3. Check the plugin
 
-`check` runs the same checks the plugin store runs on every pull request:
+`check` runs the same checks the plugin store runs on every submission:
 
 ```sh
 npx --package=@volumio/plugin-sdk volumio-plugin check .

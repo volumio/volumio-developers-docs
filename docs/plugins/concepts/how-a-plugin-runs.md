@@ -100,4 +100,4 @@ A plugin keeps its settings in `config.json`, one entry per setting with its typ
 
 - [index.js methods](/plugins/reference/index-js)
 - [Plugin rules](/plugins/reference/rules)
-- [From pull request to store](/plugins/concepts/pull-request-to-store)
+- [From submission to store](/plugins/concepts/pull-request-to-store)
