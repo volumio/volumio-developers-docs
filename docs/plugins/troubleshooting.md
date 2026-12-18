@@ -245,13 +245,13 @@ The plugin has only `package.json`. Write a `volumio-plugin.json` with the [mani
 
 The email or the password of your MyVolumio account is wrong. Run `submit` again and type them again, or correct `VOLUMIO_STORE_EMAIL` and `VOLUMIO_STORE_PASSWORD`.
 
-### VOLUMIO_STORE_API_KEY is not valid
+### This MyVolumio account is disabled
 
-You set `VOLUMIO_STORE_API_KEY` and its value is wrong. Unset it or fix it, and run `submit` again.
+MyVolumio disabled the account, so it cannot sign in. Ask Volumio to enable it, or submit with another account.
 
-### The MyVolumio sign-in refused the SDK's key; update @volumio/plugin-sdk
+### Too many sign-in attempts; try again later
 
-The key the SDK carries no longer works. Update the SDK and run `submit` again.
+The store limits sign-ins for each account and each network address. Wait 15 minutes and run `submit` again.
 
 ### `package.json has an email address in <field>; remove it and submit again.`
 
