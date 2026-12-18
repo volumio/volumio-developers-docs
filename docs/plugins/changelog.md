@@ -5,6 +5,12 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.7.0
+
+2026-12-18
+
+- `volumio-plugin submit` checks the plugin, zips its source and sends it to the plugin store, which opens the pull request on the sources repository. `volumio plugin submit` on a Volumio device still works inside a clone of a fork of the sources repository. Automerge takes only store submissions: a pull request opened by hand waits for a maintainer. `volumio-plugin publish` no longer takes `--owner`. See [Publish your plugin](/plugins/how-to/publish).
+
 ## 0.6.0
 
 2026-12-17

@@ -1,25 +1,32 @@
 ---
-title: From pull request to store
-description: Every Volumio plugin reaches the plugin store through a pull request to the sources repository. Volumio's CI builds and checks it, merges it when the checks pass, and publishes it to the beta channel.
+title: From submission to store
+description: A Volumio plugin with volumio-plugin.json reaches the plugin store through a submission. The store opens a pull request on the sources repository, Volumio's CI builds and checks it, and publishes it to the beta channel.
 ---
 
-Every plugin reaches the plugin store through a pull request to the [sources repository](https://github.com/volumio/volumio-plugins-sources-bookworm). Volumio's CI builds the plugin from that pull request and runs the same checks as `volumio-plugin check`. When the CI is green and the automatic checks pass, the pull request merges by itself. The CI then builds the plugin again from `master` and publishes it to the beta channel. Volumio moves a plugin to stable. You never upload a package yourself.
+A plugin with `volumio-plugin.json` reaches the plugin store only through a submission: `volumio-plugin submit` from a computer with the plugin SDK, or `volumio plugin submit` on a Volumio device. The store opens a pull request on the [sources repository](https://github.com/volumio/volumio-plugins-sources-bookworm). The pull request and its commit are made by the store's GitHub app; they carry no email address of yours. Volumio's CI builds the plugin from that pull request and runs the same checks as `volumio-plugin check`. When the CI is green, the pull request merges and the CI publishes the plugin to the beta channel. Volumio moves a plugin to stable. Users of such a plugin always install the package the CI built, never the zip you sent. A plugin with only `package.json` goes from a device with `volumio plugin submit`, without a pull request or CI.
 
-The CI runs only on a pull request that changes a `volumio-plugin.json`. A pull request for a plugin with only a `package.json` gets no CI: a maintainer reviews it and merges it by hand.
+A pull request opened by hand is not merged automatically. Its comment says `Plugins come in through volumio plugin submit or volumio-plugin submit; a maintainer can still merge this by hand.`
 
 ## The path of a release
 
-1. You open a pull request. It changes one plugin folder in the sources repository, with a higher `version`. The first pull request from a new contributor waits until a maintainer approves its CI run.
-2. The CI builds the plugin. It builds one package for each architecture the plugin lists, inside Volumio's build container: Debian Bookworm and Node.js 20.
-3. The CI runs the gates. Each gate is a group of checks. The findings appear in the run summary of the pull request.
-4. The automatic checks run. They look at the folders the pull request changes, the plugin id, the author, the version and the findings on what runs as root. When a check fails, the pull request stays open with a comment that says why, as the next section shows.
-5. The pull request merges.
-6. The CI builds the plugin again from `master`, runs the gates again and publishes one package for each architecture to the beta channel. It comments on the pull request: `Published to beta:` and the result, or `Publishing failed:` and the last lines of the log. When the build or its gates fail, the comment is `Publishing failed: the build or its gates failed.` When the build or the download does not finish, it is `Publishing failed: the build or the download did not finish.` When a later merge of the same plugin superseded the version, the comment starts with `Not published: a later merge of this plugin superseded this version.` and the later pull request publishes. Each comment links to the run.
-7. A Volumio moderator reads the release and moves it to stable. Once it has run well in beta, every user gets it.
+1. You submit the plugin. The store holds the new version as pending. Users do not see it. From a device, find the pull request by its branch `submit/<id>` in the sources repository.
+2. The store opens the pull request. It changes one plugin folder in the sources repository, with a higher `version`.
+3. The CI builds the plugin. It builds one package for each architecture the plugin lists, inside Volumio's build container: Debian Bookworm and Node.js 20.
+4. The CI runs the gates. Each gate is a group of checks. The findings appear in the run summary of the pull request.
+5. The automatic checks run. They look at the folders the pull request changes, the plugin id, the version and the findings on what runs as root. When a check fails, the pull request stays open with a comment that says why, as the section on automatic checks shows.
+6. The pull request merges.
+7. The CI builds the plugin again from `master`, runs the gates again and publishes one package for each architecture to the beta channel. It comments on the pull request: `Published to beta:` and the result, or `Publishing failed:` and the last lines of the log. When the build or its gates fail, the comment is `Publishing failed: the build or its gates failed.` When the build or the download does not finish, it is `Publishing failed: the build or the download did not finish.` When a later merge of the same plugin superseded the version, the comment starts with `Not published: a later merge of this plugin superseded this version.` and the later pull request publishes. Each comment links to the run.
+8. A Volumio moderator reads the release and moves it to stable. Once it has run well in beta, every user gets it.
 
-A pull request with a gate error stops at step 3. Warnings do not stop it.
+## Owners
 
-A new plugin is visible in the beta channel as soon as it is published. A plugin that the store already holds unverified, from an earlier submit, stays hidden until a Volumio moderator verifies it.
+The owner of a plugin in the store is the MyVolumio account that submitted it. Later submissions need the owner or a contributor.
+
+A plugin that came in through a pull request before is claimed by the first account that submits it. That first pull request waits for a maintainer. The account becomes the owner once the maintainer merges it and the CI publishes it. While a claim waits, other accounts get `<id> waits for the first submission of another account.`
+
+## When the CI fails
+
+A pull request with a gate error stops at step 4. Warnings do not stop it. The version stays pending and hidden. Fix the plugin and submit it again with the fix: the same pull request is updated.
 
 ## When a pull request is not merged
 
@@ -27,15 +34,15 @@ The automatic checks leave one comment that starts with `Automatic merge skipped
 
 | Reason | What to do |
 | --- | --- |
-| `No single open pull request for this commit.` | Open one pull request for the change. |
-| `The pull request is a draft.` | Mark the pull request ready for review. No comment is posted for a draft. Marking it ready for review runs the checks again. |
-| `The pull request changes more than one plugin folder, or files outside a plugin folder.` | Split the change into one pull request for each plugin folder, with no other files. |
+| `No single open pull request for this commit.` | Wait for a maintainer. |
+| `The pull request is a draft.` | Wait for a maintainer. |
+| `The pull request changes more than one plugin folder, or files outside a plugin folder.` | Wait for a maintainer. |
 | `The plugin in <folder> on master cannot be read; a maintainer must merge.` | Wait. A Volumio maintainer fixes it. |
-| `The CI did not build <folder> for <architectures>.` | Open the run of the pull request and fix the build for those architectures. Every architecture the plugin lists must build. |
-| `<user> has no merged commit in <folder> and no write access.` | Wait for a maintainer. Only an author of the plugin or a maintainer merges a change to an existing plugin. |
-| `The build has findings on what runs as root: <rules>.` | Fix the findings the run summary lists for those rules, or wait for a maintainer to review them. |
-| `The findings of the build cannot be read.` | Wait for a maintainer, or push again to run the checks again. |
-| `The store did not answer; a maintainer can merge by hand.` | Wait for a maintainer, or push again to run the checks again. |
+| `The CI did not build <folder> for <architectures>.` | Open the run of the pull request and fix the build for those architectures. Every architecture the plugin lists must build. Submit again. |
+| `package.json lacks <fields>.` | Add the fields the comment lists to `volumio-plugin.json` and submit again. |
+| `The build has findings on what runs as root: <rules>.` | Fix the findings the run summary lists for those rules and submit again, or wait for a maintainer to review them. |
+| `The findings of the build cannot be read.` | Wait for a maintainer, or submit again to run the checks again. |
+| `The store did not answer; a maintainer can merge by hand.` | Wait for a maintainer, or submit again to run the checks again. |
 | `The plugin id <id> is already used.` | Choose another id for a new plugin. |
 | `The plugin id changed from <old> to <new>.` | Keep the id of the plugin. |
 | `Version <version> is not a valid version.` | Use a [semver](https://semver.org) version, such as `1.2.1`. |
@@ -49,7 +56,7 @@ When the automatic checks cannot finish, the comment is `Automatic merge failed.
 
 A gate is a group of automatic checks. Each check reports a finding with a rule id, such as `G2.js.console-log`, and a line that says how to fix it.
 
-| Gate | Checks | Runs on every pull request |
+| Gate | Checks | Runs on every submission |
 | --- | --- | --- |
 | G1 | The manifest and the files every plugin has | Yes |
 | G2 | The code, `install.sh` and `uninstall.sh`, secrets, dependencies and their licences | Yes |
