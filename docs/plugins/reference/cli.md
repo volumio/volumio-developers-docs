@@ -122,7 +122,7 @@ The command runs in this order:
 1. It runs `check`, prints its warnings, and stops on any blocking finding or when the plugin has no `volumio-plugin.json`.
 2. It scans the plugin source for secrets.
 3. It zips the plugin source. It leaves out the files git ignores, `node_modules/`, `.git/`, `.github/`, `*.zip`, `.env*`, `.npmrc`, `dist-plugin/`, `.DS_Store`, `.vscode/`, `.idea/` and `.claude/`.
-4. It asks for the MyVolumio email and password. Nothing is saved.
+4. It asks for the MyVolumio email and password and sends them to the Volumio plugin store, which signs in to MyVolumio for you. Nothing is saved.
 5. It sends the plugin to the store and prints `✔ <id> <version> submitted`, and the address of the pull request.
 
 [Publish your plugin](/plugins/how-to/publish) describes the whole path. On a Volumio device, `volumio plugin submit` works inside a committed, pushed clone of a fork of the sources repository, and its last line asks you to open a pull request: the store opens it, so do not.

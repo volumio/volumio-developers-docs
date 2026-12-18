@@ -33,7 +33,7 @@ From the plugin folder, run:
 npx --package=@volumio/plugin-sdk volumio-plugin submit .
 ```
 
-The command asks for the email and password of your MyVolumio account. For a script, set `VOLUMIO_STORE_EMAIL` and `VOLUMIO_STORE_PASSWORD` to skip the prompt. Nothing is saved.
+The command asks for the email and password of your MyVolumio account and sends them to the Volumio plugin store, which signs in to MyVolumio for you. For a script, set `VOLUMIO_STORE_EMAIL` and `VOLUMIO_STORE_PASSWORD` to skip the prompt. Nothing is saved.
 
 When the store accepts the plugin, the command prints `✔ <id> <version> submitted` and the address of the pull request. [`volumio-plugin submit`](/plugins/reference/cli#submit) lists what the command does before it sends, and the files it leaves out, such as the files git ignores and `.claude/`.
 

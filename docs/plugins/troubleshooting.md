@@ -253,6 +253,14 @@ MyVolumio disabled the account, so it cannot sign in. Ask Volumio to enable it, 
 
 The store limits sign-ins for each account and each network address. Wait 15 minutes and run `submit` again.
 
+### The email or password is not valid
+
+The email is not an email address, or the password is empty. Type them again, or correct `VOLUMIO_STORE_EMAIL` and `VOLUMIO_STORE_PASSWORD`.
+
+### MyVolumio did not answer
+
+The store could not reach MyVolumio. Wait a few minutes and run `submit` again.
+
 ### `package.json has an email address in <field>; remove it and submit again.`
 
 An email address is in a field the store does not clean. `author`, `contributors` and `maintainers` keep their names only, and `bugs.email` is removed. Remove the address from the field the message names, and submit again. `repository`, `engines` and dependency specs are not checked.
