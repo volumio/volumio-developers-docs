@@ -9,7 +9,6 @@ Publish a plugin by submitting it to the plugin store. The store opens a pull re
 
 - A [MyVolumio](https://myvolumio.org) account. The account that submits a plugin owns it.
 - A plugin that passes `volumio-plugin check`.
-- The store's API key in `VOLUMIO_STORE_API_KEY`. The SDK README says where to get it.
 
 ## 1. Set the version
 
@@ -37,7 +36,7 @@ The command asks for the email and password of your MyVolumio account. For a scr
 
 When the store accepts the plugin, the command prints `✔ <id> <version> submitted` and the address of the pull request. [`volumio-plugin submit`](/plugins/reference/cli#submit) lists what the command does before it sends.
 
-The `package.json` that reaches the repository keeps the names in `author`, `contributors` and `maintainers`, and drops `bugs.email`. An email address in any other field fails the submission. Remove it and submit again.
+The `package.json` that reaches the repository keeps the names in `author`, `contributors` and `maintainers`, and drops `bugs.email` and the `url` of a person, with the `<email>` and `(url)` parts of a name written as a string. An email address in any other field fails the submission. Remove it and submit again.
 
 If the plugin needs an account or a token to work, write it in the plugin's README that test credentials are available. A moderator asks for them privately. Never put credentials in the plugin.
 
@@ -47,15 +46,17 @@ The store holds the new version as pending. Users do not see it. The CI runs on 
 
 When the CI fails, the version stays pending and hidden. Fix the plugin and submit it again: the same pull request is updated. [From submission to store](/plugins/concepts/pull-request-to-store#when-the-ci-fails) says more.
 
+When the command prints no pull request address, look for the branch `submit/<id>` in the sources repository.
+
 ## Submit from a device
 
-On a Volumio 4 device signed in to MyVolumio, run this in the plugin folder:
+`volumio-plugin submit` from a computer is the recommended path. On a Volumio 4 device signed in to MyVolumio, `volumio plugin submit` works inside a committed, pushed clone of a fork of the sources repository:
 
 ```sh
 volumio plugin submit
 ```
 
-It works for a plugin with a `package.json`, and sends it to the store the same way.
+Its last line asks you to open a pull request. Do not open one: the store opens it.
 
 ## After the merge
 

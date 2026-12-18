@@ -3,13 +3,13 @@ title: From submission to store
 description: Every Volumio plugin reaches the plugin store through a submission. The store opens a pull request on the sources repository, Volumio's CI builds and checks it, and publishes it to the beta channel.
 ---
 
-A plugin reaches the plugin store only through a submission: `volumio-plugin submit` from a computer with the plugin SDK, or `volumio plugin submit` on a Volumio device. The store opens a pull request on the [sources repository](https://github.com/volumio/volumio-plugins-sources-bookworm) through its own GitHub app. The pull request and its commit carry no data about you. Volumio's CI builds the plugin from that pull request and runs the same checks as `volumio-plugin check`. When the CI is green, the pull request merges and the CI publishes the plugin to the beta channel. Volumio moves a plugin to stable. Users always install the package the CI built, never the zip you sent.
+A plugin reaches the plugin store only through a submission: `volumio-plugin submit` from a computer with the plugin SDK, or `volumio plugin submit` on a Volumio device. The store opens a pull request on the [sources repository](https://github.com/volumio/volumio-plugins-sources-bookworm) through its own GitHub app. The pull request and its commit carry no email address or account of yours. Volumio's CI builds the plugin from that pull request and runs the same checks as `volumio-plugin check`. When the CI is green, the pull request merges and the CI publishes the plugin to the beta channel. Volumio moves a plugin to stable. Users always install the package the CI built, never the zip you sent.
 
 A pull request opened by hand is not merged automatically. Its comment says `Plugins come in through volumio plugin submit or volumio-plugin submit; a maintainer can still merge this by hand.`
 
 ## The path of a release
 
-1. You submit the plugin. The store holds the new version as pending. Users do not see it.
+1. You submit the plugin. The store holds the new version as pending. Users do not see it. When `submit` prints no pull request address, look for the branch `submit/<id>` in the sources repository.
 2. The store opens the pull request. It changes one plugin folder in the sources repository, with a higher `version`.
 3. The CI builds the plugin. It builds one package for each architecture the plugin lists, inside Volumio's build container: Debian Bookworm and Node.js 20.
 4. The CI runs the gates. Each gate is a group of checks. The findings appear in the run summary of the pull request.
@@ -39,7 +39,7 @@ The automatic checks leave one comment that starts with `Automatic merge skipped
 | `The pull request changes more than one plugin folder, or files outside a plugin folder.` | Wait for a maintainer. |
 | `The plugin in <folder> on master cannot be read; a maintainer must merge.` | Wait. A Volumio maintainer fixes it. |
 | `The CI did not build <folder> for <architectures>.` | Open the run of the pull request and fix the build for those architectures. Every architecture the plugin lists must build. Submit again. |
-| `<user> has no merged commit in <folder> and no write access.` | Wait for a maintainer. |
+| `package.json lacks <fields>.` | Add the fields the comment lists to `volumio-plugin.json` and submit again. |
 | `The build has findings on what runs as root: <rules>.` | Fix the findings the run summary lists for those rules and submit again, or wait for a maintainer to review them. |
 | `The findings of the build cannot be read.` | Wait for a maintainer, or submit again to run the checks again. |
 | `The store did not answer; a maintainer can merge by hand.` | Wait for a maintainer, or submit again to run the checks again. |

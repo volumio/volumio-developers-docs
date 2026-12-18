@@ -9,7 +9,7 @@ Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-s
 
 2026-12-18
 
-- `volumio-plugin submit` checks the plugin, zips its source and sends it to the plugin store, which opens the pull request on the sources repository. `volumio plugin submit` on a Volumio device does the same. Automerge takes only store submissions: a pull request opened by hand waits for a maintainer. `volumio-plugin publish` no longer takes `--owner`. See [Publish your plugin](/plugins/how-to/publish).
+- `volumio-plugin submit` checks the plugin, zips its source and sends it to the plugin store, which opens the pull request on the sources repository. `volumio plugin submit` on a Volumio device still works inside a clone of a fork of the sources repository. Automerge takes only store submissions: a pull request opened by hand waits for a maintainer. `volumio-plugin publish` no longer takes `--owner`. See [Publish your plugin](/plugins/how-to/publish).
 
 ## 0.6.0
 

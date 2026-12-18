@@ -247,7 +247,7 @@ The email or the password of your MyVolumio account is wrong. Run `submit` again
 
 ### VOLUMIO_STORE_API_KEY is not valid
 
-The variable is missing or holds a wrong key. Set it to the key in the SDK README and run `submit` again.
+You set `VOLUMIO_STORE_API_KEY` and its value is wrong. Unset it and run `submit` again.
 
 ### `package.json has an email address in <field>; remove it and submit again.`
 
@@ -259,7 +259,7 @@ The store holds this version. Raise `version` in `volumio-plugin.json` and submi
 
 ### `<id> waits for the first submission of another account.`
 
-The plugin was in the sources repository before submissions. The first account that submits it claims it, and its first pull request waits for a maintainer. Other accounts wait until the maintainer merges it and the CI publishes it. Then the owner can add you as a contributor.
+The plugin was in the sources repository before submissions. The first account that submits it claims it, and its first pull request waits for a maintainer. Other accounts wait until the maintainer merges it and the CI publishes it.
 
 ### The first submission of a plugin already in the repository waits for a maintainer.
 

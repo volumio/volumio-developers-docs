@@ -114,19 +114,18 @@ volumio-plugin submit [plugin-dir]
 
 | Variable | Holds |
 | --- | --- |
-| `VOLUMIO_STORE_API_KEY` | The store's API key. Required |
 | `VOLUMIO_STORE_EMAIL` | The MyVolumio email. Skips the prompt |
 | `VOLUMIO_STORE_PASSWORD` | The MyVolumio password. Skips the prompt |
 
 The command runs in this order:
 
 1. It runs `check` and stops on any blocking finding.
-2. It zips the plugin source. It leaves out `node_modules/`, `.git/`, `.github/`, `*.zip`, `.env*`, `.npmrc`, `dist-plugin/`, `.DS_Store`, `.vscode/` and `.idea/`.
-3. It scans the files it sends for secrets.
+2. It scans the plugin source for secrets.
+3. It zips the plugin source. It leaves out `node_modules/`, `.git/`, `.github/`, `*.zip`, `.env*`, `.npmrc`, `dist-plugin/`, `.DS_Store`, `.vscode/` and `.idea/`.
 4. It asks for the MyVolumio email and password. Nothing is saved.
 5. It sends the plugin to the store and prints `✔ <id> <version> submitted`, and the address of the pull request.
 
-[Publish your plugin](/plugins/how-to/publish) describes the whole path. On a Volumio device, `volumio plugin submit` does the same inside the plugin folder.
+[Publish your plugin](/plugins/how-to/publish) describes the whole path. On a Volumio device, `volumio plugin submit` works inside a committed, pushed clone of a fork of the sources repository, and its last line asks you to open a pull request: the store opens it, so do not.
 
 ## `arch`
 
