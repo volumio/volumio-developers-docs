@@ -119,9 +119,9 @@ volumio-plugin submit [plugin-dir]
 
 The command runs in this order:
 
-1. It runs `check` and stops on any blocking finding.
+1. It runs `check`, prints its warnings, and stops on any blocking finding or when the plugin has no `volumio-plugin.json`.
 2. It scans the plugin source for secrets.
-3. It zips the plugin source. It leaves out `node_modules/`, `.git/`, `.github/`, `*.zip`, `.env*`, `.npmrc`, `dist-plugin/`, `.DS_Store`, `.vscode/` and `.idea/`.
+3. It zips the plugin source. It leaves out the files git ignores, `node_modules/`, `.git/`, `.github/`, `*.zip`, `.env*`, `.npmrc`, `dist-plugin/`, `.DS_Store`, `.vscode/`, `.idea/` and `.claude/`.
 4. It asks for the MyVolumio email and password. Nothing is saved.
 5. It sends the plugin to the store and prints `✔ <id> <version> submitted`, and the address of the pull request.
 

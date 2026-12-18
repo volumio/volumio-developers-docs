@@ -207,10 +207,6 @@ Add a `README.md` that says what the plugin does and how to set it up. Add a `LI
 
 The CI of the pull request stops before the build: the plugin folder is not named after the plugin id. Rename the folder to the id, `id` in `volumio-plugin.json`.
 
-### node_modules is committed
-
-The CI of the pull request stops before the build: the plugin folder has `node_modules` committed. Remove `node_modules` from the plugin folder and submit again. `volumio-plugin submit` leaves it out. The CI installs the dependencies from `package-lock.json`.
-
 ### no package-lock.json: the dependencies are not reproducible
 
 Rule `G3.lockfile`. The plugin has no `package-lock.json`, so each build can install different versions.
@@ -237,6 +233,10 @@ Replace the dependency. A package with no `license` field that keeps its licence
 
 ## Submit
 
+### volumio-plugin submit needs a volumio-plugin.json
+
+The plugin has only `package.json`. Write a `volumio-plugin.json` with the [manifest fields](/plugins/reference/plugin-files#manifest-fields), or submit from a device with `volumio plugin submit`, without a pull request or CI.
+
 ### Fix the findings first
 
 `volumio-plugin submit` runs `check` before it sends anything. A blocking finding stops it. Fix the findings it lists and run `submit` again.
@@ -247,11 +247,15 @@ The email or the password of your MyVolumio account is wrong. Run `submit` again
 
 ### VOLUMIO_STORE_API_KEY is not valid
 
-You set `VOLUMIO_STORE_API_KEY` and its value is wrong. Unset it and run `submit` again.
+You set `VOLUMIO_STORE_API_KEY` and its value is wrong. Unset it or fix it, and run `submit` again.
+
+### The MyVolumio sign-in refused the SDK's key; update @volumio/plugin-sdk
+
+The key the SDK carries no longer works. Update the SDK and run `submit` again.
 
 ### `package.json has an email address in <field>; remove it and submit again.`
 
-An email address is in a field the store does not clean. `author`, `contributors` and `maintainers` keep their names only, and `bugs.email` is removed. Remove the address from the field the message names, and submit again. `repository`, `homepage`, `engines` and dependency specs are not checked.
+An email address is in a field the store does not clean. `author`, `contributors` and `maintainers` keep their names only, and `bugs.email` is removed. Remove the address from the field the message names, and submit again. `repository`, `engines` and dependency specs are not checked.
 
 ### `<id> <version> is already in the store`
 
