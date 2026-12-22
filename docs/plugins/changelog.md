@@ -5,6 +5,22 @@ description: Releases of the Volumio plugin SDK, @volumio/plugin-sdk, and change
 
 Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-sdk), newest first. The SDK is in beta: each release follows what developers report in the [Plugins forum](https://community.volumio.com/c/plugins/53) and on [GitHub](https://github.com/volumio/volumio-plugin-sdk/issues). A release changes the CLI and the checks the sources repository runs on every pull request. `npx --package=@volumio/plugin-sdk` runs the latest version from npm.
 
+## 0.7.2
+
+2026-12-22
+
+- The armhf sandbox tries six times, instead of three, to get a host that runs 32-bit ARM code. Some of GitHub's ARM hosts cannot, and three tries failed about one armhf build in sixteen.
+
+## 0.7.1
+
+2026-12-22
+
+- `check` warns with `G1.author` when `package.json` has the author `init` writes without `--author`, `The <title> authors`: the store shows it as the author. Pass `--author` to `init`, or put your name in `package.json`.
+- `check` warns with `G1.changelog` when a plugin with `volumio-plugin.json` still has the templates' `First release` at a version other than 0.1.0.
+- `G2.js.system-name` says what it finds: the plugin reads the player name and registers no `system.name` callback. It stays a warning when Volumio opens the gates, because a plugin that reads the name each time it uses it follows a rename without a callback.
+- `volumio-plugin publish` publishes nothing and exits 0 with `Not published:` and the reason when the store already has the version, or a newer one.
+- In the sources repository, the CI also publishes a pull request a maintainer merges by hand.
+
 ## 0.7.0
 
 2026-12-18
@@ -112,7 +128,7 @@ Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-s
 
 - `miscellanea` is no longer a plugin type. A plugin that works in the background, with no music to browse, is a `system_controller`.
 - The plugin API lists how a plugin reads what is playing: `volumioGetState()` and `addCallback('volumioPushState', callback)`.
-- No plugin moves to Deprecated before the new plugin store. There the move is automatic, and the author has 90 days to answer: see [Duplicates](/plugins/concepts/pull-request-to-store#duplicates).
+- Duplicates stay in the store: no plugin moves to Deprecated for covering a function that another plugin covers. See [Duplicates](/plugins/concepts/pull-request-to-store#duplicates).
 
 ## 0.3.8
 
