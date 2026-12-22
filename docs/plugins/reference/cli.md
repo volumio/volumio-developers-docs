@@ -41,7 +41,7 @@ volumio-plugin init <dir> --id <id> --type <type> --function <function> --title 
 | `--function` | Yes | An id from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json), or a new id in lowercase words joined by hyphens |
 | `--title` | Yes | The name shown in the store and the UI, 80 characters at most |
 | `--description` | Yes | What the plugin does, in one sentence |
-| `--author` | No | The name in `LICENSE`. Default: `The <title> authors` |
+| `--author` | No | The author in `package.json`, which the store shows, and the name in `LICENSE`. Default: `The <title> authors`, which `check` reports with `G1.author` |
 | `--skip-install` | No | Skips `npm install`, so no `package-lock.json` is written |
 
 A `music_service` gets the music service template, with Browse, play and search. Every other type gets the generic template. [Plugin files](/plugins/reference/plugin-files) lists the files.

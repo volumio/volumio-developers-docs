@@ -37,7 +37,7 @@ Every rule comes from one of these principles.
 | Every host the plugin connects to, streams included, is listed in `network`. The review reads the list, and the store shows it | Review | Yes |
 | A plugin that needs hardware to start lists it in `hardware`: `audio`, `board`, `display`, `gpio`, `i2c`, `ir`, `spi`, `uart` or `usb`. G4's sandbox has none: a plugin that lists it and does not start there gets a warning, any other plugin an error | `G4.start` | No |
 | `version` (semver) goes up with each release | Review | Yes |
-| `package.json` has an `author` and the plugin a `changelog` that says what changed in the version. The store shows both. A warning | `G1.author`, `G1.changelog` | Yes |
+| `package.json` has an `author` and the plugin a `changelog`, and neither is the text `init` writes: `The <title> authors`, or `First release` past version 0.1.0. The store shows both. A warning | `G1.author`, `G1.changelog` | Yes |
 
 ## Code
 
@@ -90,7 +90,7 @@ The checks read every JavaScript file the package ships, and both scripts.
 | A `music_service`'s URIs start with `music_service/<id>`. `search` never rejects and puts a time limit on each request | G7 | No |
 | The plugin does not depend on the network being ready at start. A login retries when the network is back | G5 | No |
 | A Browse source has an icon: a 512×512 PNG of the logo in white on a transparent background, named by `albumart: '/albumart?sourceicon=<type>/<id>/<file>.png'` | `G1.browse-icon` | Yes |
-| A plugin that makes the device visible to other apps uses the player name set in System settings, exactly as written, follows a rename at once and adds no setting for the name | `G2.js.system-name`, `G1.name-setting` | Yes |
+| A plugin that makes the device visible to other apps uses the player name set in System settings, exactly as written, follows a rename at once and adds no setting for the name. `G2.js.system-name` warns on every plugin that reads the name and registers no `system.name` callback | `G2.js.system-name`, `G1.name-setting` | Yes |
 | A plugin whose app has its own volume keeps it and Volumio's volume in step, both ways | Review | Yes |
 
 ## Audio

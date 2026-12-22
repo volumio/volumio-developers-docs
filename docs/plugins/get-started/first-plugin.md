@@ -17,7 +17,8 @@ Open a terminal and run `init` from the Volumio plugin SDK:
 ```sh
 npx --package=@volumio/plugin-sdk volumio-plugin init hello_volumio \
   --id hello_volumio --type system_controller --function http-caller \
-  --title "Hello Volumio" --description "Writes a greeting to the log"
+  --title "Hello Volumio" --description "Writes a greeting to the log" \
+  --author "<your name>"
 ```
 
 Each option sets one field of the plugin:
@@ -29,6 +30,7 @@ Each option sets one field of the plugin:
 | `--function` | The job the plugin does, from the [function registry](https://github.com/volumio/volumio-plugin-sdk/blob/main/registry/functions.json). This guide borrows `http-caller`. When no function fits your plugin, use a new id in lowercase words joined by hyphens. |
 | `--title` | The name users read in the plugin store. |
 | `--description` | The sentence under the name in the plugin store. |
+| `--author` | The author the plugin store shows, and the name in `LICENSE`. |
 
 `init` writes the plugin into a new folder, `hello_volumio`, and installs its dependencies:
 

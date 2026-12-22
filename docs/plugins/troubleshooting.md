@@ -70,11 +70,11 @@ Rule `G2.secret.generic-api-key`, a warning. gitleaks found a string that looks 
 
 Only the files the package ships are searched: a top-level `test` folder is not.
 
-### the plugin reads the player name but does not follow a rename
+### the plugin reads the player name and registers no system.name callback
 
-Rule `G2.js.system-name`. The plugin reads the player name, with `sharedVars.get('system.name')` or `playerName`, and never registers for its changes. When the user renames the device in System settings, the plugin keeps showing the old name.
+Rule `G2.js.system-name`, a warning. The plugin reads the player name, with `sharedVars.get('system.name')` or `playerName`, and registers no callback for it. A plugin that reads the name each time it uses it needs nothing. A plugin that keeps the name, in a daemon's arguments, a config file or a variable, keeps the old name when the user renames the device in System settings.
 
-Follow the name, and pass each new name on. Restart the daemon if it reads the name only at start:
+In that case, follow the name and pass each new name on. Restart the daemon if it reads the name only at start:
 
 ```js
 this.commandRouter.sharedVars.registerCallback('system.name', (name) => this.restartDaemon(name));
@@ -185,9 +185,9 @@ Remove the setting, and read the name with `sharedVars.get('system.name')`.
 
 ### package.json has no author, the plugin has no changelog
 
-Rules `G1.author` and `G1.changelog`, warnings. The store shows the author from `package.json` and the changelog of each version. Without them, the plugin's store page has none.
+Rules `G1.author` and `G1.changelog`, warnings. The store shows the author from `package.json` and the changelog of each version. Without them, the plugin's store page has none. The same warnings show when the text is the one `init` writes: the author `The <title> authors`, or the changelog `First release` at a version other than 0.1.0.
 
-Add `"author": "<your name>"` to `package.json`, and write what changed in this version in `"changelog"` in `volumio-plugin.json` (`volumio_info.changelog` in a plugin with only `package.json`). Change the changelog with each version.
+Put your name in `"author"` in `package.json`, and write what changed in this version in `"changelog"` in `volumio-plugin.json` (`volumio_info.changelog` in a plugin with only `package.json`). Change the changelog with each version.
 
 ### engines.volumio "four" is not a semver range
 
@@ -205,7 +205,7 @@ Add a `README.md` that says what the plugin does and how to set it up. Add a `LI
 
 ### name the folder my_plugin, the plugin id
 
-The CI of the pull request stops before the build: the plugin folder is not named after the plugin id. Rename the folder to the id, `id` in `volumio-plugin.json`.
+The CI of the pull request stops before the build: the plugin folder is not named after the plugin id, `id` in `volumio-plugin.json`. If the folder is new in your pull request, rename it to the id. If it is already in the sources repository under another name, a maintainer renames it in a pull request of its own: wait for that, then submit again.
 
 ### no package-lock.json: the dependencies are not reproducible
 

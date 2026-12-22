@@ -18,7 +18,8 @@ Run `init` with `--type music_service`:
 ```sh
 npx --package=@volumio/plugin-sdk volumio-plugin init my_service \
   --id my_service --type music_service --function <function> \
-  --title "My Service" --description "Plays My Service on Volumio"
+  --title "My Service" --description "Plays My Service on Volumio" \
+  --author "<your name>"
 ```
 
 Besides the files every plugin has, the template adds:

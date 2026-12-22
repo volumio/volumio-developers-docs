@@ -14,8 +14,8 @@ A pull request opened by hand is not merged automatically. Its comment says `Plu
 3. The CI builds the plugin. It builds one package for each architecture the plugin lists, inside Volumio's build container: Debian Bookworm and Node.js 20.
 4. The CI runs the gates. Each gate is a group of checks. The findings appear in the run summary of the pull request.
 5. The automatic checks run. They look at the folders the pull request changes, the plugin id, the version and the findings on what runs as root. When a check fails, the pull request stays open with a comment that says why, as the section on automatic checks shows.
-6. The pull request merges.
-7. The CI builds the plugin again from `master`, runs the gates again and publishes one package for each architecture to the beta channel. It comments on the pull request: `Published to beta:` and the result, or `Publishing failed:` and the last lines of the log. When the build or its gates fail, the comment is `Publishing failed: the build or its gates failed.` When the build or the download does not finish, it is `Publishing failed: the build or the download did not finish.` When a later merge of the same plugin superseded the version, the comment starts with `Not published: a later merge of this plugin superseded this version.` and the later pull request publishes. Each comment links to the run.
+6. The pull request merges, by itself or by a maintainer.
+7. After every merge, the CI builds the plugin again from `master`, runs the gates again and publishes one package for each architecture to the beta channel. It comments on the pull request: `Published to beta:` and the result, or `Publishing failed:` and the last lines of the log. When the build or its gates fail, the comment is `Publishing failed: the build or its gates failed.` When the build or the download does not finish, it is `Publishing failed: the build or the download did not finish.` When a later merge of the same plugin superseded the version, the comment starts with `Not published: a later merge of this plugin superseded this version.` and the later pull request publishes. When the store already has the version, or a newer one, the comment starts with `Not published:` and the reason. Each comment links to the run.
 8. A Volumio moderator reads the release and moves it to stable. Once it has run well in beta, every user gets it.
 
 ## Owners
@@ -30,7 +30,7 @@ A pull request with a gate error stops at step 4. Warnings do not stop it. The v
 
 ## When a pull request is not merged
 
-The automatic checks leave one comment that starts with `Automatic merge skipped:`. A maintainer then reviews the pull request.
+The automatic checks leave one comment that starts with `Automatic merge skipped:`. A maintainer then reviews the pull request. When the maintainer merges it, the CI publishes it as in step 7.
 
 | Reason | What to do |
 | --- | --- |
@@ -43,7 +43,7 @@ The automatic checks leave one comment that starts with `Automatic merge skipped
 | `The build has findings on what runs as root: <rules>.` | Fix the findings the run summary lists for those rules and submit again, or wait for a maintainer to review them. |
 | `The findings of the build cannot be read.` | Wait for a maintainer, or submit again to run the checks again. |
 | `The store did not answer; a maintainer can merge by hand.` | Wait for a maintainer, or submit again to run the checks again. |
-| `The plugin id <id> is already used.` | Choose another id for a new plugin. |
+| `The plugin id <id> is already used.` | Choose another id for a new plugin. If your plugin is already in the sources repository in a folder with another name, wait for a maintainer. |
 | `The plugin id changed from <old> to <new>.` | Keep the id of the plugin. |
 | `Version <version> is not a valid version.` | Use a [semver](https://semver.org) version, such as `1.2.1`. |
 | `Version <version> is not greater than <version>.` | Raise `version` above the one on `master`. |
@@ -96,7 +96,7 @@ Beta reaches only devices in Plugins test mode, and only from the plugin details
 
 ## Why Volumio builds the package
 
-The package users install is the one the CI built from public source. Anyone can read what the plugin does, and the package matches the source. A package installed by hand or over SSH skips the checks, so it is for development only.
+For a plugin with `volumio-plugin.json`, the package users install is the one the CI built from public source. Anyone can read what the plugin does, and the package matches the source. A package installed by hand or over SSH skips the checks, so it is for development only.
 
 ## Related
 
