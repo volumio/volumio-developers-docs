@@ -30,7 +30,7 @@ The CLI needs Node.js 20 or later. `--help`, `-h` or `help` prints the usage.
 Creates a new plugin in a folder that does not exist or is empty. The plugin runs on Volumio and passes every check.
 
 ```sh
-volumio-plugin init <dir> --id <id> --type <type> --function <function> --title <title> --description <text> [--author <name>] [--skip-install]
+volumio-plugin init <dir> --id <id> --type <type> --function <function> --title <title> --description <text> [--author <name>] [--template <name>] [--skip-install]
 ```
 
 | Option | Required | Value |
@@ -42,6 +42,7 @@ volumio-plugin init <dir> --id <id> --type <type> --function <function> --title 
 | `--title` | Yes | The name shown in the store and the UI, 80 characters at most |
 | `--description` | Yes | What the plugin does, in one sentence |
 | `--author` | No | The author in `package.json`, which the store shows, and the name in `LICENSE`. Default: `The <title> authors`, which `check` reports with `G1.author` |
+| `--template` | No | `generic`, `music_service` or `service`. Default: `music_service` for a `music_service`, `generic` for every other type. `service` is for a plugin of any type whose long-running program is a systemd unit |
 | `--skip-install` | No | Skips `npm install`, so no `package-lock.json` is written |
 
 A `music_service` gets the music service template, with Browse, play and search. Every other type gets the generic template. [Plugin files](/plugins/reference/plugin-files) lists the files.
@@ -81,13 +82,14 @@ A folder without `volumio-plugin.json` is read from its `package.json`. ShellChe
 Builds the plugin package for the architecture of the computer it runs on, when the manifest declares it, and runs every gate on the result. Otherwise it builds for the first architecture the manifest declares: on an arm64 Mac, a plugin that declares `armhf` and `amd64` is built for `armhf`. G3 still stops a native module built for the wrong architecture. The CI runs it for each architecture, inside Volumio's build container.
 
 ```sh
-volumio-plugin package [plugin-dir] [--out <dir>] [--report-only]
+volumio-plugin package [plugin-dir] [--out <dir>] [--arch <arch>] [--report-only]
 ```
 
 | Option | Value |
 | --- | --- |
 | `plugin-dir` | The plugin folder. Default: the current folder |
 | `--out` | The folder to write to. Default: `dist-plugin` |
+| `--arch` | Builds for this architecture, which the manifest must declare: `armhf` or `amd64` |
 | `--report-only` | Exits with 0 even when a gate finds an error |
 
 `package` copies the plugin without `.git`, `.github`, `.gitignore`, `node_modules`, test folders, the `--out` folder, and `AGENTS.md`, `CLAUDE.md` and `VOLUMIO_API.md`, which are for you and your coding agent. It runs `npm run build` when the plugin has one. Then it installs the production dependencies and runs G1 with `--built`, G2 and G3. It writes three files:
@@ -144,13 +146,14 @@ volumio-plugin arch [plugin-dir]
 Installs the plugin on a Volumio device of the local network and starts it, as the web UI would. No SSH is needed.
 
 ```sh
-volumio-plugin deploy <device> [plugin-dir] [--zip <zip>]
+volumio-plugin deploy <device> [plugin-dir] [--arch <arch> | --zip <zip>]
 ```
 
 | Option | Value |
 | --- | --- |
 | `<device>` | The device's IP address, such as `192.168.1.20`. A `.local` name such as `volumio.local` does not resolve on every computer |
 | `plugin-dir` | The plugin folder. Default: the current folder |
+| `--arch` | Builds for this architecture, when the device's is not your computer's. The manifest must declare it |
 | `--zip` | Installs this package instead of building one. Use it for a plugin with native modules |
 
 `deploy` builds the package, serves it from your computer, and asks the device to install it. Then it reboots the device and starts the plugin. It prints the lines the device logged about the plugin, and every warning and error, then how many other lines it left out. A plugin already on the device is updated and keeps its settings. When the plugin did not start, `deploy` prints the whole log and exits with 1. When it cannot reach the device, the error says what to check.

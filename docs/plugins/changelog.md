@@ -128,7 +128,7 @@ Releases of the [Volumio plugin SDK](https://github.com/volumio/volumio-plugin-s
 
 - `miscellanea` is no longer a plugin type. A plugin that works in the background, with no music to browse, is a `system_controller`.
 - The plugin API lists how a plugin reads what is playing: `volumioGetState()` and `addCallback('volumioPushState', callback)`.
-- No plugin moves to Deprecated before the new plugin store. There the move is automatic, and the author has 90 days to answer: see [Duplicates](/plugins/concepts/pull-request-to-store#duplicates).
+- Duplicates stay in the store: no plugin moves to Deprecated for covering a function that another plugin covers. See [Duplicates](/plugins/concepts/pull-request-to-store#duplicates).
 
 ## 0.3.8
 
